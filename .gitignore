@@ -7,3 +7,4 @@ xcuserdata/
 .env*
 /shots/
 dist/
+android/keystore.properties
