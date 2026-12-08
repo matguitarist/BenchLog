@@ -1,6 +1,15 @@
 {
-  "originHash" : "5c5f3e7835662fca46a78e9eabae51782353441c87ed628f989aa5e062c9c584",
+  "originHash" : "300f488c7d4c14404f2ce777785a042ff84e7a5181240b618b97934f73b92aec",
   "pins" : [
+    {
+      "identity" : "agentkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/matguitarist/AgentKit",
+      "state" : {
+        "revision" : "1e290c26c697afe5d166fafba645bc968975f1ce",
+        "version" : "0.1.1"
+      }
+    },
     {
       "identity" : "apptestkit",
       "kind" : "remoteSourceControl",

@@ -16,6 +16,8 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.2.0"),
         // The self-test's and snapshots' plumbing (APP_STORE guard, PASS/FAIL lines, captures), shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.2.0"),
+        // The benchlog command line, its MCP server and the owner-only socket, shared by my Mac apps.
+        .package(url: "https://github.com/matguitarist/AgentKit", from: "0.1.1"),
     ],
     targets: [
         // Data and rules with no SwiftUI or AppKit, so tests run without the app
@@ -35,7 +37,8 @@ let package = Package(
                            .product(name: "LogKitUI", package: "LogKit"),
                            .product(name: "PictureKitUI", package: "PictureKit"),
                            .product(name: "FileKit", package: "FileKit"),
-                           .product(name: "AppTestKit", package: "AppTestKit")],
+                           .product(name: "AppTestKit", package: "AppTestKit"),
+                           .product(name: "AgentKit", package: "AgentKit")],
             // BenchLog Help: Help/<language>/<topic>.md, read through Bundle.module.
             resources: [.copy("Help/en"), .copy("Help/fr")],
             // App code runs on the main thread unless you say otherwise.

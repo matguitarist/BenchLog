@@ -1,3 +1,4 @@
+import AgentKit
 import AppKit
 import AppTestKit
 import BenchLogKit
@@ -656,10 +657,10 @@ extension SelfTest {
     /// S-086: the agent CLI's commands run in the app through the socket's router.
     private static func agentCLI(_ model: AppModel) {
         func call(_ command: String, _ args: [String: String] = [:]) -> [String: Any] {
-            let reply = AgentRouter.handle(JSON.data(["command": command, "args": args]))
+            let reply = Agent.router.handle(JSON.data(["command": command, "args": args]))
             return (try? JSONSerialization.jsonObject(with: reply)) as? [String: Any] ?? [:]
         }
-        AgentRouter.model = model
+        Agent.model = model
         let list = call("repair list", ["open": "true"])
         let items = (list["result"] as? [String: Any])?["items"] as? [[String: Any]] ?? []
         check("benchlog repair list --open lists the open repairs", list["ok"] as? Bool == true
