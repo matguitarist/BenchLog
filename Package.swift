@@ -5,7 +5,8 @@ let package = Package(
     name: "BenchLog",
     platforms: [.macOS(.v26)],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        // Sparkle updates, the language picker and window behavior, shared by my Mac apps. Brings Sparkle.
+        .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.1.0"),
         // The Log page's viewer, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.6.0"),
         // SQLite: a plain, documented schema that a future iOS app, Android app, or sync server can share.
@@ -33,7 +34,7 @@ let package = Package(
         .executableTarget(name: "BenchLogServer", dependencies: ["BenchLogServerKit"]),
         .executableTarget(
             name: "BenchLog",
-            dependencies: ["BenchLogKit", "BoardViewKit", "BenchLogServerKit", .product(name: "Sparkle", package: "Sparkle"),
+            dependencies: ["BenchLogKit", "BoardViewKit", "BenchLogServerKit", .product(name: "AppShellUpdates", package: "AppShellKit"),
                            .product(name: "LogKitUI", package: "LogKit"),
                            .product(name: "PictureKitUI", package: "PictureKit"),
                            .product(name: "FileKit", package: "FileKit"),

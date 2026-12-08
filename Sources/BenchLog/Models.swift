@@ -73,8 +73,8 @@ final class AppModel {
     }
 
     var checksForUpdates: Bool {
-        get { access(keyPath: \.checksForUpdates); return Updater.shared.automaticallyChecks }
-        set { withMutation(keyPath: \.checksForUpdates) { Updater.shared.automaticallyChecks = newValue } }
+        get { access(keyPath: \.checksForUpdates); return AppUpdater.shared.automaticallyChecks }
+        set { withMutation(keyPath: \.checksForUpdates) { AppUpdater.shared.automaticallyChecks = newValue } }
     }
 
     init(library: Result<Library, Error>, log: LogStore) {

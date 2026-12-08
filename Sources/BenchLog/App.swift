@@ -82,7 +82,7 @@ struct BenchLogApp: App {
             }
             // Help: BenchLog Help (⌘?), its topics, What's New, Report a Problem, Show Log.
             StandardCommands(app: "BenchLog", repository: "matguitarist/BenchLog",
-                             updates: AppUpdates(isAvailable: Updater.shared.isAvailable) { Updater.shared.checkForUpdates() },
+                             updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
                              help: .window("help", prepare: { HelpCenter.shared.topic = .gettingStarted }),
                              log: .page { model.sidebar = .log }) {
                 HelpTopicItems(model: model)
@@ -167,7 +167,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Started from a terminal, the process is not a foreground app yet.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate()
-        _ = Updater.shared
+        _ = AppUpdater.shared
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
