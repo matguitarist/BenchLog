@@ -27,7 +27,7 @@ enum Snapshot {
 
     static func runIfRequested(model: AppModel, openSettings: OpenSettingsAction, openWindow: OpenWindowAction) {
         // Refuses ("SNAPSHOT refused: …") and quits unless APP_STORE is a file in /tmp.
-        guard let run = SnapshotRun.requested(layout: { GridProbes.shared.write(to: $0.path, window: $1) }) else { return }
+        guard let run = SnapshotRun.requested(layoutData: { GridProbes.shared.layoutData(window: $0) }) else { return }
         Task {
             // Wakes the display, waits for the window, and applies APP_SNAPSHOT_MIN or APP_SNAPSHOT_SIZE.
             await run.start()
@@ -85,7 +85,7 @@ enum Snapshot {
             model.deviceScope = .all
             // The printed documents, page 1 of each as a PNG.
             if run.wants("docs") {
-                await snapshotDocuments(model: model, dir: run.request.folder.path)
+                await snapshotDocuments(model: model, run: run)
             }
             // The sheets, each over the page it opens from.
             let customer = model.selectedCustomer
@@ -254,11 +254,14 @@ enum Snapshot {
     }
 
     /// doc-intake-slip, doc-estimate, doc-invoice, doc-invoice-paid, and doc-invoice-french or -english.
-    private static func snapshotDocuments(model: AppModel, dir: String) async {
+    /// A document that can't be drawn counts as a failed capture, so tools/snap.sh exits 1.
+    private static func snapshotDocuments(model: AppModel, run: SnapshotRun) async {
+        let dir = run.request.folder.path
         guard let library = model.library, let rows = try? library.repairRows() else { return }
         func save(_ html: String, _ name: String) async {
             guard let data = try? await DocumentPrinter.pdf(html: html), let document = PDFDocument(data: data), document.pageCount > 0 else {
                 print("SNAPSHOT failed \(name)")
+                run.record(.failed)
                 return
             }
             // Page 1 is <name>.png; later pages are <name>-p2.png and so on.

@@ -6,19 +6,19 @@ let package = Package(
     platforms: [.macOS(.v26)],
     dependencies: [
         // Sparkle updates, the language picker and window behavior, shared by my Mac apps. Brings Sparkle.
-        .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.2.0"),
+        .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.4.0"),
         // The Log page's viewer, shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/LogKit", from: "0.6.0"),
+        .package(url: "https://github.com/matguitarist/LogKit", from: "0.7.0"),
         // SQLite: a plain, documented schema that a future iOS app, Android app, or sync server can share.
         .package(url: "https://github.com/groue/GRDB.swift", from: "7.12.0"),
         // Photos stored as small upright HEIC, heavy scans shrunk, thumbnails decoded off the main thread.
-        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.2.1"),
+        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.3.0"),
         // Secrets in the Keychain (in memory for test runs) and small JSON files, shared by my apps.
-        .package(url: "https://github.com/matguitarist/FileKit", from: "0.2.0"),
+        .package(url: "https://github.com/matguitarist/FileKit", from: "0.3.0"),
         // The self-test's and snapshots' plumbing (APP_STORE guard, PASS/FAIL lines, captures), shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.2.0"),
+        .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.3.1"),
         // The benchlog command line, its MCP server and the owner-only socket, shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/AgentKit", from: "0.1.1"),
+        .package(url: "https://github.com/matguitarist/AgentKit", from: "0.2.0"),
     ],
     targets: [
         // Data and rules with no SwiftUI or AppKit, so tests run without the app

@@ -171,11 +171,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-
-    /// The self-test's result becomes the exit code, after a normal quit.
-    func applicationWillTerminate(_ notification: Notification) {
-        SelfTest.exitIfRequested()
-    }
 }
 
 /// Where the library lives: ~/Library/Application Support/BenchLog/benchlog.sqlite and Files/.
