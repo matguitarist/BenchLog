@@ -24,6 +24,7 @@ extension SelfTest {
             model.log.post(.info, "Self-test", source: "SelfTest")
             try? await Task.sleep(for: .milliseconds(300))
             check("the app writes a log line", model.log.entries.contains { $0.message == "Self-test" })
+            model.log.flushFile()  // the file is written on LogKit's own queue, slower under load
             let file = (try? String(contentsOf: Store.logURL, encoding: .utf8)) ?? ""
             check("the log file has the line", file.contains("Self-test"))
 
