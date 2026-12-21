@@ -1,5 +1,5 @@
 {
-  "originHash" : "5dbb6f2bdb680fbd7e62624a47a8b49d05cb3e39cdc83e66badbe696d4d6a40d",
+  "originHash" : "5da6eb611f2f96e514be4b16ceeddf608e45e46ddcdaaa6299629d9cc9ac8492",
   "pins" : [
     {
       "identity" : "agentkit",
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/PictureKit",
       "state" : {
-        "revision" : "208ea52bdab5026ef55fd82fc1e7a6cb75a3c6ab",
-        "version" : "0.3.0"
+        "revision" : "8e4b8a781d84e0cf351c1e3d1a4b76677b84dd3a",
+        "version" : "0.4.0"
       }
     },
     {
