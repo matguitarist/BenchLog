@@ -121,11 +121,13 @@ enum Snapshot {
                 SyncController.shared.showConnectedForSnapshot(model)
                 model.settingsTab = .sync
                 // shootSettings closed the window; without it these shots would show the main one.
+                // The main window is named: in the first look, Settings was taken for it.
+                let main = WindowShot.mainWindow()
                 openSettings()
                 await run.pause(.seconds(1))
                 await run.forEachAppearance { look in
                     await run.pause()
-                    await run.capture("settings-sync-connected", look, window: WindowShot.otherWindow())
+                    await run.capture("settings-sync-connected", look, window: WindowShot.otherWindow(excluding: [main]))
                     await run.capture("sync-status", look)
                 }
                 // This Mac as the server (the built-in server, in this process), and Stop's question.
@@ -133,13 +135,13 @@ enum Snapshot {
                 await ServerHost.shared.start(model)
                 await run.forEachAppearance { look in
                     await run.pause()
-                    await run.capture("settings-sync-server", look, window: WindowShot.otherWindow())
+                    await run.capture("settings-sync-server", look, window: WindowShot.otherWindow(excluding: [main]))
                 }
                 // Paused with Stop Server, then running again.
                 await ServerHost.shared.stopServer(model)
                 await run.forEachAppearance { look in
                     await run.pause()
-                    await run.capture("settings-sync-server-paused", look, window: WindowShot.otherWindow())
+                    await run.capture("settings-sync-server-paused", look, window: WindowShot.otherWindow(excluding: [main]))
                 }
                 await ServerHost.shared.startServer(model)
                 // Share QR Code: this test server's own token and a made-up library.
@@ -147,13 +149,13 @@ enum Snapshot {
                 await run.pause()
                 await run.forEachAppearance { look in
                     await run.pause()
-                    await run.capture("settings-sync-qr", look, window: WindowShot.otherWindow()?.attachedSheet)
+                    await run.capture("settings-sync-qr", look, window: WindowShot.otherWindow(excluding: [main])?.attachedSheet)
                 }
                 SyncController.shared.showingQR = false
                 try? await Task.sleep(for: .seconds(0.6))
                 ServerHost.shared.confirmingStop = true
                 await run.pause()
-                await run.capture("settings-sync-server-stop", window: WindowShot.otherWindow())
+                await run.capture("settings-sync-server-stop", window: WindowShot.otherWindow(excluding: [main]))
                 ServerHost.shared.confirmingStop = false
                 try? await Task.sleep(for: .seconds(0.4))
                 ServerHost.shared.stop(model)
