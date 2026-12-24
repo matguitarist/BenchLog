@@ -10,7 +10,11 @@ The simplest server is a Mac that stays on in the shop, with BenchLog on it:
 2. If macOS asks, allow BenchLog in **System Settings > General > Login Items**, then choose the button again.
 3. Settings shows what the other Macs enter: the **address**, such as `http://Bench-Mac.local:8420`, and the **token**, each with **Copy**.
 
-The server keeps running when BenchLog is closed and after a restart, and the Mac does not go to sleep on its own while it serves. **Stop Using This Mac as the Server…** stops it; its data stays in the folder that **Show Data Folder** opens.
+The server keeps running when BenchLog is closed and after a restart, and the Mac does not go to sleep on its own while it serves.
+
+**Start Server**, **Stop Server** and **Restart Server** are in Settings > Sync and in the **Server** menu. Stop Server is a pause: the other devices stay connected, and their changes wait until you start it again. It stays stopped after a restart. If Settings says **Not responding**, choose Restart Server.
+
+**Stop Using This Mac as the Server…** turns it off for good and disconnects this Mac; its data stays in the folder that **Show Data Folder** opens.
 
 ## Set up the server on a NAS
 

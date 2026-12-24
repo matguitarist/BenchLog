@@ -21,7 +21,8 @@ struct SyncSettings: View {
             let hosting = ServerHost.shared.serves(server)
             Section(hosting ? "Server on This Mac" : "Server") {
                 if !hosting { LabeledContent("Address") { Text(server.absoluteString).textSelection(.enabled) } }
-                LabeledContent("Status") { SyncStatusLabel() }
+                if hosting { ServerControls() }
+                LabeledContent("Sync") { SyncStatusLabel() }
                 if sync.pending > 0 { LabeledContent("Waiting to sync", value: "\(sync.pending)") }
                 HStack {
                     if hosting {
@@ -37,7 +38,7 @@ struct SyncSettings: View {
                             .help("Show a QR code to connect a phone or another device")
                     }
                     Button("Sync Now") { Task { await sync.syncNow(model) } }
-                        .disabled(sync.status == .syncing)
+                        .disabled(sync.status == .syncing || sync.serverIsStopped)
                         .help("Send this Mac’s changes and get the others’ now")
                 }
             }
@@ -178,6 +179,8 @@ struct SyncStatusLabel: View {
                     .foregroundStyle(.secondary)
                     .help(String(localized: "Synced \(ago)"))
             }
+        case .offline where sync.serverIsStopped:
+            Label("Server stopped", systemImage: "icloud.slash").foregroundStyle(.secondary)
         case .offline:
             Label(sync.pending > 0 ? "Offline, \(sync.pending) waiting" : "Offline", systemImage: "icloud.slash")
                 .foregroundStyle(.orange)

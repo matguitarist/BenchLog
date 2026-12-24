@@ -28,6 +28,8 @@ final class SyncController {
     private var again = false
 
     var isConnected: Bool { server != nil }
+    /// This Mac is the server, and the person stopped it: nothing to reach, and nothing wrong.
+    var serverIsStopped: Bool { ServerHost.shared.serves(server) && ServerHost.shared.state == .stopped }
 
     /// Reads the connection of the library the model has open.
     func load(_ model: AppModel) {
@@ -128,6 +130,7 @@ final class SyncController {
     func run(_ model: AppModel) async {
         while !Task.isCancelled {
             load(model)
+            if ServerHost.shared.serves(server) { await ServerHost.shared.check() }
             if isConnected { await syncNow(model) }
             try? await Task.sleep(for: .seconds(60))
         }
@@ -136,6 +139,11 @@ final class SyncController {
     func syncNow(_ model: AppModel) async {
         guard let library = model.library, let engine = engine(model) else {
             if isConnected { status = .failed(String(localized: "The token is missing. Connect again in Settings > Sync.")) }
+            return
+        }
+        if serverIsStopped {
+            status = .offline(String(localized: "The server on this Mac is stopped."))
+            pending = model.read(0) { try $0.pendingSyncCount() }
             return
         }
         guard !running else { again = true; return }

@@ -624,8 +624,25 @@ extension SelfTest {
             let info = try? await HTTPSyncTransport(baseURL: host.localURL, token: token).library()
             check("the server on this Mac holds this library", info?.libraryId == model.read(nil) { try $0.libraryID() } && (info?.rows ?? 0) > 0)
         }
+        await host.stopServer(model)
+        check("Stop Server pauses it: the library stays connected, and nothing answers",
+              host.state == .stopped && sync.isConnected && host.serves(sync.server) && sync.serverIsStopped && host.canStart, "\(host.state)")
+        let silent = (try? await URLSession.shared.data(from: host.localURL.appending(path: "v1/health"))) == nil
+        check("a stopped server is off", silent)
+        await sync.syncNow(model)
+        check("syncing while it is stopped says so, without an error", sync.status == .offline(String(localized: "The server on this Mac is stopped.")),
+              "\(sync.status)")
+        await host.startServer(model)
+        check("Start Server runs it again at the same address, and syncs", host.state == .running && synced(sync), "\(host.state), \(sync.status)")
+        await host.restartServer(model)
+        await host.check()
+        check("Restart Server ends with a server that answers, and syncs", host.state == .running && synced(sync), "\(host.state), \(sync.status)")
         host.stop(model)
-        check("Stop disconnects and stops the server", !sync.isConnected && host.state == .off)
+        check("Stop Using This Mac disconnects and stops the server", !sync.isConnected && host.state == .off && !host.isHost)
+    }
+
+    private static func synced(_ sync: SyncController) -> Bool {
+        if case .synced = sync.status { true } else { false }
     }
 
     /// S-067: the Dashboard counts what the library holds, and its tiles open the lists behind them.

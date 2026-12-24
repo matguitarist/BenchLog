@@ -2671,6 +2671,16 @@
         }
       }
     },
+    "Did not start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N’a pas démarré"
+          }
+        }
+      }
+    },
     "Dielectric": {
       "localizations": {
         "fr": {
@@ -5031,6 +5041,16 @@
         }
       }
     },
+    "Not allowed in Login Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non autorisé dans les éléments de connexion"
+          }
+        }
+      }
+    },
     "Not connected": {
       "localizations": {
         "fr": {
@@ -5057,6 +5077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur aucune réparation pour l’instant"
+          }
+        }
+      }
+    },
+    "Not responding": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne répond pas"
           }
         }
       }
@@ -6061,6 +6091,16 @@
         }
       }
     },
+    "Pause the server until you start it; the other devices stay connected to it and sync later": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre le serveur en pause jusqu’à ce que vous le démarriez ; les autres appareils y restent connectés et se synchronisent plus tard"
+          }
+        }
+      }
+    },
     "Period": {
       "localizations": {
         "fr": {
@@ -6941,6 +6981,16 @@
         }
       }
     },
+    "Restart Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer le serveur"
+          }
+        }
+      }
+    },
     "Restock": {
       "localizations": {
         "fr": {
@@ -7047,6 +7097,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Faire tourner le serveur BenchLog sur ce Mac et y connecter cette bibliothèque"
+          }
+        }
+      }
+    },
+    "Run the server again; the other devices sync with it as before": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire tourner le serveur à nouveau ; les autres appareils s’y synchronisent comme avant"
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En marche"
           }
         }
       }
@@ -7457,6 +7527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Serveur sur ce Mac"
+          }
+        }
+      }
+    },
+    "Server stopped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur arrêté"
           }
         }
       }
@@ -7991,6 +8071,16 @@
         }
       }
     },
+    "Start Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer le serveur"
+          }
+        }
+      }
+    },
     "Start Without Approval?": {
       "localizations": {
         "fr": {
@@ -8007,6 +8097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démarrage du serveur…"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage…"
           }
         }
       }
@@ -8091,6 +8191,26 @@
         }
       }
     },
+    "Stop Using This Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus utiliser ce Mac"
+          }
+        }
+      }
+    },
+    "Stop Using This Mac as the Server?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus utiliser ce Mac comme serveur ?"
+          }
+        }
+      }
+    },
     "Stop Using This Mac as the Server…": {
       "localizations": {
         "fr": {
@@ -8111,22 +8231,22 @@
         }
       }
     },
-    "Stop the Server on This Mac?": {
+    "Stop the server and start it again": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrêter le serveur sur ce Mac ?"
+            "value": "Arrêter le serveur et le démarrer à nouveau"
           }
         }
       }
     },
-    "Stop the server on this Mac; its data stays": {
+    "Stopped": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrêter le serveur sur ce Mac ; ses données restent"
+            "value": "Arrêté"
           }
         }
       }
@@ -8177,6 +8297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synchroniser"
+          }
+        }
+      }
+    },
+    "Sync Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages de synchro…"
           }
         }
       }
@@ -8641,6 +8771,16 @@
         }
       }
     },
+    "The server on this Mac is stopped.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur sur ce Mac est arrêté."
+          }
+        }
+      }
+    },
     "The server refused the token. Check it in Settings > Sync.": {
       "localizations": {
         "fr": {
@@ -8997,6 +9137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désactiver là où la main-d’œuvre de réparation n’est pas taxée : seules les pièces le sont alors"
+          }
+        }
+      }
+    },
+    "Turn the server off for good and disconnect this library; its data stays": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le serveur pour de bon et déconnecter cette bibliothèque ; ses données restent"
           }
         }
       }
@@ -9970,6 +10120,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièces"
+          }
+        }
+      }
+    },
+    "macOS refuses to run this copy of the server because of its signature. Install BenchLog from its latest release, then start the server again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS refuse de faire tourner cette copie du serveur à cause de sa signature. Installez BenchLog depuis sa dernière version publiée, puis démarrez le serveur à nouveau."
           }
         }
       }

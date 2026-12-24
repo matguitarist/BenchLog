@@ -40,6 +40,8 @@ struct BenchLogApp: App {
                 FindCommands(model: model)
                 // Board: sides, zoom, the schematic's matches; File > Open Board….
                 BoardCommands()
+                // Server: Start, Stop, Restart, for the server on this Mac.
+                ServerCommands(model: model)
             }
             CommandGroup(replacing: .newItem) {
                 Button("New Repair…") { model.newRepair() }

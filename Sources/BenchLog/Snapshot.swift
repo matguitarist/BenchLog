@@ -135,6 +135,13 @@ enum Snapshot {
                     await run.pause()
                     await run.capture("settings-sync-server", look, window: WindowShot.otherWindow())
                 }
+                // Paused with Stop Server, then running again.
+                await ServerHost.shared.stopServer(model)
+                await run.forEachAppearance { look in
+                    await run.pause()
+                    await run.capture("settings-sync-server-paused", look, window: WindowShot.otherWindow())
+                }
+                await ServerHost.shared.startServer(model)
                 // Share QR Code: this test server's own token and a made-up library.
                 SyncController.shared.showingQR = true
                 await run.pause()

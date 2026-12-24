@@ -1,5 +1,13 @@
 # Fix log
 
+## 2026-12-24 The server on this Mac stopped for good, and turning it off and on didn't help
+
+Symptom: "Unable to reach the server", then Use This Mac as the Server failed and showed an old line of the server's log (`GET /v1/pull 200 13 ms`) as the reason.
+Cause: macOS remembers who signed the login item's program. The release signs `BenchLogServer` with Developer ID; `build.sh` put a copy in ~/Applications signed with Apple Development under another name, so macOS killed it (Launch Constraint Violation). macOS reads the new signature only at its second try, ten seconds after the refusal, and uses it once the login item is off and on again. The app took "enabled" for "running", so it never turned it off and on.
+Fix: `ServerHost.launch` sees the refusal, waits for the second try, then turns the login item off and on. `check()` asks the server itself whether it runs. `build.sh` signs with Developer ID, under the release's name. Start, Stop and Restart Server are in Settings > Sync and the Server menu.
+Tested: a copy of the app with its own login item, port and folder, signed by one certificate then the other, four times: each time the server started, in about ten seconds more. The first version of this fix only signed like the release, gave up after one second, and failed on the real login item.
+Rule: a login item that is "enabled" isn't running until it answers. Try a fix to a login item on a real one, across a change of signature: the self-test's stand-in never meets launchd. An error quotes only what this attempt wrote to the log.
+
 ## 2026-12-24 Dashboard titles stayed in English in the French app
 
 Symptom: "Needs Attention", "By Status" and "Parts" on the Dashboard, though the catalog had their French.

@@ -9,13 +9,19 @@
 set -euo pipefail
 here=${0:A:h}
 name="BenchLog"
-scratch="$HOME/Library/Developer/$name/build"
+scratch="${BUILD_SCRATCH:-$HOME/Library/Developer/$name/build}"
 config=release
 [[ " $* " == *" --debug "* ]] && config=debug
 
-# Sign with your Apple Development certificate when you have one (Xcode >
-# Settings > Accounts). Otherwise sign ad hoc, which is fine for your own Mac.
+# Sign like a release (Developer ID) when that certificate is here. macOS remembers who signed the
+# server it runs at login, and refuses one signed by another certificate or under another name until
+# BenchLog starts it again (docs/FIXLOG.md, 2026-12-24).
+# Otherwise your Apple Development certificate (Xcode > Settings > Accounts), or ad hoc,
+# which is fine for your own Mac.
 identity="${SIGN_IDENTITY:-}"
+if [[ -z "$identity" ]]; then
+  identity=$(security find-identity -v -p codesigning 2>/dev/null | grep -m1 '"Developer ID Application: ' | awk '{print $2}' || true)
+fi
 if [[ -z "$identity" ]]; then
   # The certificate's hash, not its name: two certificates can share a name.
   identity=$(security find-identity -v -p codesigning 2>/dev/null | grep -m1 '"Apple Development: ' | awk '{print $2}' || true)
@@ -74,7 +80,8 @@ if [[ -d "$framework" ]]; then
 fi
 xattr -cr "$app"
 [[ -d "$app/Contents/Frameworks/Sparkle.framework" ]] && codesign --force --deep --sign "$identity" "$app/Contents/Frameworks/Sparkle.framework" 2>&1 | grep -v "replacing existing signature" || true
-codesign --force --sign "$identity" --identifier com.mathieuares.benchlog.server "$app/Contents/MacOS/${name}Server" 2>&1 | grep -v "replacing existing signature" || true
+# The name release.sh gives it (the file's), for the same reason.
+codesign --force --sign "$identity" --identifier "${name}Server" "$app/Contents/MacOS/${name}Server" 2>&1 | grep -v "replacing existing signature" || true
 codesign --force --sign "$identity" "$app" 2>&1 | grep -v "replacing existing signature" || true
 echo "installed $app (signed: ${identity})"
 # The CLI: the app binary under a short name on PATH (swift-code skill, agent-cli).

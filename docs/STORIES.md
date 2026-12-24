@@ -1067,6 +1067,21 @@ UX:
 Built: `Sources/BenchLog/Agent/` (socket at `~/Library/Application Support/BenchLog/agent.sock`, or `<APP_STORE>.sock`), `.claude/skills/benchlog/SKILL.md`.
 Status: done
 
+### S-087 Start, stop and restart the server on this Mac
+As the owner, I pause the server on this Mac and start it again without disconnecting anything, and I see whether it really runs.
+Depends: S-059
+Acceptance:
+- [self] Stop Server leaves the library connected and nothing answering; syncing then says the server is stopped, without an error.
+- [self] Start Server runs it at the same address and syncs; Restart Server ends with a server that answers.
+- [snap] Settings > Sync shows Running or Stopped, with Stop and Restart, or Start.
+- [manual] The Server menu does the same, and opens Settings > Sync when the server doesn't start.
+- [manual] A server that macOS lists as on but that doesn't answer reads "Not responding", and Restart Server brings it back.
+UX:
+- Flow: Server menu or Settings > Sync -> Stop Server -> Start Server. No question first: nothing is lost
+- States: running, starting, stopped (also after a restart), not responding, not allowed in Login Items, did not start with its reason
+- Words: "Start Server", "Stop Server", "Restart Server"; "Stop Using This Mac as the Server…" stays for turning it off for good
+Status: built, manual checks left
+
 ## Later
 - **v2 iPhone/iPad app** on `BenchLogKit`: camera-first intake and photos at the bench.
 - **Android app** on the same sync API and `docs/SCHEMA.md`.
