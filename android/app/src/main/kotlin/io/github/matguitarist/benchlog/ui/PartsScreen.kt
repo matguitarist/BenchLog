@@ -170,7 +170,7 @@ private fun PartCard(part: Part, country: String) {
 }
 
 /** In the business's currency: the app's own language ("fr") names no country, and would print "¤". */
-private fun formatCents(cents: Int, country: String): String {
+internal fun formatCents(cents: Int, country: String): String {
     val locale = Locale.Builder().setLanguage(Locale.getDefault().language).setRegion(country).build()
     return NumberFormat.getCurrencyInstance(locale).format(cents / 100.0)
 }
