@@ -1,12 +1,52 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "#0041 Clean the 72-pin connector": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#0041 Nettoyer le connecteur à 72 broches"
+          }
+        }
+      }
+    },
+    "#0042 Replace the fan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#0042 Remplacer le ventilateur"
+          }
+        }
+      }
+    },
+    "%@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
     "%@ (%@)": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ (%@)"
+          }
+        }
+      }
+    },
+    "%@ (%lld pins)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$lld broches)"
           }
         }
       }
@@ -51,6 +91,26 @@
         }
       }
     },
+    "%@ pin %lld, no net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ broche %2$lld, aucun réseau"
+          }
+        }
+      }
+    },
+    "%@ pin %lld: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ broche %2$lld : %3$@"
+          }
+        }
+      }
+    },
     "%@ · %@ · %@": {
       "localizations": {
         "fr": {
@@ -91,12 +151,42 @@
         }
       }
     },
+    "%@, %@, done %lld days ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@, terminée il y a %3$lld jours"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
     "%lld d": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld j"
+          }
+        }
+      }
+    },
+    "%lld d on the bench": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j sur l’établi"
           }
         }
       }
@@ -121,6 +211,26 @@
         }
       }
     },
+    "%lld matches": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld résultats"
+          }
+        }
+      }
+    },
+    "%lld more in Repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de plus dans Réparations"
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "fr": {
@@ -131,12 +241,122 @@
         }
       }
     },
+    "%lld parts, %lld nets. Click a part or a pin.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld pièces, %2$lld réseaux. Cliquez sur une pièce ou une broche."
+          }
+        }
+      }
+    },
+    "%lld pins": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld broches"
+          }
+        }
+      }
+    },
+    "%lld pins, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld broches, %2$@"
+          }
+        }
+      }
+    },
+    ", %lld pins on the net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", %lld broches sur le réseau"
+          }
+        }
+      }
+    },
+    ", %lld test points": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", %lld points de test"
+          }
+        }
+      }
+    },
+    ", 1 test point": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", 1 point de test"
+          }
+        }
+      }
+    },
+    "0.452, OL": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0,452, OL"
+          }
+        }
+      }
+    },
     "1 open": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "1 ouverte"
+          }
+        }
+      }
+    },
+    "12k, OL": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12k, OL"
+          }
+        }
+      }
+    },
+    "3.3": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3,3"
+          }
+        }
+      }
+    },
+    ": %lld pins on the net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " : %lld broches sur le réseau"
+          }
+        }
+      }
+    },
+    "A barcode the inventory knows adds one to stock. A new one is looked up at upcitemdb.com for you to review; only the barcode is sent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un code-barres que l’inventaire connaît ajoute une unité au stock. Un nouveau est recherché sur upcitemdb.com pour que vous le vérifiiez; seul le code-barres est envoyé."
           }
         }
       }
@@ -177,6 +397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une pièce absente de votre inventaire ; elle commence comme Requise"
+          }
+        }
+      }
+    },
+    "A warranty repair must follow an earlier repair of the same device.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une réparation sous garantie doit suivre une réparation antérieure du même appareil."
           }
         }
       }
@@ -227,26 +457,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter"
-          }
-        }
-      }
-    },
-    "Add by Barcode": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter par code-barres"
-          }
-        }
-      }
-    },
-    "Add by Barcode…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter par code-barres…"
           }
         }
       }
@@ -391,12 +601,52 @@
         }
       }
     },
+    "Add Reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter la mesure"
+          }
+        }
+      }
+    },
     "Add Shop Device…": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter un appareil de l’atelier…"
+          }
+        }
+      }
+    },
+    "Add Starter Parts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des pièces de départ"
+          }
+        }
+      }
+    },
+    "Add a Claude API Key…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une clé d’API Claude…"
+          }
+        }
+      }
+    },
+    "Add a Claude API key in Settings > Board first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez d’abord une clé d’API Claude dans Réglages > Carte."
           }
         }
       }
@@ -441,6 +691,16 @@
         }
       }
     },
+    "Add a meter reading on the selected pin or net, and see this repair's readings (⌘R)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une mesure sur la broche ou le réseau sélectionné, et voir les mesures de cette réparation (⌘R)"
+          }
+        }
+      }
+    },
     "Add a note…": {
       "localizations": {
         "fr": {
@@ -481,12 +741,32 @@
         }
       }
     },
-    "Add Starter Parts": {
+    "Add by Barcode": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter des pièces de départ"
+            "value": "Ajouter par code-barres"
+          }
+        }
+      }
+    },
+    "Add by Barcode…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter par code-barres…"
+          }
+        }
+      }
+    },
+    "Add it with one in stock": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ajouter avec une unité en stock"
           }
         }
       }
@@ -527,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez les personnes qui vous apportent des appareils."
+          }
+        }
+      }
+    },
+    "Add the schematic PDF to this repair or its device, then open the board again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez le PDF du schéma à cette réparation ou à son appareil, puis rouvrez la carte."
           }
         }
       }
@@ -681,6 +971,26 @@
         }
       }
     },
+    "All Releases": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les versions"
+          }
+        }
+      }
+    },
+    "Allow BenchLog in System Settings > General > Login Items, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez BenchLog dans Réglages Système > Général > Éléments de connexion, puis réessayez."
+          }
+        }
+      }
+    },
     "An internal job has no estimate or invoice.": {
       "localizations": {
         "fr": {
@@ -697,6 +1007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un travail interne sur un appareil de l’atelier, à revendre ou à garder"
+          }
+        }
+      }
+    },
+    "Another server already uses port 8420 on this Mac. Stop it, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un autre serveur utilise déjà le port 8420 sur ce Mac. Arrêtez-le, puis réessayez."
           }
         }
       }
@@ -791,6 +1111,36 @@
         }
       }
     },
+    "Ask Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redemander"
+          }
+        }
+      }
+    },
+    "Ask Claude again about this part": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redemander à Claude au sujet de cette pièce"
+          }
+        }
+      }
+    },
+    "Ask Claude what this part does. Sends its schematic page and pin nets (⌥⌘I)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander à Claude à quoi sert cette pièce. Envoie sa page du schéma et les réseaux de ses broches (⌥⌘I)"
+          }
+        }
+      }
+    },
     "Ask for Approval": {
       "localizations": {
         "fr": {
@@ -827,6 +1177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demandé : %@"
+          }
+        }
+      }
+    },
+    "Asking Claude…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question à Claude…"
           }
         }
       }
@@ -921,6 +1281,16 @@
         }
       }
     },
+    "Backups and Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegardes et corbeille"
+          }
+        }
+      }
+    },
     "Barcode": {
       "localizations": {
         "fr": {
@@ -951,6 +1321,36 @@
         }
       }
     },
+    "BenchLog Help": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aide BenchLog"
+          }
+        }
+      }
+    },
+    "BenchLog can't read %@ boards yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BenchLog ne lit pas encore les cartes %@."
+          }
+        }
+      }
+    },
+    "BenchLog couldn't reach Claude: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BenchLog n’a pas pu joindre Claude : %@"
+          }
+        }
+      }
+    },
     "BenchLog imports PDF and Markdown files.": {
       "localizations": {
         "fr": {
@@ -971,12 +1371,92 @@
         }
       }
     },
+    "Black": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noir"
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleu"
+          }
+        }
+      }
+    },
+    "Board": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte"
+          }
+        }
+      }
+    },
+    "Board Colors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleurs de la carte"
+          }
+        }
+      }
+    },
+    "Board colors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couleurs de la carte"
+          }
+        }
+      }
+    },
+    "Board, bottom side": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte, côté dessous"
+          }
+        }
+      }
+    },
+    "Board, top side": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte, côté dessus"
+          }
+        }
+      }
+    },
     "Boardview": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Boardview"
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dessous"
           }
         }
       }
@@ -1031,6 +1511,16 @@
         }
       }
     },
+    "By Status": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par statut"
+          }
+        }
+      }
+    },
     "Cable": {
       "localizations": {
         "fr": {
@@ -1047,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Câbles"
+          }
+        }
+      }
+    },
+    "Can't Open Board": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir la carte"
           }
         }
       }
@@ -1221,6 +1721,16 @@
         }
       }
     },
+    "Change this to your Tailscale or tunnel address if the phone connects away from the shop": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacez par votre adresse Tailscale ou tunnel si le téléphone se connecte hors de l’atelier"
+          }
+        }
+      }
+    },
     "Change what this guide and the others in its folder cover": {
       "localizations": {
         "fr": {
@@ -1291,12 +1801,42 @@
         }
       }
     },
+    "Check the device in again under the warranty of this repair": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre l’appareil sous la garantie de cette réparation"
+          }
+        }
+      }
+    },
     "Choose All to see every repair.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez Toutes pour voir toutes les réparations."
+          }
+        }
+      }
+    },
+    "Choose a Topic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un sujet"
+          }
+        }
+      }
+    },
+    "Choose a board file. A schematic PDF in the same folder opens beside it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un fichier de carte. Un PDF de schéma dans le même dossier s’ouvre à côté."
           }
         }
       }
@@ -1341,6 +1881,16 @@
         }
       }
     },
+    "Choose the schematic PDF": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir le PDF du schéma"
+          }
+        }
+      }
+    },
     "Choose which parts the page shows": {
       "localizations": {
         "fr": {
@@ -1371,12 +1921,92 @@
         }
       }
     },
+    "Claude API key": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé d’API Claude"
+          }
+        }
+      }
+    },
+    "Claude couldn't answer: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude n’a pas pu répondre : %@"
+          }
+        }
+      }
+    },
+    "Claude declined to answer about this part.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude a refusé de répondre au sujet de cette pièce."
+          }
+        }
+      }
+    },
+    "Claude didn't accept the API key. Check it in Settings > Board.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude n’a pas accepté la clé d’API. Vérifiez-la dans Réglages > Carte."
+          }
+        }
+      }
+    },
+    "Claude is busy. Try again in a minute.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude est occupé. Réessayez dans une minute."
+          }
+        }
+      }
+    },
+    "Claude's answer, from the schematic page. Check it against the board.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponse de Claude, d’après la page du schéma. Vérifiez-la sur la carte."
+          }
+        }
+      }
+    },
     "Clear": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Effacer"
+          }
+        }
+      }
+    },
+    "Clear Selection": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer la sélection"
+          }
+        }
+      }
+    },
+    "Click a page to see it large. Double-click a name to find it on the board.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur une page pour l’agrandir. Double-cliquez sur un nom pour le trouver sur la carte."
           }
         }
       }
@@ -1447,68 +2077,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "État"
-          }
-        }
-      }
-    },
-    "Report a Problem…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Signaler un problème…"
-          }
-        }
-      }
-    },
-    "Show Log": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le journal"
-          }
-        }
-      }
-    },
-    "What’s New in %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés de %@"
-          }
-        }
-      }
-    },
-    "condition.new": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neuf"
-          }
-        }
-      }
-    },
-    "condition.used": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Used"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usagé"
           }
         }
       }
@@ -1593,6 +2161,16 @@
         }
       }
     },
+    "Continue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        }
+      }
+    },
     "Controller": {
       "localizations": {
         "fr": {
@@ -1623,6 +2201,16 @@
         }
       }
     },
+    "Copy Setup Link": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le lien de configuration"
+          }
+        }
+      }
+    },
     "Copy photos or files from your Mac into this record": {
       "localizations": {
         "fr": {
@@ -1633,12 +2221,42 @@
         }
       }
     },
+    "Copy the address other Macs enter in Settings > Sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier l’adresse que les autres Mac entrent dans Réglages > Synchro"
+          }
+        }
+      }
+    },
+    "Copy the benchlog://sync setup link to the clipboard": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le lien de configuration benchlog://sync dans le presse-papiers"
+          }
+        }
+      }
+    },
     "Copy the library key, to join another device to this library": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Copier la clé de bibliothèque, pour joindre un autre appareil à cette bibliothèque"
+          }
+        }
+      }
+    },
+    "Copy the token other Macs enter in Settings > Sync": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le jeton que les autres Mac entrent dans Réglages > Synchro"
           }
         }
       }
@@ -1793,6 +2411,16 @@
         }
       }
     },
+    "Current": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courant"
+          }
+        }
+      }
+    },
     "Customer": {
       "localizations": {
         "fr": {
@@ -1843,6 +2471,16 @@
         }
       }
     },
+    "Dashboard": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tableau de bord"
+          }
+        }
+      }
+    },
     "Date": {
       "localizations": {
         "fr": {
@@ -1889,6 +2527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer définitivement les anciens éléments ?"
+          }
+        }
+      }
+    },
+    "Delete Reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la mesure"
           }
         }
       }
@@ -2023,6 +2671,26 @@
         }
       }
     },
+    "Dielectric": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diélectrique"
+          }
+        }
+      }
+    },
+    "Diode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diode"
+          }
+        }
+      }
+    },
     "Discard": {
       "localizations": {
         "fr": {
@@ -2133,6 +2801,16 @@
         }
       }
     },
+    "Double-click a name to find it on the board.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-cliquez sur un nom pour le trouver sur la carte."
+          }
+        }
+      }
+    },
     "Draft": {
       "localizations": {
         "fr": {
@@ -2159,66 +2837,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déposez des photos ou des fichiers ici, collez-les ou utilisez Fichier > Importer depuis l’iPhone."
-          }
-        }
-      }
-    },
-    "A barcode the inventory knows adds one to stock. A new one is looked up at upcitemdb.com for you to review; only the barcode is sent.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un code-barres que l’inventaire connaît ajoute une unité au stock. Un nouveau est recherché sur upcitemdb.com pour que vous le vérifiiez; seul le code-barres est envoyé."
-          }
-        }
-      }
-    },
-    "No Counter Sale Selected": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune vente au comptoir sélectionnée"
-          }
-        }
-      }
-    },
-    "No Counter Sales": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune vente au comptoir"
-          }
-        }
-      }
-    },
-    "Open Counter Sale": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir la vente au comptoir"
-          }
-        }
-      }
-    },
-    "Review the new part for %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifiez la nouvelle pièce pour %@"
-          }
-        }
-      }
-    },
-    "Add it with one in stock": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’ajouter avec une unité en stock"
           }
         }
       }
@@ -2333,6 +2951,16 @@
         }
       }
     },
+    "Enlarge Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrandir la page"
+          }
+        }
+      }
+    },
     "Enter a name.": {
       "localizations": {
         "fr": {
@@ -2393,12 +3021,42 @@
         }
       }
     },
+    "Estimates and Invoices": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimations et factures"
+          }
+        }
+      }
+    },
     "Estimates are valid for": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Durée de validité des estimations"
+          }
+        }
+      }
+    },
+    "Exit Full Board": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Carte entière"
+          }
+        }
+      }
+    },
+    "Explain This Part": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expliquer cette pièce"
           }
         }
       }
@@ -2423,6 +3081,16 @@
         }
       }
     },
+    "Find Part or Net…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver une pièce ou un réseau…"
+          }
+        }
+      }
+    },
     "Find in Guide": {
       "localizations": {
         "fr": {
@@ -2443,6 +3111,16 @@
         }
       }
     },
+    "Find in Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver dans le schéma"
+          }
+        }
+      }
+    },
     "Find text in this guide (⌘F)": {
       "localizations": {
         "fr": {
@@ -2453,12 +3131,32 @@
         }
       }
     },
+    "Find words on every page. Return shows the next match (⌘F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver des mots sur chaque page. Retour affiche le résultat suivant (⌘F)"
+          }
+        }
+      }
+    },
     "Fit": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ajuster"
+          }
+        }
+      }
+    },
+    "Fit the page (⌘0)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuster la page (⌘0)"
           }
         }
       }
@@ -2563,22 +3261,12 @@
         }
       }
     },
-    "Game": {
+    "Full Board": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeu"
-          }
-        }
-      }
-    },
-    "Games": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeux"
+            "value": "Carte entière"
           }
         }
       }
@@ -2613,12 +3301,52 @@
         }
       }
     },
+    "Game": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu"
+          }
+        }
+      }
+    },
+    "Games": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeux"
+          }
+        }
+      }
+    },
     "General": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Général"
+          }
+        }
+      }
+    },
+    "Get a key at console.anthropic.com": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtenez une clé sur console.anthropic.com"
+          }
+        }
+      }
+    },
+    "Getting Started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premiers pas"
           }
         }
       }
@@ -2669,6 +3397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "S’ajoute à l’historique du client"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vert"
           }
         }
       }
@@ -2763,6 +3501,16 @@
         }
       }
     },
+    "Hide Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le schéma"
+          }
+        }
+      }
+    },
     "Hide the passcode": {
       "localizations": {
         "fr": {
@@ -2779,6 +3527,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer le code (⌥⌘P)"
+          }
+        }
+      }
+    },
+    "Hide the schematic (⌥⌘S)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le schéma (⌥⌘S)"
+          }
+        }
+      }
+    },
+    "High Contrast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste élevé"
           }
         }
       }
@@ -2823,6 +3591,16 @@
         }
       }
     },
+    "How the Board window paints a board. A lit net always uses the accent color.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment la fenêtre Carte peint une carte. Un réseau allumé prend toujours la couleur d’accentuation."
+          }
+        }
+      }
+    },
     "Import": {
       "localizations": {
         "fr": {
@@ -2849,6 +3627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer ^[%lld guide](inflect: true)"
+          }
+        }
+      }
+    },
+    "In Part Info, Explain This Part asks Claude what a part does. Only that part's schematic page, its value, and its pin nets are sent to Anthropic, never a customer or a repair. Each answer is kept with the schematic and costs a few cents on your Anthropic account.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Infos sur la pièce, Expliquer cette pièce demande à Claude à quoi sert une pièce. Seuls la page du schéma de cette pièce, sa valeur et les réseaux de ses broches sont envoyés à Anthropic, jamais un client ni une réparation. Chaque réponse est gardée avec le schéma et coûte quelques cents sur votre compte Anthropic."
           }
         }
       }
@@ -3103,6 +3891,16 @@
         }
       }
     },
+    "Keep the shop’s library on this Mac: the server runs even when BenchLog is closed, and other Macs connect to it on the shop network. This Mac must stay on.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez la bibliothèque de l’atelier sur ce Mac : le serveur tourne même quand BenchLog est fermé, et les autres Mac s’y connectent sur le réseau de l’atelier. Ce Mac doit rester allumé."
+          }
+        }
+      }
+    },
     "Keeps the last %lld daily backups; backups you make yourself stay.": {
       "localizations": {
         "fr": {
@@ -3123,6 +3921,16 @@
         }
       }
     },
+    "Keyboard Shortcuts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis clavier"
+          }
+        }
+      }
+    },
     "Kind": {
       "localizations": {
         "fr": {
@@ -3133,34 +3941,12 @@
         }
       }
     },
-    "kind.part": {
+    "LED": {
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Part"
-          }
-        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pièce"
-          }
-        }
-      }
-    },
-    "kind.parts": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parts"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pièces"
+            "value": "DEL"
           }
         }
       }
@@ -3291,6 +4077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logo"
+          }
+        }
+      }
+    },
+    "Look for the net or the part in the schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher le réseau ou la pièce dans le schéma"
           }
         }
       }
@@ -3465,6 +4261,16 @@
         }
       }
     },
+    "Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        }
+      }
+    },
     "Model": {
       "localizations": {
         "fr": {
@@ -3565,6 +4371,26 @@
         }
       }
     },
+    "Needs Attention": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À surveiller"
+          }
+        }
+      }
+    },
+    "Net %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réseau %@"
+          }
+        }
+      }
+    },
     "Never": {
       "localizations": {
         "fr": {
@@ -3635,16 +4461,6 @@
         }
       }
     },
-    "New part · %lld in stock": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouvelle pièce · %lld en stock"
-          }
-        }
-      }
-    },
     "New Part…": {
       "localizations": {
         "fr": {
@@ -3685,6 +4501,16 @@
         }
       }
     },
+    "New part · %lld in stock": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle pièce · %lld en stock"
+          }
+        }
+      }
+    },
     "Newfoundland and Labrador": {
       "localizations": {
         "fr": {
@@ -3705,12 +4531,62 @@
         }
       }
     },
+    "Next Match": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultat suivant"
+          }
+        }
+      }
+    },
+    "Next Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page suivante"
+          }
+        }
+      }
+    },
+    "Next in Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant dans le schéma"
+          }
+        }
+      }
+    },
     "No Closed Repairs": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aucune réparation fermée"
+          }
+        }
+      }
+    },
+    "No Counter Sale Selected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune vente au comptoir sélectionnée"
+          }
+        }
+      }
+    },
+    "No Counter Sales": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune vente au comptoir"
           }
         }
       }
@@ -3805,16 +4681,6 @@
         }
       }
     },
-    "No notes": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune note"
-          }
-        }
-      }
-    },
     "No Open Repairs": {
       "localizations": {
         "fr": {
@@ -3845,12 +4711,12 @@
         }
       }
     },
-    "No product found for %@": {
+    "No Repair": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun produit trouvé pour %@"
+            "value": "Aucune réparation"
           }
         }
       }
@@ -3891,6 +4757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune commande de réapprovisionnement"
+          }
+        }
+      }
+    },
+    "No Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun schéma"
           }
         }
       }
@@ -3965,6 +4841,36 @@
         }
       }
     },
+    "No matches": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat"
+          }
+        }
+      }
+    },
+    "No net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun réseau"
+          }
+        }
+      }
+    },
+    "No notes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune note"
+          }
+        }
+      }
+    },
     "No notes yet": {
       "localizations": {
         "fr": {
@@ -4005,12 +4911,42 @@
         }
       }
     },
+    "No product found for %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun produit trouvé pour %@"
+          }
+        }
+      }
+    },
+    "No readings on this board yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune mesure sur cette carte pour l’instant."
+          }
+        }
+      }
+    },
     "No repairs yet": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aucune réparation pour l’instant"
+          }
+        }
+      }
+    },
+    "No schematic is open beside the board.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun schéma n’est ouvert à côté de la carte."
           }
         }
       }
@@ -4075,22 +5011,22 @@
         }
       }
     },
-    "Not on a repair yet": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sur aucune réparation pour l’instant"
-          }
-        }
-      }
-    },
     "Not Refunded": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Non remboursée"
+          }
+        }
+      }
+    },
+    "Not a warranty repair": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas une réparation sous garantie"
           }
         }
       }
@@ -4115,6 +5051,16 @@
         }
       }
     },
+    "Not on a repair yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur aucune réparation pour l’instant"
+          }
+        }
+      }
+    },
     "Not set": {
       "localizations": {
         "fr": {
@@ -4131,6 +5077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Note"
+          }
+        }
+      }
+    },
+    "Note (optional)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note (facultative)"
           }
         }
       }
@@ -4175,12 +5131,32 @@
         }
       }
     },
+    "Nothing needs attention": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à surveiller"
+          }
+        }
+      }
+    },
     "Nothing of This Kind": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Rien de ce type"
+          }
+        }
+      }
+    },
+    "Nothing on the Bench": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien sur l’établi"
           }
         }
       }
@@ -4265,22 +5241,22 @@
         }
       }
     },
-    "On order": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En commande"
-          }
-        }
-      }
-    },
     "On Repairs": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sur des réparations"
+          }
+        }
+      }
+    },
+    "On order": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En commande"
           }
         }
       }
@@ -4345,6 +5321,46 @@
         }
       }
     },
+    "Open %@ in Parts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir %@ dans Pièces"
+          }
+        }
+      }
+    },
+    "Open Board": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la carte"
+          }
+        }
+      }
+    },
+    "Open Board…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une carte…"
+          }
+        }
+      }
+    },
+    "Open Counter Sale": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la vente au comptoir"
+          }
+        }
+      }
+    },
     "Open Customer": {
       "localizations": {
         "fr": {
@@ -4365,6 +5381,16 @@
         }
       }
     },
+    "Open Login Items": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les éléments de connexion"
+          }
+        }
+      }
+    },
     "Open PDF": {
       "localizations": {
         "fr": {
@@ -4381,6 +5407,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir la réparation"
+          }
+        }
+      }
+    },
+    "Open Repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réparations en cours"
+          }
+        }
+      }
+    },
+    "Open Settings (⌘,)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages (⌘,)"
+          }
+        }
+      }
+    },
+    "Open a Warranty Repair…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une réparation sous garantie…"
           }
         }
       }
@@ -4435,6 +5491,16 @@
         }
       }
     },
+    "Open in Default App": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans l’app par défaut"
+          }
+        }
+      }
+    },
     "Open in Window": {
       "localizations": {
         "fr": {
@@ -4451,6 +5517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir la réparation %@"
+          }
+        }
+      }
+    },
+    "Open repairs whose promised date has passed. Show the open repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réparations en cours dont la date promise est passée. Afficher les réparations en cours"
           }
         }
       }
@@ -4495,12 +5571,42 @@
         }
       }
     },
+    "Open this month in Reports": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir ce mois dans Rapports"
+          }
+        }
+      }
+    },
+    "Open this repair as the warranty of an earlier repair of the same device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir cette réparation sous la garantie d’une réparation antérieure du même appareil"
+          }
+        }
+      }
+    },
     "Open “%@” on the Guides page": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir « %@ » dans Guides"
+          }
+        }
+      }
+    },
+    "Opened as the warranty of an earlier repair of this device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverte sous la garantie d’une réparation antérieure de cet appareil"
           }
         }
       }
@@ -4575,6 +5681,26 @@
         }
       }
     },
+    "Other Macs connect with": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les autres Mac se connectent avec"
+          }
+        }
+      }
+    },
+    "Other Macs stop syncing until they connect to another server. The server’s data stays on this Mac, and this Mac keeps its copy of the library.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les autres Mac cessent de se synchroniser jusqu’à ce qu’ils se connectent à un autre serveur. Les données du serveur restent sur ce Mac, et ce Mac garde sa copie de la bibliothèque."
+          }
+        }
+      }
+    },
     "Other Parts": {
       "localizations": {
         "fr": {
@@ -4591,6 +5717,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dépasse les %@ approuvés"
+          }
+        }
+      }
+    },
+    "Overdue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En retard"
+          }
+        }
+      }
+    },
+    "Overdue %lld d": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En retard de %lld j"
           }
         }
       }
@@ -4625,6 +5771,46 @@
         }
       }
     },
+    "Package": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boîtier"
+          }
+        }
+      }
+    },
+    "Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "Pages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages"
+          }
+        }
+      }
+    },
     "Paid": {
       "localizations": {
         "fr": {
@@ -4651,6 +5837,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pièce"
+          }
+        }
+      }
+    },
+    "Part Info": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Infos sur la pièce"
+          }
+        }
+      }
+    },
+    "Part Number": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de pièce"
+          }
+        }
+      }
+    },
+    "Part or Net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièce ou réseau"
           }
         }
       }
@@ -4691,6 +5907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les pièces arrivent bientôt"
+          }
+        }
+      }
+    },
+    "Parts and Inventory": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièces et inventaire"
           }
         }
       }
@@ -4895,6 +6121,46 @@
         }
       }
     },
+    "Pin %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broche %@"
+          }
+        }
+      }
+    },
+    "Pin %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broche %lld"
+          }
+        }
+      }
+    },
+    "Pins": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broches"
+          }
+        }
+      }
+    },
+    "Power": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puissance"
+          }
+        }
+      }
+    },
     "Preview of the accent color": {
       "localizations": {
         "fr": {
@@ -4911,6 +6177,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Précédent"
+          }
+        }
+      }
+    },
+    "Previous Match": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultat précédent"
+          }
+        }
+      }
+    },
+    "Previous Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page précédente"
+          }
+        }
+      }
+    },
+    "Previous in Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Précédent dans le schéma"
           }
         }
       }
@@ -5055,6 +6351,16 @@
         }
       }
     },
+    "Promised Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promise aujourd’hui"
+          }
+        }
+      }
+    },
     "Promised for": {
       "localizations": {
         "fr": {
@@ -5101,6 +6407,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mettre chaque pièce en stock bas sur le brouillon de son fournisseur, assez pour atteindre deux fois son seuil"
+          }
+        }
+      }
+    },
+    "Put the schematic PDF in the board's folder, then open the board again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placez le PDF du schéma dans le dossier de la carte, puis rouvrez la carte."
+          }
+        }
+      }
+    },
+    "Put the schematic and the view back (⇧⌘F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre le schéma et la vue (⇧⌘F)"
           }
         }
       }
@@ -5195,12 +6521,52 @@
         }
       }
     },
+    "Reading the board…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de la carte…"
+          }
+        }
+      }
+    },
     "Reading the folder…": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lecture du dossier…"
+          }
+        }
+      }
+    },
+    "Readings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesures"
+          }
+        }
+      }
+    },
+    "Readings are kept on a repair. Open this board from a repair, or from a device with a repair in progress.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mesures sont gardées sur une réparation. Ouvrez cette carte depuis une réparation, ou depuis un appareil qui a une réparation en cours."
+          }
+        }
+      }
+    },
+    "Readings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesures…"
           }
         }
       }
@@ -5525,6 +6891,16 @@
         }
       }
     },
+    "Report a Problem…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler un problème…"
+          }
+        }
+      }
+    },
     "Report on a month, a quarter, or a year": {
       "localizations": {
         "fr": {
@@ -5541,6 +6917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rapports"
+          }
+        }
+      }
+    },
+    "Resistance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résistance"
           }
         }
       }
@@ -5615,6 +7001,16 @@
         }
       }
     },
+    "Review the new part for %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez la nouvelle pièce pour %@"
+          }
+        }
+      }
+    },
     "Revision": {
       "localizations": {
         "fr": {
@@ -5645,102 +7041,12 @@
         }
       }
     },
-    "Scan boxes to add them to the inventory (⇧⌘B)": {
+    "Run the BenchLog server on this Mac and connect this library to it": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lire le code-barres des boîtes pour les ajouter à l’inventaire (⇧⌘B)"
-          }
-        }
-      }
-    },
-    "Scan or type a UPC or EAN": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lisez ou tapez un CUP ou un EAN"
-          }
-        }
-      }
-    },
-    "Select a sale to see its items and its invoice.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez une vente pour voir ses articles et sa facture."
-          }
-        }
-      }
-    },
-    "Sell parts or items without a repair (⌥⌘N)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vendre des pièces ou des articles sans réparation (⌥⌘N)"
-          }
-        }
-      }
-    },
-    "Sell parts or items without a repair, to a customer or a walk-in.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vendez des pièces ou des articles sans réparation, à un client ou à un client de passage."
-          }
-        }
-      }
-    },
-    "Set its kind, cost, and price": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Régler son type, son coût et son prix"
-          }
-        }
-      }
-    },
-    "Shelf, bin, or drawer": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Étagère, bac ou tiroir"
-          }
-        }
-      }
-    },
-    "Show All Kinds": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher tous les types"
-          }
-        }
-      }
-    },
-    "Show one kind of part": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher un seul type de pièce"
-          }
-        }
-      }
-    },
-    "Skip": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passer"
+            "value": "Faire tourner le serveur BenchLog sur ce Mac et y connecter cette bibliothèque"
           }
         }
       }
@@ -5805,6 +7111,16 @@
         }
       }
     },
+    "Save Key": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer la clé"
+          }
+        }
+      }
+    },
     "Save the business details (⌘S); new documents use them": {
       "localizations": {
         "fr": {
@@ -5831,6 +7147,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer les factures et notes de crédit de la période en tableur, une taxe par colonne"
+          }
+        }
+      }
+    },
+    "Saved in the Keychain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrée dans le trousseau"
+          }
+        }
+      }
+    },
+    "Scan boxes to add them to the inventory (⇧⌘B)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire le code-barres des boîtes pour les ajouter à l’inventaire (⇧⌘B)"
+          }
+        }
+      }
+    },
+    "Scan or type a UPC or EAN": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez ou tapez un CUP ou un EAN"
+          }
+        }
+      }
+    },
+    "Scan to Connect": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanner pour connecter"
+          }
+        }
+      }
+    },
+    "Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schéma"
           }
         }
       }
@@ -5865,12 +7231,42 @@
         }
       }
     },
+    "Search Help": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher dans l’aide"
+          }
+        }
+      }
+    },
     "Search parts or type a new one": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Chercher une pièce ou en taper une nouvelle"
+          }
+        }
+      }
+    },
+    "See page %lld large": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrandir la page %lld"
+          }
+        }
+      }
+    },
+    "Select %@ on the board": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner %@ sur la carte"
           }
         }
       }
@@ -5905,6 +7301,16 @@
         }
       }
     },
+    "Select a part or a net to find it here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une pièce ou un réseau pour le trouver ici."
+          }
+        }
+      }
+    },
     "Select a part to see its stock and the models it fits.": {
       "localizations": {
         "fr": {
@@ -5915,12 +7321,32 @@
         }
       }
     },
+    "Select a pin, a net, or a test point to add a reading.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une broche, un réseau ou un point de test pour ajouter une mesure."
+          }
+        }
+      }
+    },
     "Select a repair to see its details and timeline.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sélectionnez une réparation pour voir ses détails et son historique."
+          }
+        }
+      }
+    },
+    "Select a sale to see its items and its invoice.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez une vente pour voir ses articles et sa facture."
           }
         }
       }
@@ -5941,6 +7367,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vendre des pièces ou des articles à ce client sans réparation (⌥⌘N)"
+          }
+        }
+      }
+    },
+    "Sell parts or items without a repair (⌥⌘N)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendre des pièces ou des articles sans réparation (⌥⌘N)"
+          }
+        }
+      }
+    },
+    "Sell parts or items without a repair, to a customer or a walk-in.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendez des pièces ou des articles sans réparation, à un client ou à un client de passage."
           }
         }
       }
@@ -5975,6 +7421,16 @@
         }
       }
     },
+    "Sends only this part's schematic page, its value, and its pin nets to Anthropic.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N’envoie à Anthropic que la page du schéma de cette pièce, sa valeur et les réseaux de ses broches."
+          }
+        }
+      }
+    },
     "Serial or IMEI": {
       "localizations": {
         "fr": {
@@ -5991,6 +7447,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Serveur"
+          }
+        }
+      }
+    },
+    "Server on This Mac": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur sur ce Mac"
+          }
+        }
+      }
+    },
+    "Set Up the Shop Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer le serveur d’atelier"
+          }
+        }
+      }
+    },
+    "Set its kind, cost, and price": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Régler son type, son coût et son prix"
           }
         }
       }
@@ -6015,12 +7501,52 @@
         }
       }
     },
+    "Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Share QR Code…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager le code QR…"
+          }
+        }
+      }
+    },
+    "Shelf, bin, or drawer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étagère, bac ou tiroir"
+          }
+        }
+      }
+    },
     "Shop": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Atelier"
+          }
+        }
+      }
+    },
+    "Shop Devices": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils de l’atelier"
           }
         }
       }
@@ -6045,12 +7571,42 @@
         }
       }
     },
+    "Show All Kinds": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher tous les types"
+          }
+        }
+      }
+    },
+    "Show Bottom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le dessous"
+          }
+        }
+      }
+    },
     "Show Closed": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher les fermées"
+          }
+        }
+      }
+    },
+    "Show Data Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le dossier de données"
           }
         }
       }
@@ -6065,12 +7621,72 @@
         }
       }
     },
+    "Show Log": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le journal"
+          }
+        }
+      }
+    },
     "Show Passcode": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher le code"
+          }
+        }
+      }
+    },
+    "Show Repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les réparations"
+          }
+        }
+      }
+    },
+    "Show Reports": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les rapports"
+          }
+        }
+      }
+    },
+    "Show Schematic": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le schéma"
+          }
+        }
+      }
+    },
+    "Show Top": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le dessus"
+          }
+        }
+      }
+    },
+    "Show a QR code to connect a phone or another device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher un code QR pour connecter un téléphone ou un autre appareil"
           }
         }
       }
@@ -6105,6 +7721,16 @@
         }
       }
     },
+    "Show one kind of part": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher un seul type de pièce"
+          }
+        }
+      }
+    },
     "Show the Year": {
       "localizations": {
         "fr": {
@@ -6131,6 +7757,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher le résultat suivant (⌘G)"
+          }
+        }
+      }
+    },
+    "Show the next page (→)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la page suivante (→)"
+          }
+        }
+      }
+    },
+    "Show the open repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les réparations en cours"
+          }
+        }
+      }
+    },
+    "Show the part's value, pages, and pins (⌘I)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la valeur, les pages et les broches de la pièce (⌘I)"
           }
         }
       }
@@ -6185,12 +7841,112 @@
         }
       }
     },
+    "Show the previous page (←)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la page précédente (←)"
+          }
+        }
+      }
+    },
+    "Show the repairs ready for pickup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les réparations prêtes à ramasser"
+          }
+        }
+      }
+    },
+    "Show the repairs ready for pickup; To Collect marks the ones with no paid invoice": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les réparations prêtes à ramasser ; À encaisser marque celles sans facture payée"
+          }
+        }
+      }
+    },
+    "Show the schematic (⌥⌘S)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le schéma (⌥⌘S)"
+          }
+        }
+      }
+    },
+    "Show the server’s library and files in the Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la bibliothèque et les fichiers du serveur dans le Finder"
+          }
+        }
+      }
+    },
+    "Show the top or the bottom of the board (⌘1, ⌘2, or Space)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le dessus ou le dessous de la carte (⌘1, ⌘2 ou Espace)"
+          }
+        }
+      }
+    },
+    "Show the whole board (⌘0)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher toute la carte (⌘0)"
+          }
+        }
+      }
+    },
+    "Show the whole board in the whole window (⇧⌘F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher toute la carte dans toute la fenêtre (⇧⌘F)"
+          }
+        }
+      }
+    },
     "Show this guide on repairs for these devices": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Afficher ce guide sur les réparations de ces appareils"
+          }
+        }
+      }
+    },
+    "Side": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Côté"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
           }
         }
       }
@@ -6215,6 +7971,16 @@
         }
       }
     },
+    "Standard": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        }
+      }
+    },
     "Start Anyway": {
       "localizations": {
         "fr": {
@@ -6231,6 +7997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commencer sans approbation ?"
+          }
+        }
+      }
+    },
+    "Starting the server…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage du serveur…"
           }
         }
       }
@@ -6305,12 +8081,52 @@
         }
       }
     },
+    "Stop Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le serveur"
+          }
+        }
+      }
+    },
+    "Stop Using This Mac as the Server…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus utiliser ce Mac comme serveur…"
+          }
+        }
+      }
+    },
     "Stop syncing; this Mac keeps its copy of the library": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Arrêter la synchronisation ; ce Mac garde sa copie de la bibliothèque"
+          }
+        }
+      }
+    },
+    "Stop the Server on This Mac?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le serveur sur ce Mac ?"
+          }
+        }
+      }
+    },
+    "Stop the server on this Mac; its data stays": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter le serveur sur ce Mac ; ses données restent"
           }
         }
       }
@@ -6361,6 +8177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synchroniser"
+          }
+        }
+      }
+    },
+    "Sync and the Shop Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchro et serveur d’atelier"
           }
         }
       }
@@ -6515,6 +8341,26 @@
         }
       }
     },
+    "Test point %lld, %@, no net": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point de test %1$lld, %2$@, aucun réseau"
+          }
+        }
+      }
+    },
+    "Test point %lld, %@: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point de test %1$lld, %2$@ : %3$@"
+          }
+        }
+      }
+    },
     "That is not a barcode. Check the digits, or leave it empty.": {
       "localizations": {
         "fr": {
@@ -6531,6 +8377,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce n’est pas un code-barres. Vérifiez les chiffres."
+          }
+        }
+      }
+    },
+    "The board file is damaged: %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier de la carte est endommagé : %@."
+          }
+        }
+      }
+    },
+    "The board file is no longer in the library.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier de la carte n’est plus dans la bibliothèque."
           }
         }
       }
@@ -6715,6 +8581,16 @@
         }
       }
     },
+    "The schematic gives no value for this part.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le schéma ne donne aucune valeur pour cette pièce."
+          }
+        }
+      }
+    },
     "The server already holds another library (%lld items). This Mac’s library is backed up, then replaced by the server’s.": {
       "localizations": {
         "fr": {
@@ -6731,6 +8607,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le serveur a répondu %1$lld : %2$@"
+          }
+        }
+      }
+    },
+    "The server did not start.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur n’a pas démarré."
+          }
+        }
+      }
+    },
+    "The server made no token.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur n’a pas créé de jeton."
+          }
+        }
+      }
+    },
+    "The server on this Mac holds another library (%lld items). Connect to it from Settings > Sync with its address and library key, or move its folder away.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur sur ce Mac contient une autre bibliothèque (%lld éléments). Connectez-vous-y depuis Réglages > Synchro avec son adresse et sa clé de bibliothèque, ou déplacez son dossier."
           }
         }
       }
@@ -6805,12 +8711,52 @@
         }
       }
     },
+    "They also need the library key below. Away from the shop, use this Mac’s Tailscale name as the address.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il leur faut aussi la clé de bibliothèque ci-dessous. Hors de l’atelier, utilisez le nom Tailscale de ce Mac comme adresse."
+          }
+        }
+      }
+    },
     "They have been in the Trash for over %lld days. This cannot be undone.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ils sont dans la corbeille depuis plus de %lld jours. Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "This .fz board is scrambled, and BenchLog doesn't have its key.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette carte .fz est brouillée, et BenchLog n’a pas sa clé."
+          }
+        }
+      }
+    },
+    "This Mac as the Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce Mac comme serveur"
+          }
+        }
+      }
+    },
+    "This QR code includes your server address, token, and library key. Keep it private.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce code QR contient l’adresse du serveur, le jeton et la clé de bibliothèque. Gardez-le privé."
           }
         }
       }
@@ -6861,6 +8807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce modèle"
+          }
+        }
+      }
+    },
+    "This part isn't in the schematic, so there is no page to send.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette pièce n’est pas dans le schéma, il n’y a donc aucune page à envoyer."
           }
         }
       }
@@ -6985,6 +8941,26 @@
         }
       }
     },
+    "Tolerance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tolérance"
+          }
+        }
+      }
+    },
+    "Top": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dessus"
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "fr": {
@@ -7021,6 +8997,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désactiver là où la main-d’œuvre de réparation n’est pas taxée : seules les pièces le sont alors"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
+    "Type a number, with k or M for ohms, or OL.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapez un nombre, avec k ou M pour les ohms, ou OL."
+          }
+        }
+      }
+    },
+    "UPC or EAN": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CUP ou EAN"
           }
         }
       }
@@ -7155,6 +9161,16 @@
         }
       }
     },
+    "Unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        }
+      }
+    },
     "Unpaid": {
       "localizations": {
         "fr": {
@@ -7171,16 +9187,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jusqu’à, avant taxes"
-          }
-        }
-      }
-    },
-    "UPC or EAN": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CUP ou EAN"
           }
         }
       }
@@ -7225,6 +9231,26 @@
         }
       }
     },
+    "Use This Mac as the Server": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser ce Mac comme serveur"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeur"
+          }
+        }
+      }
+    },
     "Vendor": {
       "localizations": {
         "fr": {
@@ -7241,6 +9267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Voltage": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tension"
           }
         }
       }
@@ -7271,6 +9307,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Client de passage"
+          }
+        }
+      }
+    },
+    "Warranty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie"
+          }
+        }
+      }
+    },
+    "Warranty Repairs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réparations sous garantie"
+          }
+        }
+      }
+    },
+    "Warranty of": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garantie de"
           }
         }
       }
@@ -7415,6 +9481,26 @@
         }
       }
     },
+    "What’s New in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés de %@"
+          }
+        }
+      }
+    },
+    "What’s New in %@ %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés de %1$@ %2$@"
+          }
+        }
+      }
+    },
     "Who is buying; a walk-in sale is invoiced with no name and filed with the shop": {
       "localizations": {
         "fr": {
@@ -7515,6 +9601,36 @@
         }
       }
     },
+    "Zoom in (⌘+)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom avant (⌘+)"
+          }
+        }
+      }
+    },
+    "Zoom out (⌘−)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom arrière (⌘−)"
+          }
+        }
+      }
+    },
+    "Zoom to Fit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuster à la fenêtre"
+          }
+        }
+      }
+    },
     "^[%lld day](inflect: true)": {
       "localizations": {
         "fr": {
@@ -7555,22 +9671,154 @@
         }
       }
     },
-    "category.other.plural": {
+    "a part line is cut short": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Autres appareils"
+            "value": "une ligne de pièce est tronquée"
           }
-        },
+        }
+      }
+    },
+    "always on": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "toujours actif"
+          }
+        }
+      }
+    },
+    "an empty answer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "une réponse vide"
+          }
+        }
+      }
+    },
+    "bottom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dessous"
+          }
+        }
+      }
+    },
+    "capacitor": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "condensateur"
+          }
+        }
+      }
+    },
+    "category.other.plural": {
+      "comment": "Guides for devices in no other category",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Other Devices"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres appareils"
+          }
         }
-      },
-      "comment": "Guides for devices in no other category"
+      }
+    },
+    "chip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "puce"
+          }
+        }
+      }
+    },
+    "condition.new": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuf"
+          }
+        }
+      }
+    },
+    "condition.used": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usagé"
+          }
+        }
+      }
+    },
+    "connector": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "connecteur"
+          }
+        }
+      }
+    },
+    "crystal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quartz"
+          }
+        }
+      }
+    },
+    "diode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diode"
+          }
+        }
+      }
+    },
+    "done %lld days before": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "terminée %lld jours avant"
+          }
+        }
+      }
     },
     "e-Transfer": {
       "localizations": {
@@ -7578,6 +9826,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Virement Interac"
+          }
+        }
+      }
+    },
+    "ferrite bead": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ferrite"
           }
         }
       }
@@ -7614,6 +9872,16 @@
         }
       }
     },
+    "fuse": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fusible"
+          }
+        }
+      }
+    },
     "h": {
       "localizations": {
         "fr": {
@@ -7634,73 +9902,185 @@
         }
       }
     },
-    "part.installed": {
+    "in %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installée"
+            "value": "en %@"
+          }
+        }
+      }
+    },
+    "inductor": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inductance"
+          }
+        }
+      }
+    },
+    "its compressed data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ses données compressées"
+          }
+        }
+      }
+    },
+    "jumper": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cavalier"
+          }
+        }
+      }
+    },
+    "kind.part": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part"
           }
         },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièce"
+          }
+        }
+      }
+    },
+    "kind.parts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pièces"
+          }
+        }
+      }
+    },
+    "no part and pin counts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucun nombre de pièces et de broches"
+          }
+        }
+      }
+    },
+    "no parts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune pièce"
+          }
+        }
+      }
+    },
+    "no pins": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aucune broche"
+          }
+        }
+      }
+    },
+    "oscillator": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oscillateur"
+          }
+        }
+      }
+    },
+    "part.installed": {
+      "comment": "Where a part for a repair is (one part)",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Installed"
           }
-        }
-      },
-      "comment": "Where a part for a repair is (one part)"
-    },
-    "part.needed": {
-      "localizations": {
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Requise"
+            "value": "Installée"
           }
-        },
+        }
+      }
+    },
+    "part.needed": {
+      "comment": "Where a part for a repair is (one part)",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Needed"
           }
-        }
-      },
-      "comment": "Where a part for a repair is (one part)"
-    },
-    "part.ordered": {
-      "localizations": {
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commandée"
+            "value": "Requise"
           }
-        },
+        }
+      }
+    },
+    "part.ordered": {
+      "comment": "Where a part for a repair is (one part)",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Ordered"
           }
-        }
-      },
-      "comment": "Where a part for a repair is (one part)"
-    },
-    "part.received": {
-      "localizations": {
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reçue"
+            "value": "Commandée"
           }
-        },
+        }
+      }
+    },
+    "part.received": {
+      "comment": "Where a part for a repair is (one part)",
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Received"
           }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reçue"
+          }
         }
-      },
-      "comment": "Where a part for a repair is (one part)"
+      }
     },
     "photo.document": {
       "localizations": {
@@ -7772,2136 +10152,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "alimentation, nes"
-          }
-        }
-      }
-    },
-    "Getting Started": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Premiers pas"
-          }
-        }
-      }
-    },
-    "Estimates and Invoices": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estimations et factures"
-          }
-        }
-      }
-    },
-    "Parts and Inventory": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pièces et inventaire"
-          }
-        }
-      }
-    },
-    "Shop Devices": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appareils de l’atelier"
-          }
-        }
-      }
-    },
-    "Backups and Trash": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sauvegardes et corbeille"
-          }
-        }
-      }
-    },
-    "Sync and the Shop Server": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Synchro et serveur d’atelier"
-          }
-        }
-      }
-    },
-    "Keyboard Shortcuts": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raccourcis clavier"
-          }
-        }
-      }
-    },
-    "BenchLog Help": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aide BenchLog"
-          }
-        }
-      }
-    },
-    "Set Up the Shop Server": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installer le serveur d’atelier"
-          }
-        }
-      }
-    },
-    "Search Help": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher dans l’aide"
-          }
-        }
-      }
-    },
-    "Choose a Topic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez un sujet"
-          }
-        }
-      }
-    },
-    "Open Settings (⌘,)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir les réglages (⌘,)"
-          }
-        }
-      }
-    },
-    "Settings": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réglages"
-          }
-        }
-      }
-    },
-    "Allow BenchLog in System Settings > General > Login Items, then try again.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autorisez BenchLog dans Réglages Système > Général > Éléments de connexion, puis réessayez."
-          }
-        }
-      }
-    },
-    "Another server already uses port 8420 on this Mac. Stop it, then try again.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un autre serveur utilise déjà le port 8420 sur ce Mac. Arrêtez-le, puis réessayez."
-          }
-        }
-      }
-    },
-    "Copy the address other Macs enter in Settings > Sync": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copier l’adresse que les autres Mac entrent dans Réglages > Synchro"
-          }
-        }
-      }
-    },
-    "Copy the token other Macs enter in Settings > Sync": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copier le jeton que les autres Mac entrent dans Réglages > Synchro"
-          }
-        }
-      }
-    },
-    "Keep the shop’s library on this Mac: the server runs even when BenchLog is closed, and other Macs connect to it on the shop network. This Mac must stay on.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gardez la bibliothèque de l’atelier sur ce Mac : le serveur tourne même quand BenchLog est fermé, et les autres Mac s’y connectent sur le réseau de l’atelier. Ce Mac doit rester allumé."
-          }
-        }
-      }
-    },
-    "Open Login Items": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir les éléments de connexion"
-          }
-        }
-      }
-    },
-    "Other Macs connect with": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les autres Mac se connectent avec"
-          }
-        }
-      }
-    },
-    "Other Macs stop syncing until they connect to another server. The server’s data stays on this Mac, and this Mac keeps its copy of the library.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les autres Mac cessent de se synchroniser jusqu’à ce qu’ils se connectent à un autre serveur. Les données du serveur restent sur ce Mac, et ce Mac garde sa copie de la bibliothèque."
-          }
-        }
-      }
-    },
-    "Run the BenchLog server on this Mac and connect this library to it": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faire tourner le serveur BenchLog sur ce Mac et y connecter cette bibliothèque"
-          }
-        }
-      }
-    },
-    "Server on This Mac": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Serveur sur ce Mac"
-          }
-        }
-      }
-    },
-    "Show Data Folder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le dossier de données"
-          }
-        }
-      }
-    },
-    "Show the server’s library and files in the Finder": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher la bibliothèque et les fichiers du serveur dans le Finder"
-          }
-        }
-      }
-    },
-    "Starting the server…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Démarrage du serveur…"
-          }
-        }
-      }
-    },
-    "Stop Server": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter le serveur"
-          }
-        }
-      }
-    },
-    "Stop Using This Mac as the Server…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ne plus utiliser ce Mac comme serveur…"
-          }
-        }
-      }
-    },
-    "Stop the Server on This Mac?": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter le serveur sur ce Mac ?"
-          }
-        }
-      }
-    },
-    "Stop the server on this Mac; its data stays": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arrêter le serveur sur ce Mac ; ses données restent"
-          }
-        }
-      }
-    },
-    "The server did not start.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le serveur n’a pas démarré."
-          }
-        }
-      }
-    },
-    "The server made no token.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le serveur n’a pas créé de jeton."
-          }
-        }
-      }
-    },
-    "The server on this Mac holds another library (%lld items). Connect to it from Settings > Sync with its address and library key, or move its folder away.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le serveur sur ce Mac contient une autre bibliothèque (%lld éléments). Connectez-vous-y depuis Réglages > Synchro avec son adresse et sa clé de bibliothèque, ou déplacez son dossier."
-          }
-        }
-      }
-    },
-    "They also need the library key below. Away from the shop, use this Mac’s Tailscale name as the address.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il leur faut aussi la clé de bibliothèque ci-dessous. Hors de l’atelier, utilisez le nom Tailscale de ce Mac comme adresse."
-          }
-        }
-      }
-    },
-    "This Mac as the Server": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce Mac comme serveur"
-          }
-        }
-      }
-    },
-    "Use This Mac as the Server": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utiliser ce Mac comme serveur"
-          }
-        }
-      }
-    },
-    "%lld d on the bench": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld j sur l’établi"
-          }
-        }
-      }
-    },
-    "%lld more in Repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de plus dans Réparations"
-          }
-        }
-      }
-    },
-    "By Status": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Par statut"
-          }
-        }
-      }
-    },
-    "Dashboard": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tableau de bord"
-          }
-        }
-      }
-    },
-    "Needs Attention": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À surveiller"
-          }
-        }
-      }
-    },
-    "Nothing needs attention": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien à surveiller"
-          }
-        }
-      }
-    },
-    "Nothing on the Bench": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien sur l’établi"
-          }
-        }
-      }
-    },
-    "Open %@ in Parts": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir %@ dans Pièces"
-          }
-        }
-      }
-    },
-    "Open Repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réparations en cours"
-          }
-        }
-      }
-    },
-    "Open repairs whose promised date has passed. Show the open repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réparations en cours dont la date promise est passée. Afficher les réparations en cours"
-          }
-        }
-      }
-    },
-    "Open this month in Reports": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir ce mois dans Rapports"
-          }
-        }
-      }
-    },
-    "Overdue": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En retard"
-          }
-        }
-      }
-    },
-    "Overdue %lld d": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En retard de %lld j"
-          }
-        }
-      }
-    },
-    "Promised Today": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Promise aujourd’hui"
-          }
-        }
-      }
-    },
-    "Show Repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les réparations"
-          }
-        }
-      }
-    },
-    "Show Reports": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les rapports"
-          }
-        }
-      }
-    },
-    "Show the open repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les réparations en cours"
-          }
-        }
-      }
-    },
-    "Show the repairs ready for pickup": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les réparations prêtes à ramasser"
-          }
-        }
-      }
-    },
-    "Show the repairs ready for pickup; To Collect marks the ones with no paid invoice": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les réparations prêtes à ramasser ; À encaisser marque celles sans facture payée"
-          }
-        }
-      }
-    },
-    "%@ %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ %2$@"
-          }
-        }
-      }
-    },
-    "%@ (%lld pins)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$lld broches)"
-          }
-        }
-      }
-    },
-    "%@ pin %lld, no net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ broche %2$lld, aucun réseau"
-          }
-        }
-      }
-    },
-    "%@ pin %lld: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ broche %2$lld : %3$@"
-          }
-        }
-      }
-    },
-    "%lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld"
-          }
-        }
-      }
-    },
-    "%lld matches": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld résultats"
-          }
-        }
-      }
-    },
-    "%lld parts, %lld nets. Click a part or a pin.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld pièces, %2$lld réseaux. Cliquez sur une pièce ou une broche."
-          }
-        }
-      }
-    },
-    "%lld pins": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld broches"
-          }
-        }
-      }
-    },
-    "%lld pins, %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld broches, %2$@"
-          }
-        }
-      }
-    },
-    ", %lld pins on the net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ", %lld broches sur le réseau"
-          }
-        }
-      }
-    },
-    ", %lld test points": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ", %lld points de test"
-          }
-        }
-      }
-    },
-    ", 1 test point": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ", 1 point de test"
-          }
-        }
-      }
-    },
-    "0.452, OL": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "0,452, OL"
-          }
-        }
-      }
-    },
-    "12k, OL": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "12k, OL"
-          }
-        }
-      }
-    },
-    "3.3": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3,3"
-          }
-        }
-      }
-    },
-    ": %lld pins on the net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " : %lld broches sur le réseau"
-          }
-        }
-      }
-    },
-    "Add Reading": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter la mesure"
-          }
-        }
-      }
-    },
-    "Add a Claude API Key…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter une clé d’API Claude…"
-          }
-        }
-      }
-    },
-    "Add a Claude API key in Settings > Board first.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoutez d’abord une clé d’API Claude dans Réglages > Carte."
-          }
-        }
-      }
-    },
-    "Add a meter reading on the selected pin or net, and see this repair's readings (⌘R)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter une mesure sur la broche ou le réseau sélectionné, et voir les mesures de cette réparation (⌘R)"
-          }
-        }
-      }
-    },
-    "Add the schematic PDF to this repair or its device, then open the board again.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoutez le PDF du schéma à cette réparation ou à son appareil, puis rouvrez la carte."
-          }
-        }
-      }
-    },
-    "Ask Again": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redemander"
-          }
-        }
-      }
-    },
-    "Ask Claude again about this part": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redemander à Claude au sujet de cette pièce"
-          }
-        }
-      }
-    },
-    "Ask Claude what this part does. Sends its schematic page and pin nets (⌥⌘I)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demander à Claude à quoi sert cette pièce. Envoie sa page du schéma et les réseaux de ses broches (⌥⌘I)"
-          }
-        }
-      }
-    },
-    "Asking Claude…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Question à Claude…"
-          }
-        }
-      }
-    },
-    "BenchLog can't read %@ boards yet.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BenchLog ne lit pas encore les cartes %@."
-          }
-        }
-      }
-    },
-    "BenchLog couldn't reach Claude: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BenchLog n’a pas pu joindre Claude : %@"
-          }
-        }
-      }
-    },
-    "Black": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noir"
-          }
-        }
-      }
-    },
-    "Blue": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bleu"
-          }
-        }
-      }
-    },
-    "Board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carte"
-          }
-        }
-      }
-    },
-    "Board Colors": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couleurs de la carte"
-          }
-        }
-      }
-    },
-    "Board colors": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couleurs de la carte"
-          }
-        }
-      }
-    },
-    "Board, bottom side": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carte, côté dessous"
-          }
-        }
-      }
-    },
-    "Board, top side": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carte, côté dessus"
-          }
-        }
-      }
-    },
-    "Bottom": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dessous"
-          }
-        }
-      }
-    },
-    "Can't Open Board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible d’ouvrir la carte"
-          }
-        }
-      }
-    },
-    "Choose a board file. A schematic PDF in the same folder opens beside it.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez un fichier de carte. Un PDF de schéma dans le même dossier s’ouvre à côté."
-          }
-        }
-      }
-    },
-    "Choose the schematic PDF": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir le PDF du schéma"
-          }
-        }
-      }
-    },
-    "Claude API key": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clé d’API Claude"
-          }
-        }
-      }
-    },
-    "Claude couldn't answer: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude n’a pas pu répondre : %@"
-          }
-        }
-      }
-    },
-    "Claude declined to answer about this part.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude a refusé de répondre au sujet de cette pièce."
-          }
-        }
-      }
-    },
-    "Claude didn't accept the API key. Check it in Settings > Board.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude n’a pas accepté la clé d’API. Vérifiez-la dans Réglages > Carte."
-          }
-        }
-      }
-    },
-    "Claude is busy. Try again in a minute.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude est occupé. Réessayez dans une minute."
-          }
-        }
-      }
-    },
-    "Claude's answer, from the schematic page. Check it against the board.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réponse de Claude, d’après la page du schéma. Vérifiez-la sur la carte."
-          }
-        }
-      }
-    },
-    "Clear Selection": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Effacer la sélection"
-          }
-        }
-      }
-    },
-    "Click a page to see it large. Double-click a name to find it on the board.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cliquez sur une page pour l’agrandir. Double-cliquez sur un nom pour le trouver sur la carte."
-          }
-        }
-      }
-    },
-    "Current": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Courant"
-          }
-        }
-      }
-    },
-    "Delete Reading": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer la mesure"
-          }
-        }
-      }
-    },
-    "Dielectric": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diélectrique"
-          }
-        }
-      }
-    },
-    "Double-click a name to find it on the board.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Double-cliquez sur un nom pour le trouver sur la carte."
-          }
-        }
-      }
-    },
-    "Enlarge Page": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandir la page"
-          }
-        }
-      }
-    },
-    "Exit Full Board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitter Carte entière"
-          }
-        }
-      }
-    },
-    "Explain This Part": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expliquer cette pièce"
-          }
-        }
-      }
-    },
-    "Find Part or Net…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trouver une pièce ou un réseau…"
-          }
-        }
-      }
-    },
-    "Find in Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trouver dans le schéma"
-          }
-        }
-      }
-    },
-    "Find words on every page. Return shows the next match (⌘F)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trouver des mots sur chaque page. Retour affiche le résultat suivant (⌘F)"
-          }
-        }
-      }
-    },
-    "Fit the page (⌘0)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajuster la page (⌘0)"
-          }
-        }
-      }
-    },
-    "Full Board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carte entière"
-          }
-        }
-      }
-    },
-    "Get a key at console.anthropic.com": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obtenez une clé sur console.anthropic.com"
-          }
-        }
-      }
-    },
-    "Green": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vert"
-          }
-        }
-      }
-    },
-    "Hide Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masquer le schéma"
-          }
-        }
-      }
-    },
-    "Hide the schematic (⌥⌘S)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masquer le schéma (⌥⌘S)"
-          }
-        }
-      }
-    },
-    "High Contrast": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contraste élevé"
-          }
-        }
-      }
-    },
-    "How the Board window paints a board. A lit net always uses the accent color.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comment la fenêtre Carte peint une carte. Un réseau allumé prend toujours la couleur d’accentuation."
-          }
-        }
-      }
-    },
-    "In Part Info, Explain This Part asks Claude what a part does. Only that part's schematic page, its value, and its pin nets are sent to Anthropic, never a customer or a repair. Each answer is kept with the schematic and costs a few cents on your Anthropic account.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dans Infos sur la pièce, Expliquer cette pièce demande à Claude à quoi sert une pièce. Seuls la page du schéma de cette pièce, sa valeur et les réseaux de ses broches sont envoyés à Anthropic, jamais un client ni une réparation. Chaque réponse est gardée avec le schéma et coûte quelques cents sur votre compte Anthropic."
-          }
-        }
-      }
-    },
-    "LED": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DEL"
-          }
-        }
-      }
-    },
-    "Look for the net or the part in the schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chercher le réseau ou la pièce dans le schéma"
-          }
-        }
-      }
-    },
-    "Mode": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode"
-          }
-        }
-      }
-    },
-    "Net %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réseau %@"
-          }
-        }
-      }
-    },
-    "Next Match": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résultat suivant"
-          }
-        }
-      }
-    },
-    "Next Page": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Page suivante"
-          }
-        }
-      }
-    },
-    "Next in Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Suivant dans le schéma"
-          }
-        }
-      }
-    },
-    "No Repair": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune réparation"
-          }
-        }
-      }
-    },
-    "No Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun schéma"
-          }
-        }
-      }
-    },
-    "No matches": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun résultat"
-          }
-        }
-      }
-    },
-    "No net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun réseau"
-          }
-        }
-      }
-    },
-    "No readings on this board yet.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune mesure sur cette carte pour l’instant."
-          }
-        }
-      }
-    },
-    "No schematic is open beside the board.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun schéma n’est ouvert à côté de la carte."
-          }
-        }
-      }
-    },
-    "Note (optional)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Note (facultative)"
-          }
-        }
-      }
-    },
-    "Open Board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir la carte"
-          }
-        }
-      }
-    },
-    "Open Board…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir une carte…"
-          }
-        }
-      }
-    },
-    "Open in Default App": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir dans l’app par défaut"
-          }
-        }
-      }
-    },
-    "Package": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boîtier"
-          }
-        }
-      }
-    },
-    "Page": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Page"
-          }
-        }
-      }
-    },
-    "Page %lld of %lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Page %1$lld sur %2$lld"
-          }
-        }
-      }
-    },
-    "Pages": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pages"
-          }
-        }
-      }
-    },
-    "Part Info": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Infos sur la pièce"
-          }
-        }
-      }
-    },
-    "Part Number": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Numéro de pièce"
-          }
-        }
-      }
-    },
-    "Part or Net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pièce ou réseau"
-          }
-        }
-      }
-    },
-    "Pin %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Broche %@"
-          }
-        }
-      }
-    },
-    "Pin %lld": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Broche %lld"
-          }
-        }
-      }
-    },
-    "Pins": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Broches"
-          }
-        }
-      }
-    },
-    "Power": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puissance"
-          }
-        }
-      }
-    },
-    "Previous Match": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résultat précédent"
-          }
-        }
-      }
-    },
-    "Previous Page": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Page précédente"
-          }
-        }
-      }
-    },
-    "Previous in Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Précédent dans le schéma"
-          }
-        }
-      }
-    },
-    "Put the schematic PDF in the board's folder, then open the board again.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Placez le PDF du schéma dans le dossier de la carte, puis rouvrez la carte."
-          }
-        }
-      }
-    },
-    "Put the schematic and the view back (⇧⌘F)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remettre le schéma et la vue (⇧⌘F)"
-          }
-        }
-      }
-    },
-    "Reading the board…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lecture de la carte…"
-          }
-        }
-      }
-    },
-    "Readings": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesures"
-          }
-        }
-      }
-    },
-    "Readings are kept on a repair. Open this board from a repair, or from a device with a repair in progress.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les mesures sont gardées sur une réparation. Ouvrez cette carte depuis une réparation, ou depuis un appareil qui a une réparation en cours."
-          }
-        }
-      }
-    },
-    "Readings…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesures…"
-          }
-        }
-      }
-    },
-    "Save Key": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrer la clé"
-          }
-        }
-      }
-    },
-    "Saved in the Keychain": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enregistrée dans le trousseau"
-          }
-        }
-      }
-    },
-    "Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schéma"
-          }
-        }
-      }
-    },
-    "See page %lld large": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandir la page %lld"
-          }
-        }
-      }
-    },
-    "Select %@ on the board": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionner %@ sur la carte"
-          }
-        }
-      }
-    },
-    "Select a part or a net to find it here.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez une pièce ou un réseau pour le trouver ici."
-          }
-        }
-      }
-    },
-    "Select a pin, a net, or a test point to add a reading.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez une broche, un réseau ou un point de test pour ajouter une mesure."
-          }
-        }
-      }
-    },
-    "Sends only this part's schematic page, its value, and its pin nets to Anthropic.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "N’envoie à Anthropic que la page du schéma de cette pièce, sa valeur et les réseaux de ses broches."
-          }
-        }
-      }
-    },
-    "Show Bottom": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le dessous"
-          }
-        }
-      }
-    },
-    "Show Schematic": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le schéma"
-          }
-        }
-      }
-    },
-    "Show Top": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le dessus"
-          }
-        }
-      }
-    },
-    "Show the next page (→)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher la page suivante (→)"
-          }
-        }
-      }
-    },
-    "Show the part's value, pages, and pins (⌘I)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher la valeur, les pages et les broches de la pièce (⌘I)"
-          }
-        }
-      }
-    },
-    "Show the previous page (←)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher la page précédente (←)"
-          }
-        }
-      }
-    },
-    "Show the schematic (⌥⌘S)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le schéma (⌥⌘S)"
-          }
-        }
-      }
-    },
-    "Show the top or the bottom of the board (⌘1, ⌘2, or Space)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le dessus ou le dessous de la carte (⌘1, ⌘2 ou Espace)"
-          }
-        }
-      }
-    },
-    "Show the whole board (⌘0)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher toute la carte (⌘0)"
-          }
-        }
-      }
-    },
-    "Show the whole board in the whole window (⇧⌘F)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher toute la carte dans toute la fenêtre (⇧⌘F)"
-          }
-        }
-      }
-    },
-    "Side": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Côté"
-          }
-        }
-      }
-    },
-    "Standard": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Standard"
-          }
-        }
-      }
-    },
-    "Test point %lld, %@, no net": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Point de test %1$lld, %2$@, aucun réseau"
-          }
-        }
-      }
-    },
-    "Test point %lld, %@: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Point de test %1$lld, %2$@ : %3$@"
-          }
-        }
-      }
-    },
-    "The board file is damaged: %@.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le fichier de la carte est endommagé : %@."
-          }
-        }
-      }
-    },
-    "The board file is no longer in the library.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le fichier de la carte n’est plus dans la bibliothèque."
-          }
-        }
-      }
-    },
-    "The schematic gives no value for this part.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le schéma ne donne aucune valeur pour cette pièce."
-          }
-        }
-      }
-    },
-    "This .fz board is scrambled, and BenchLog doesn't have its key.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette carte .fz est brouillée, et BenchLog n’a pas sa clé."
-          }
-        }
-      }
-    },
-    "This part isn't in the schematic, so there is no page to send.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette pièce n’est pas dans le schéma, il n’y a donc aucune page à envoyer."
-          }
-        }
-      }
-    },
-    "Tolerance": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tolérance"
-          }
-        }
-      }
-    },
-    "Top": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dessus"
-          }
-        }
-      }
-    },
-    "Type": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type"
-          }
-        }
-      }
-    },
-    "Type a number, with k or M for ohms, or OL.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapez un nombre, avec k ou M pour les ohms, ou OL."
-          }
-        }
-      }
-    },
-    "Unknown": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inconnu"
-          }
-        }
-      }
-    },
-    "Value": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valeur"
-          }
-        }
-      }
-    },
-    "Voltage": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tension"
-          }
-        }
-      }
-    },
-    "Zoom in (⌘+)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom avant (⌘+)"
-          }
-        }
-      }
-    },
-    "Zoom out (⌘−)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom arrière (⌘−)"
-          }
-        }
-      }
-    },
-    "Zoom to Fit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajuster à la fenêtre"
-          }
-        }
-      }
-    },
-    "a part line is cut short": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "une ligne de pièce est tronquée"
-          }
-        }
-      }
-    },
-    "always on": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "toujours actif"
-          }
-        }
-      }
-    },
-    "an empty answer": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "une réponse vide"
-          }
-        }
-      }
-    },
-    "bottom": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dessous"
-          }
-        }
-      }
-    },
-    "capacitor": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "condensateur"
-          }
-        }
-      }
-    },
-    "chip": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "puce"
-          }
-        }
-      }
-    },
-    "connector": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "connecteur"
-          }
-        }
-      }
-    },
-    "crystal": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "quartz"
-          }
-        }
-      }
-    },
-    "diode": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "diode"
-          }
-        }
-      }
-    },
-    "ferrite bead": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ferrite"
-          }
-        }
-      }
-    },
-    "fuse": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fusible"
-          }
-        }
-      }
-    },
-    "in %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "en %@"
-          }
-        }
-      }
-    },
-    "inductor": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "inductance"
-          }
-        }
-      }
-    },
-    "its compressed data": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ses données compressées"
-          }
-        }
-      }
-    },
-    "jumper": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cavalier"
-          }
-        }
-      }
-    },
-    "no part and pin counts": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "aucun nombre de pièces et de broches"
-          }
-        }
-      }
-    },
-    "no parts": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "aucune pièce"
-          }
-        }
-      }
-    },
-    "no pins": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "aucune broche"
-          }
-        }
-      }
-    },
-    "oscillator": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "oscillateur"
           }
         }
       }
@@ -9992,186 +10242,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "transistor"
-          }
-        }
-      }
-    },
-    "Diode": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diode"
-          }
-        }
-      }
-    },
-    "Resistance": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Résistance"
-          }
-        }
-      }
-    },
-    "%@, %@, done %lld days ago": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, %2$@, terminée il y a %3$lld jours"
-          }
-        }
-      }
-    },
-    "Check the device in again under the warranty of this repair": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reprendre l’appareil sous la garantie de cette réparation"
-          }
-        }
-      }
-    },
-    "Not a warranty repair": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas une réparation sous garantie"
-          }
-        }
-      }
-    },
-    "Open a Warranty Repair…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir une réparation sous garantie…"
-          }
-        }
-      }
-    },
-    "Open this repair as the warranty of an earlier repair of the same device": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir cette réparation sous la garantie d’une réparation antérieure du même appareil"
-          }
-        }
-      }
-    },
-    "Opened as the warranty of an earlier repair of this device": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouverte sous la garantie d’une réparation antérieure de cet appareil"
-          }
-        }
-      }
-    },
-    "Warranty": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Garantie"
-          }
-        }
-      }
-    },
-    "Warranty Repairs": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réparations sous garantie"
-          }
-        }
-      }
-    },
-    "Warranty of": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Garantie de"
-          }
-        }
-      }
-    },
-    "done %lld days before": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "terminée %lld jours avant"
-          }
-        }
-      }
-    },
-    "A warranty repair must follow an earlier repair of the same device.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une réparation sous garantie doit suivre une réparation antérieure du même appareil."
-          }
-        }
-      }
-    },
-    "What’s New in %@ %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nouveautés de %1$@ %2$@"
-          }
-        }
-      }
-    },
-    "All Releases": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toutes les versions"
-          }
-        }
-      }
-    },
-    "Continue": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continuer"
-          }
-        }
-      }
-    },
-    "#0041 Clean the 72-pin connector": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "#0041 Nettoyer le connecteur à 72 broches"
-          }
-        }
-      }
-    },
-    "#0042 Replace the fan": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "#0042 Remplacer le ventilateur"
           }
         }
       }

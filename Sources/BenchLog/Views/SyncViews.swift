@@ -1,5 +1,6 @@
 import AppKit
 import BenchLogKit
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 /// Settings > Sync: connect this library to the BenchLog server, or see how it syncs.
@@ -31,9 +32,22 @@ struct SyncSettings: View {
                             .help("Stop syncing; this Mac keeps its copy of the library")
                     }
                     Spacer()
+                    if sync.syncToken(model) != nil, sync.recoveryCode(model) != nil {
+                        Button("Share QR Code…") { sync.showingQR = true }
+                            .help("Show a QR code to connect a phone or another device")
+                    }
                     Button("Sync Now") { Task { await sync.syncNow(model) } }
                         .disabled(sync.status == .syncing)
                         .help("Send this Mac’s changes and get the others’ now")
+                }
+            }
+            .sheet(isPresented: Bindable(sync).showingQR) {
+                if let token = sync.syncToken(model), let key = sync.recoveryCode(model) {
+                    SyncQRCodeSheet(
+                        initialAddress: hosting ? ServerHost.shared.addressForOthers : server.absoluteString,
+                        token: token,
+                        recoveryCode: key
+                    )
                 }
             }
             if hosting { ServerHostDetails() }
@@ -169,6 +183,116 @@ struct SyncStatusLabel: View {
                 .foregroundStyle(.orange)
         case .failed(let message):
             Label("Sync failed", systemImage: "exclamationmark.icloud").foregroundStyle(.red).help(message)
+        }
+    }
+}
+
+/// The benchlog://sync link the Android app reads (`SyncSetupUri`), from the QR code or pasted.
+enum SyncSetupLink {
+    static func link(address: String, token: String, recoveryCode: String) -> String? {
+        var address = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !address.isEmpty else { return nil }
+        if !address.contains("://") { address = "http://" + address }
+        var components = URLComponents()
+        components.scheme = "benchlog"
+        components.host = "sync"
+        components.queryItems = [
+            URLQueryItem(name: "v", value: "1"),
+            URLQueryItem(name: "url", value: address),
+            URLQueryItem(name: "token", value: token),
+            URLQueryItem(name: "key", value: recoveryCode),
+        ]
+        // URLComponents leaves "+" as it is, and the phone reads it as a space.
+        components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        return components.string
+    }
+}
+
+/// Shows a scannable QR code carrying the server address, token, and library key so a phone
+/// or another device can join without typing secrets by hand.
+private struct SyncQRCodeSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var address: String
+    let token: String
+    let recoveryCode: String
+
+    init(initialAddress: String, token: String, recoveryCode: String) {
+        _address = State(initialValue: initialAddress)
+        self.token = token
+        self.recoveryCode = recoveryCode
+    }
+
+    private var setupURL: String? { SyncSetupLink.link(address: address, token: token, recoveryCode: recoveryCode) }
+
+    var body: some View {
+        VStack(spacing: Space.lg) {
+            Text("Scan to Connect")
+                .font(.headline)
+
+            if let setupURL, let image = Self.qrImage(for: setupURL) {
+                Image(nsImage: image)
+                    .interpolation(.none)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 220, height: 220)
+                    .clipShape(.rect(cornerRadius: Radius.banner, style: .continuous))
+            }
+
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text("Address")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                TextField("Address", text: $address, prompt: Text(verbatim: "http://192.168.1.20:8420"))
+                    .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
+                    .help("Change this to your Tailscale or tunnel address if the phone connects away from the shop")
+            }
+
+            Text("This QR code includes your server address, token, and library key. Keep it private.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack {
+                if let setupURL {
+                    Button("Copy Setup Link") {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(setupURL, forType: .string)
+                    }
+                    .help("Copy the benchlog://sync setup link to the clipboard")
+                }
+                Spacer()
+                Button("Done") { dismiss() }
+                    .keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(Space.margin)
+        .frame(width: 380)
+        .fixedSize(horizontal: false, vertical: true)
+        .fitsContent()
+        .noInitialFocus()
+    }
+
+    /// Renders a crisp black-on-white QR code with a quiet zone baked into the bitmap.
+    private static func qrImage(for text: String) -> NSImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(text.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage else { return nil }
+        let scale: CGFloat = 10
+        let quiet: CGFloat = 16
+        let scaled = output.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let context = CIContext()
+        guard let cg = context.createCGImage(scaled, from: scaled.extent) else { return nil }
+        let size = NSSize(width: CGFloat(cg.width) + quiet * 2, height: CGFloat(cg.height) + quiet * 2)
+        return NSImage(size: size, flipped: false) { rect in
+            NSColor.white.setFill()
+            rect.fill()
+            NSGraphicsContext.current?.imageInterpolation = .none
+            NSImage(cgImage: cg, size: NSSize(width: cg.width, height: cg.height))
+                .draw(in: NSRect(x: quiet, y: quiet, width: CGFloat(cg.width), height: CGFloat(cg.height)))
+            return true
         }
     }
 }

@@ -41,6 +41,10 @@ Le serveur garde une bibliothèque. Pour l’utiliser sur un autre Mac :
 1. Sur le premier Mac, copiez la **clé de bibliothèque** dans Réglages > Synchro.
 2. Sur l’autre Mac, entrez l’adresse et le jeton, puis la clé de bibliothèque, et choisissez **Remplacer la bibliothèque de ce Mac…**. BenchLog sauvegarde d’abord la bibliothèque de ce Mac.
 
+## Connecter un téléphone Android
+
+Sur le Mac, ouvrez **Réglages > Synchro** et choisissez **Partager le code QR…**, puis scannez-le avec BenchLog pour Android. Le code contient l’adresse, le jeton et la clé de bibliothèque : gardez-le privé. Si le téléphone se connecte hors de l’atelier, remplacez d’abord l’adresse par le nom Tailscale du serveur.
+
 ## Ce que vous voyez
 
 - Le bas de la barre latérale montre la dernière synchro, et **Synchroniser**.

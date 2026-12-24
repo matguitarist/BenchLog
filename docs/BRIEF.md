@@ -2,9 +2,6 @@
 
 A native Mac app for a one-person electronics repair bench (computers, phones, game consoles, any device) to track customers, their devices, repair tickets, parts, guides, photos and invoices.
 
-## Replaces
-The Bench Log HTML/Node draft (`~/Developer/bench-log-server`): a single-page tracker with Parts, Projects (tickets #0001…) and Customers, plus a console catalog. Its data file is empty, so no migration is needed.
-
 ## Main jobs
 1. **Check in a device**: find or create the customer, pick or add their device, open a repair ticket with the complaint, and take intake photos.
 2. **Work the bench**: move tickets through statuses, log timestamped notes and photos, open the matching PDF guide, and order or use parts.

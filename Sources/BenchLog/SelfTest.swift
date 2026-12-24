@@ -372,6 +372,10 @@ extension SelfTest {
                 SyncController.shared.load(model)
                 check("a library starts with no server and Settings has a Sync tab",
                       !SyncController.shared.isConnected && SettingsTab.allCases.contains(.sync))
+                check("the QR setup link encodes what the phone reads, + included",
+                      SyncSetupLink.link(address: "bench-mac.local:8420", token: "abc+123", recoveryCode: "ABCD-EFGH")
+                          == "benchlog://sync?v=1&url=http://bench-mac.local:8420&token=abc%2B123&key=ABCD-EFGH"
+                          && SyncSetupLink.link(address: " ", token: "a", recoveryCode: "b") == nil)
                 check("local changes queue for sync", model.read(0) { try $0.pendingSyncCount() } > 0)
 
                 // S-046 A walk-in counter sale: an invoice filed with the shop; the part leaves stock as Sold.

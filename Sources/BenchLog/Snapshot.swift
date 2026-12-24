@@ -132,6 +132,15 @@ enum Snapshot {
                     await run.pause()
                     await run.capture("settings-sync-server", look, window: WindowShot.otherWindow())
                 }
+                // Share QR Code: this test server's own token and a made-up library.
+                SyncController.shared.showingQR = true
+                await run.pause()
+                await run.forEachAppearance { look in
+                    await run.pause()
+                    await run.capture("settings-sync-qr", look, window: WindowShot.otherWindow()?.attachedSheet)
+                }
+                SyncController.shared.showingQR = false
+                try? await Task.sleep(for: .seconds(0.6))
                 ServerHost.shared.confirmingStop = true
                 await run.pause()
                 await run.capture("settings-sync-server-stop", window: WindowShot.otherWindow())

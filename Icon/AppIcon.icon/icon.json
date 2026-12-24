@@ -1,10 +1,11 @@
 {
-  "fill" : { "automatic-gradient" : "srgb:0.08000,0.45000,0.52000,1.00000" },
+  "fill" : { "automatic-gradient" : "srgb:0.06500,0.44000,0.52000,1.00000" },
   "groups" : [
     {
       "layers" : [
-        { "glass" : true, "image-name" : "screwdriver.svg", "name" : "screwdriver" },
-        { "glass" : true, "image-name" : "chip.svg", "name" : "chip", "opacity" : 0.55 }
+        { "glass" : true, "image-name" : "wrench.svg", "name" : "wrench" },
+        { "glass" : true, "image-name" : "clip.svg", "name" : "clip", "opacity" : 0.8 },
+        { "glass" : true, "image-name" : "board.svg", "name" : "board", "opacity" : 0.45 }
       ],
       "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
       "translucency" : { "enabled" : true, "value" : 0.5 }

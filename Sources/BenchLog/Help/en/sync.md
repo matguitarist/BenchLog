@@ -41,6 +41,10 @@ The server holds one library. To use it on another Mac:
 1. On the first Mac, copy the **library key** from Settings > Sync.
 2. On the other Mac, enter the address and the token, then the library key, and choose **Replace This Mac’s Library…**. BenchLog backs up that Mac's library first.
 
+## Connect an Android phone
+
+On the Mac, open **Settings > Sync** and choose **Share QR Code…**, then scan it with BenchLog for Android. The code holds the address, the token and the library key: keep it private. If the phone connects from outside the shop, first change the address to the server's Tailscale name.
+
 ## What you see
 
 - The bottom of the sidebar shows when the library last synced, and **Sync Now**.

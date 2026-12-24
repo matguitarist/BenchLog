@@ -21,6 +21,8 @@ final class SyncController {
     private(set) var status: Status = .off
     private(set) var server: URL?
     private(set) var pending = 0
+    /// The Share QR Code sheet in Settings > Sync.
+    var showingQR = false
     private var changeTask: Task<Void, Never>?
     private var running = false
     private var again = false
@@ -59,6 +61,13 @@ final class SyncController {
     func recoveryCode(_ model: AppModel) -> String? {
         guard let id = model.read(nil, { try $0.libraryID() }) else { return nil }
         return Self.secret("key", id)
+    }
+
+    /// The server token for the open library, for sharing setup with another device.
+    func syncToken(_ model: AppModel) -> String? {
+        if let server, ServerHost.shared.serves(server), let hosted = ServerHost.shared.token { return hosted }
+        guard let id = model.read(nil, { try $0.libraryID() }) else { return nil }
+        return Self.secret("token", id)
     }
 
     /// Connects the open library. `join` replaces it with the server's library, after a backup;
