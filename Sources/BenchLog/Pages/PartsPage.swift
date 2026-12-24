@@ -277,7 +277,7 @@ struct PartDetail: View {
         Section("Prices") {
             LabeledContent("Cost", value: Money.text(part.costCents))
             LabeledContent("Price", value: Money.text(part.priceCents))
-            if let price = part.priceCents.map(Money.profile.beforeTax), let cost = part.costCents {
+            if let price = part.priceCents.map({ Money.profile.beforeTax($0, condition: part.condition) }), let cost = part.costCents {
                 let margin = price - cost
                 LabeledContent("Margin") {
                     if price > 0 {

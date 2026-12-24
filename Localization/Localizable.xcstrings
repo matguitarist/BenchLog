@@ -41,6 +41,16 @@
         }
       }
     },
+    "%@ (%@) on %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@) sur %3$@"
+          }
+        }
+      }
+    },
     "%@ (%lld pins)": {
       "localizations": {
         "fr": {
@@ -1767,6 +1777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier…"
+          }
+        }
+      }
+    },
+    "Charge %@ on used goods": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facturer la %@ sur les biens usagés"
           }
         }
       }
@@ -6371,6 +6391,16 @@
         }
       }
     },
+    "Printed on the invoice; it can change the taxes, as set in Settings > Business": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprimé sur la facture ; peut changer les taxes, selon Réglages > Entreprise"
+          }
+        }
+      }
+    },
     "Prints as « %@ »": {
       "localizations": {
         "fr": {
@@ -8081,6 +8111,16 @@
         }
       }
     },
+    "Sold as": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendu comme"
+          }
+        }
+      }
+    },
     "Sold for": {
       "localizations": {
         "fr": {
@@ -9251,6 +9291,16 @@
         }
       }
     },
+    "Turn off only from the day the law allows it; parts and devices sold as Used are then billed without it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez seulement à partir du jour où la loi le permet ; les pièces et les appareils vendus comme Usagé sont alors facturés sans elle"
+          }
+        }
+      }
+    },
     "Turn off where repair labour is not taxed: only parts are taxed then": {
       "localizations": {
         "fr": {
@@ -9517,6 +9567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser ce Mac comme serveur"
+          }
+        }
+      }
+    },
+    "Used goods are sold without this tax": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les biens usagés sont vendus sans cette taxe"
           }
         }
       }

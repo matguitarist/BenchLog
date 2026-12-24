@@ -74,6 +74,7 @@ One name per idea, in the app UI (English). Document terms (French) are in the s
 | Region | The province, territory, or state the business is in, in Canada and the US; it sets the taxes | location, jurisdiction |
 | Tax | One tax charged on a bill: GST, HST, QST, PST, RST, a US sales tax, VAT (TVA), Consumption tax, CGST, SGST, or SST, each with a rate and a registration number | levy, duty |
 | Prices include tax | The prices typed are what the customer pays, and the taxes are taken out of the total (Prix taxes comprises) | gross, TTC, inclusive |
+| Used goods | Parts and devices sold as Used; a tax can be turned off for them (Biens usagés) | second-hand, pre-owned |
 | Charge tax | Off for a business not registered for tax: nothing is charged or printed (Facturer les taxes) | exempt, tax-free |
 | Total before tax / Total including tax | The first and last lines of a total where prices include tax (Total hors taxes / Total taxes comprises) | net, gross |
 | Local rate | US only: the county and city rate added to the state's sales tax | city tax |

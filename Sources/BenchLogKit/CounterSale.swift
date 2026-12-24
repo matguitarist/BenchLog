@@ -9,8 +9,11 @@ public struct CounterSaleItem: Hashable, Sendable, Identifiable {
     public var description: String
     public var quantity: Int
     public var unitCents: Int
+    /// New, used, or refurbished; nil when nobody said, which is taxed like new.
+    public var condition: PartCondition?
 
-    public init(partId: UUID? = nil, description: String, quantity: Int = 1, unitCents: Int) {
+    public init(partId: UUID? = nil, description: String, quantity: Int = 1, unitCents: Int, condition: PartCondition? = nil) {
+        self.condition = condition
         self.partId = partId
         self.description = description
         self.quantity = quantity
@@ -21,7 +24,7 @@ public struct CounterSaleItem: Hashable, Sendable, Identifiable {
 
     var billLine: BillLine {
         BillLine(kind: partId == nil ? .item : .part, description: description, hundredths: quantity * 100,
-                 unitCents: unitCents, amountCents: amountCents)
+                 unitCents: unitCents, amountCents: amountCents, condition: condition)
     }
 }
 

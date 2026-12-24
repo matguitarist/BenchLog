@@ -61,7 +61,12 @@ struct TotalsBlock: View {
                 row("Taxable (parts)", totals.taxableCents)
             }
             ForEach(totals.taxes, id: \.kind) { tax in
-                row("\(tax.kind.title) (\(Self.percent(tax.rate)))", tax.cents)
+                if let base = tax.taxableCents {
+                    row("\(tax.kind.title) (\(Self.percent(tax.rate))) on \(Money.text(base))", tax.cents)
+                        .help("Used goods are sold without this tax")
+                } else {
+                    row("\(tax.kind.title) (\(Self.percent(tax.rate)))", tax.cents)
+                }
             }
             Divider()
             row(withTax ? "Total including tax" : "Total", totals.totalCents).font(.headline)

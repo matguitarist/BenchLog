@@ -94,9 +94,9 @@ extension AppModel {
     }
 
     /// Invoices a shop device's sale to its buyer, prints it on the device, and opens it.
-    func issueSaleInvoice(for deviceID: UUID) async {
+    func issueSaleInvoice(for deviceID: UUID, condition: PartCondition = .used) async {
         guard let number = await serverNumber("invoice") else { return }
-        guard let invoice = write("Invoiced the sale of device \(deviceID.stored)", { try $0.issueSaleInvoice(for: deviceID, number: number) }) else {
+        guard let invoice = write("Invoiced the sale of device \(deviceID.stored)", { try $0.issueSaleInvoice(for: deviceID, condition: condition, number: number) }) else {
             if let number { await SyncController.shared.giveBack("invoice", number: number, self) }
             return
         }

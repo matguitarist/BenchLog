@@ -108,7 +108,7 @@ extension Library {
             return ShopDeviceRow(device: device, buyer: buyer,
                                  costCents: (device.purchaseCents ?? 0) + costs.reduce(0) { $0 + $1.partsCents },
                                  hundredthHours: costs.reduce(0) { $0 + $1.hundredthHours },
-                                 revenueCents: device.salePriceCents.map(profile.beforeTax))
+                                 revenueCents: device.salePriceCents.map { profile.beforeTax($0, condition: .used) })
         }
     }
 

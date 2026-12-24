@@ -173,12 +173,29 @@ public struct TaxRate: Codable, Hashable, Sendable {
     public var kind: TaxKind
     public var rate: Int
     public var number: String
+    /// True where the law lets a shop sell used goods without this tax. Off until the owner
+    /// says so: Québec announced it for the QST in December 2026, with no date yet.
+    public var exemptsUsed: Bool
 
-    public init(_ kind: TaxKind, rate: Int, number: String = "") {
+    public init(_ kind: TaxKind, rate: Int, number: String = "", exemptsUsed: Bool = false) {
         self.kind = kind
         self.rate = rate
         self.number = number
+        self.exemptsUsed = exemptsUsed
     }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        kind = try c.decode(TaxKind.self, forKey: .kind)
+        rate = try c.decode(Int.self, forKey: .rate)
+        number = try c.decode(String.self, forKey: .number)
+        // Profiles and documents from before used goods have no such key.
+        exemptsUsed = try c.decodeIfPresent(Bool.self, forKey: .exemptsUsed) ?? false
+    }
+
+    /// Whether goods in this condition are sold without the tax. Refurbished goods, and those
+    /// with no condition, are taxed like new ones.
+    public func exempts(_ condition: PartCondition?) -> Bool { exemptsUsed && condition == .used }
 }
 
 /// A province, territory, or state, and the taxes a repair shop there charges by default.
@@ -237,12 +254,15 @@ public struct TaxRegion: Hashable, Sendable, Identifiable {
 }
 
 extension BusinessProfile {
-    /// The region's standard taxes, keeping the registration numbers already entered.
+    /// The region's standard taxes, keeping the registration numbers already entered and
+    /// whether used goods are exempt.
     public mutating func useStandardTaxes() {
         let numbers = Dictionary(taxes.map { ($0.kind, $0.number) }, uniquingKeysWith: { a, _ in a })
+        let exempting = Set(taxes.filter(\.exemptsUsed).map(\.kind))
         taxes = (TaxRegion.find(country, region)?.taxes ?? []).map { tax in
             var tax = tax
             tax.number = numbers[tax.kind] ?? ""
+            tax.exemptsUsed = exempting.contains(tax.kind)
             return tax
         }
     }
@@ -250,7 +270,11 @@ extension BusinessProfile {
     /// Moves the business to another country or region with its standard taxes.
     public mutating func setRegion(_ country: Country, _ code: String) {
         // A local rate belongs to one place; whether labour is taxed, to one country.
-        if country != self.country || code != region { localRate = 0 }
+        // So does an exemption for used goods.
+        if country != self.country || code != region {
+            localRate = 0
+            for i in taxes.indices { taxes[i].exemptsUsed = false }
+        }
         if country != self.country {
             taxesLabour = true
             chargesTaxes = true
@@ -283,9 +307,9 @@ extension BusinessProfile {
 
     /// What is left of a price once the taxes in it are taken out; the price itself where
     /// taxes are added on top.
-    public func beforeTax(_ cents: Int) -> Int {
+    public func beforeTax(_ cents: Int, condition: PartCondition? = nil) -> Int {
         guard pricesIncludeTax else { return cents }
-        let rate = chargedTaxes.reduce(0) { $0 + $1.rate }
+        let rate = chargedTaxes.filter { !$0.exempts(condition) }.reduce(0) { $0 + $1.rate }
         return Billing.roundHalfUp(cents * 1_000_000, 1_000_000 + rate, unit: country.smallestUnit)
     }
 }

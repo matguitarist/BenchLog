@@ -137,8 +137,12 @@ public struct BillLine: Codable, Hashable, Sendable {
     public var unitCents: Int
     public var amountCents: Int
     public var isHourly: Bool
+    /// New, used, or refurbished, for a part or a device sold; nil when nobody said.
+    public var condition: PartCondition?
 
-    public init(kind: Kind, description: String, hundredths: Int?, unitCents: Int, amountCents: Int, isHourly: Bool = false) {
+    public init(kind: Kind, description: String, hundredths: Int?, unitCents: Int, amountCents: Int, isHourly: Bool = false,
+                condition: PartCondition? = nil) {
+        self.condition = condition
         self.kind = kind
         self.description = description
         self.hundredths = hundredths
@@ -153,6 +157,9 @@ public struct TaxLine: Codable, Hashable, Sendable {
     public var kind: TaxKind
     public var rate: Int
     public var cents: Int
+    /// What the tax applies to, when used goods are left out of it; nil when it applies to
+    /// all of `Totals.taxableCents`.
+    public var taxableCents: Int?
 }
 
 public struct Totals: Codable, Hashable, Sendable {
@@ -242,29 +249,56 @@ public enum Billing {
     ///
     /// Where prices include tax, the total is labour + parts − discount. The taxes are the
     /// part of it above the price without them, so the three figures always add up.
+    ///
+    /// A tax that exempts used goods applies to the rest only, and its line says to how much.
     public static func totals(_ lines: [BillLine], discountCents: Int, taxes: [TaxRate], taxesLabour: Bool = true,
                               pricesIncludeTax: Bool = false, unit: Int = 1) -> Totals {
-        let labour = lines.filter { $0.kind == .labour }.reduce(0) { $0 + $1.amountCents }
-        let parts = lines.filter { $0.kind != .labour }.reduce(0) { $0 + $1.amountCents }
+        func sum(_ lines: [BillLine]) -> Int { lines.reduce(0) { $0 + $1.amountCents } }
+        let labour = sum(lines.filter { $0.kind == .labour })
+        let parts = sum(lines.filter { $0.kind != .labour })
         let discount = min(max(discountCents, 0), labour + parts)
         let subtotal = labour + parts - discount
-        let taxable = taxesLabour || labour + parts == 0 ? subtotal : parts - roundHalfUp(discount * parts, labour + parts, unit: unit)
-        if pricesIncludeTax {
-            let rate = taxes.reduce(0) { $0 + $1.rate }
-            let net = roundHalfUp(taxable * 1_000_000, 1_000_000 + rate, unit: unit)
-            var left = taxable - net
-            let lines = taxes.enumerated().map { index, tax in
-                // The last tax takes what rounding leaves.
-                let cents = index == taxes.count - 1 ? left : min(left, roundHalfUp(net * tax.rate, 1_000_000, unit: unit))
-                left -= cents
-                return TaxLine(kind: tax.kind, rate: tax.rate, cents: cents)
-            }
-            return Totals(labourCents: labour, partsCents: parts, discountCents: discount, subtotalCents: subtotal - (taxable - net),
-                          taxableCents: net, taxes: lines, totalCents: subtotal, pricesIncludeTax: true)
+        /// An amount, less its share of the discount.
+        func discounted(_ cents: Int) -> Int {
+            labour + parts == 0 ? cents : cents - roundHalfUp(discount * cents, labour + parts, unit: unit)
         }
-        let lines = taxes.map { TaxLine(kind: $0.kind, rate: $0.rate, cents: roundHalfUp(taxable * $0.rate, 1_000_000, unit: unit)) }
-        return Totals(labourCents: labour, partsCents: parts, discountCents: discount, subtotalCents: subtotal,
-                      taxableCents: taxable, taxes: lines, totalCents: subtotal + lines.reduce(0) { $0 + $1.cents })
+        let taxable = taxesLabour || labour + parts == 0 ? subtotal : discounted(parts)
+        let used = taxes.contains(where: \.exemptsUsed)
+            ? min(discounted(sum(lines.filter { $0.kind != .labour && $0.condition == .used })), taxable) : 0
+
+        // What each tax applies to: everything taxable, then without the used goods.
+        guard pricesIncludeTax else {
+            let taxLines = taxes.map { tax in
+                let base = tax.exemptsUsed ? taxable - used : taxable
+                return TaxLine(kind: tax.kind, rate: tax.rate, cents: roundHalfUp(base * tax.rate, 1_000_000, unit: unit),
+                               taxableCents: base == taxable ? nil : base)
+            }
+            return Totals(labourCents: labour, partsCents: parts, discountCents: discount, subtotalCents: subtotal,
+                          taxableCents: taxable, taxes: taxLines, totalCents: subtotal + taxLines.reduce(0) { $0 + $1.cents })
+        }
+        let rest = taxOut(of: taxable - used, taxes, unit: unit)
+        let exempt = taxOut(of: used, taxes.map { $0.exemptsUsed ? TaxRate($0.kind, rate: 0) : $0 }, unit: unit)
+        let net = rest.net + exempt.net
+        let taxLines = taxes.indices.map { i in
+            TaxLine(kind: taxes[i].kind, rate: taxes[i].rate, cents: rest.taxes[i] + exempt.taxes[i],
+                    taxableCents: taxes[i].exemptsUsed && used > 0 ? rest.net : nil)
+        }
+        return Totals(labourCents: labour, partsCents: parts, discountCents: discount, subtotalCents: subtotal - (taxable - net),
+                      taxableCents: net, taxes: taxLines, totalCents: subtotal, pricesIncludeTax: true)
+    }
+
+    /// Splits an amount that holds its taxes into the price without them and each tax. The
+    /// last tax charged takes what rounding leaves.
+    private static func taxOut(of amount: Int, _ taxes: [TaxRate], unit: Int) -> (net: Int, taxes: [Int]) {
+        let net = roundHalfUp(amount * 1_000_000, 1_000_000 + taxes.reduce(0) { $0 + $1.rate }, unit: unit)
+        var left = amount - net
+        let last = taxes.lastIndex { $0.rate > 0 }
+        let cents = taxes.indices.map { i in
+            let cents = i == last ? left : min(left, roundHalfUp(net * taxes[i].rate, 1_000_000, unit: unit))
+            left -= cents
+            return cents
+        }
+        return (net, cents)
     }
 }
 
@@ -338,10 +372,13 @@ extension Library {
                      unitCents: line.unitCents, amountCents: line.amountCents(unit: profile.country.smallestUnit), isHourly: line.kind == .hourly)
         }
         let uses = try partUses(on: repairID)
+        let conditions = try db.read { db in
+            try Part.fetchAll(db, keys: uses.compactMap { $0.partId?.stored }).reduce(into: [UUID: PartCondition]()) { $0[$1.id] = $1.condition }
+        }
         lines += uses.compactMap { use in
             guard let price = use.priceCents else { return nil }
             return BillLine(kind: .part, description: use.name, hundredths: use.quantity * 100, unitCents: price,
-                            amountCents: price * use.quantity)
+                            amountCents: price * use.quantity, condition: use.partId.flatMap { conditions[$0] })
         }
         return Bill(lines: lines,
                     totals: Billing.totals(lines, discountCents: repair.discountCents, for: profile),

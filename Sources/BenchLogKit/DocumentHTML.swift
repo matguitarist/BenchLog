@@ -274,11 +274,23 @@ public struct DocumentHTML {
                 } else {
                     quantity = w.flat
                 }
-                html += "<tr><td>\(e(line.description))</td><td class=\"num\">\(e(quantity))</td>"
+                let condition = conditionName(line.condition).map { " (\($0))" } ?? ""
+                html += "<tr><td>\(e(line.description + condition))</td><td class=\"num\">\(e(quantity))</td>"
                 html += "<td class=\"num\">\(e(money(line.unitCents)))</td><td class=\"num\">\(e(money(line.amountCents)))</td></tr>"
             }
         }
         return html + "</tbody></table>"
+    }
+
+    /// Goods that aren't new say so on the bill.
+    private func conditionName(_ condition: PartCondition?) -> String? {
+        switch (condition, language) {
+        case (.used, .french): country == .canada ? "usagé" : "d’occasion"
+        case (.used, .english): "used"
+        case (.refurbished, .french): "remis à neuf"
+        case (.refurbished, .english): "refurbished"
+        case (.new, _), (nil, _): nil
+        }
     }
 
     private func totals(_ totals: Totals) -> String {
@@ -296,7 +308,8 @@ public struct DocumentHTML {
             rows.append((w.taxable, money(totals.taxableCents), ""))
         }
         for tax in totals.taxes {
-            rows.append(("\(tax.kind.name(language)) (\(percent(tax.rate)))", money(tax.cents), ""))
+            let base = tax.taxableCents.map { " \(language == .french ? "sur" : "on") \(money($0))" } ?? ""
+            rows.append(("\(tax.kind.name(language)) (\(percent(tax.rate)))\(base)", money(tax.cents), ""))
         }
         rows.append((withTax ? w.totalWithTax : w.total, money(totals.totalCents), "total"))
         return "<table class=\"totals\">" + rows.map { "<tr class=\"\($0.2)\"><th>\(e($0.0))</th><td>\(e($0.1))</td></tr>" }.joined() + "</table>"

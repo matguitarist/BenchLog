@@ -156,7 +156,7 @@ extension Library {
         let t = content.totals
         content.totals = Totals(labourCents: -t.labourCents, partsCents: -t.partsCents, discountCents: -t.discountCents,
                                 subtotalCents: -t.subtotalCents, taxableCents: -t.taxableCents,
-                                taxes: t.taxes.map { TaxLine(kind: $0.kind, rate: $0.rate, cents: -$0.cents) },
+                                taxes: t.taxes.map { TaxLine(kind: $0.kind, rate: $0.rate, cents: -$0.cents, taxableCents: $0.taxableCents.map { -$0 }) },
                                 totalCents: -t.totalCents, pricesIncludeTax: t.pricesIncludeTax)
         content.credits = invoice.numberText
         content.reason = reason.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -189,8 +189,9 @@ extension Library {
 
     /// Invoices the sale of a shop device to its buyer: the next invoice number, one line at
     /// the sale price, and the region's taxes. A sale is invoiced once, unless credited.
+    /// A shop device is sold as used unless the invoice says otherwise.
     @discardableResult
-    public func issueSaleInvoice(for deviceID: UUID, number given: Int? = nil, now: Date = .now) throws -> Invoice {
+    public func issueSaleInvoice(for deviceID: UUID, condition: PartCondition = .used, number given: Int? = nil, now: Date = .now) throws -> Invoice {
         guard let device = try device(deviceID), device.disposition == .sold, let price = device.salePriceCents,
               let buyer = try customer(device.customerId), !buyer.isShop else { throw BillingError.saleNotReady }
         let credited = Set(try saleInvoices(of: deviceID).compactMap(\.creditsInvoiceId))
@@ -198,7 +199,7 @@ extension Library {
             throw BillingError.alreadyInvoiced(live.numberText ?? "")
         }
         let profile = try businessProfile()
-        let lines = [BillLine(kind: .item, description: device.title, hundredths: 100, unitCents: price, amountCents: price)]
+        let lines = [BillLine(kind: .item, description: device.title, hundredths: 100, unitCents: price, amountCents: price, condition: condition)]
         let content = DocumentContent(
             business: profile,
             customer: .init(name: buyer.name, phone: buyer.phone, email: buyer.email, address: buyer.address),

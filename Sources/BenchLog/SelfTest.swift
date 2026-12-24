@@ -442,6 +442,12 @@ extension SelfTest {
                 model.save(moved)
                 check("a US business shows US dollars", Money.currencyCode == "USD")
                 check("a US business's new customers get English documents", CustomerDraft().language == .english)
+                // S-089 With the QST off for used goods, only the GST is charged on them.
+                var exempting = home
+                if let qst = exempting.taxes.firstIndex(where: { $0.kind == .qst }) { exempting.taxes[qst].exemptsUsed = true }
+                model.save(exempting)
+                let used = model.read(nil) { try $0.counterSaleTotals([CounterSaleItem(description: "Used", unitCents: 10_000, condition: .used)]) }
+                check("a used item is billed without the QST once it is off for used goods", used?.totalCents == 10_500)
                 // S-088 In Japan prices are in whole yen and include tax.
                 moved.setRegion(.japan, "")
                 model.save(moved)

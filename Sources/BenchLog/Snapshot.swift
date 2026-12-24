@@ -317,6 +317,17 @@ enum Snapshot {
                 us.language = .english
                 us.content = String(decoding: (try? JSONEncoder().encode(content)) ?? Data(), as: UTF8.self)
                 await save(model.html(for: us), "doc-invoice-us")
+                // With a used part, by a shop that sells used goods without the QST.
+                if var used = invoice.document, let part = used.lines.firstIndex(where: { $0.kind == .part }),
+                   let qst = used.business.taxes.firstIndex(where: { $0.kind == .qst }) {
+                    used.lines[part].condition = .used
+                    used.business.taxes[qst].exemptsUsed = true
+                    used.totals = Billing.totals(used.lines, discountCents: used.totals.discountCents, for: used.business)
+                    var copy = invoice
+                    copy.language = .french
+                    copy.content = String(decoding: (try? JSONEncoder().encode(used)) ?? Data(), as: UTF8.self)
+                    await save(model.html(for: copy), "doc-invoice-used")
+                }
                 // And by shops where prices include tax, on A4: in euros, and in yen, which have no cents.
                 for (country, language) in [(Country.france, DocumentsLanguage.french), (.japan, .english)] {
                     guard var abroad = invoice.document else { continue }
@@ -351,8 +362,8 @@ enum Snapshot {
     /// A part from stock and a typed item, for the counter sale sheet.
     private static func sampleSale(_ model: AppModel) -> [CounterSaleItem] {
         let part = model.read(nil) { try $0.parts(matching: "").first { $0.quantity > 0 && $0.priceCents != nil } }
-        return (part.map { [CounterSaleItem(partId: $0.id, description: $0.name, quantity: 2, unitCents: $0.priceCents ?? 0)] } ?? [])
-            + [CounterSaleItem(description: "Carrying case", unitCents: 1_999)]
+        return (part.map { [CounterSaleItem(partId: $0.id, description: $0.name, quantity: 2, unitCents: $0.priceCents ?? 0, condition: $0.condition)] } ?? [])
+            + [CounterSaleItem(description: "Carrying case", unitCents: 1_999, condition: .used)]
     }
 
     /// A small vault for the import sheet: model folders, a revision, a general note.

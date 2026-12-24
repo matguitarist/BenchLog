@@ -95,6 +95,15 @@ struct TaxSection: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            // The only tax with an announced end for used goods. In this ForEach, not one of its
+            // own: two with the same ids in a section hide each other's rows.
+            if tax.kind == .qst {
+                Toggle(isOn: Binding(get: { !tax.exemptsUsed }, set: { tax.exemptsUsed = !$0 })) {
+                    Text("Charge \(tax.kind.title) on used goods")
+                    Text("Turn off only from the day the law allows it; parts and devices sold as Used are then billed without it")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
         }
         if profile.country == .unitedStates {
             LabeledContent {

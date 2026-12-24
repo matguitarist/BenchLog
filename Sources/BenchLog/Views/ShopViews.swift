@@ -92,6 +92,7 @@ struct ShopSection: View {
     @State private var buyer: UUID?
     @State private var row: ShopDeviceRow?
     @State private var sales: [Invoice] = []
+    @State private var condition = PartCondition.used
 
     var body: some View {
         Section("Shop") {
@@ -128,7 +129,11 @@ struct ShopSection: View {
                     DocumentRow(document: document, creditedBy: sales.first { $0.creditsInvoiceId == document.id })
                 }
                 if buyer != nil, !isInvoiced {
-                    Button("Invoice Sale") { Task { await model.issueSaleInvoice(for: device.id) } }
+                    Picker("Sold as", selection: $condition) {
+                        ForEach(PartCondition.allCases) { Text($0.title).tag($0) }
+                    }
+                    .help("Printed on the invoice; it can change the taxes, as set in Settings > Business")
+                    Button("Invoice Sale") { Task { await model.issueSaleInvoice(for: device.id, condition: condition) } }
                         .help("Issue an invoice to the buyer at the sale price, with your taxes")
                 }
             }

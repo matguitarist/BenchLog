@@ -1100,6 +1100,20 @@ UX:
 - Not covered: electronic invoicing and certified tills, the margin scheme for second-hand goods, documents in languages other than English and French
 Status: done
 
+### S-089 Sell used goods without a tax, once the law allows it
+As the owner of a shop in Québec, I say whether what I sell is new, used, or refurbished, and I turn the QST off for used goods the day the law does.
+Depends: S-038, S-046, S-088
+Acceptance:
+- [test] A stock part's condition follows it onto a repair's bill; a counter sale's item and a shop device's sale have one too (a shop device is Used unless changed).
+- [test] The QST has a switch for used goods, on by default: every tax is charged on everything until the owner turns it off. The data allows it for any tax; only the QST shows it, as no other has an announced change.
+- [test] With a tax off for used goods, it applies to the rest, less its share of the discount, and its line says to how much.
+- [test] Refurbished goods, and parts with no condition, are taxed like new ones.
+- [snap] Settings > Business in Québec, New Counter Sale, and an invoice with a used part.
+UX:
+- Words: "Charge QST on used goods", "Sold as"; "(used)" and "(refurbished)" after the item on documents
+- As of December 24, 2026: Québec announced on December 10 that it will end the QST on used goods; the rules come in January 2027, with no start date yet. Refurbished goods, returns, and goods whose tax was refunded are undecided. The GST is not part of it.
+Status: done; check against the January 2027 rules
+
 ## Later
 - **v2 iPhone/iPad app** on `BenchLogKit`: camera-first intake and photos at the bench.
 - **Android app** on the same sync API and `docs/SCHEMA.md`.

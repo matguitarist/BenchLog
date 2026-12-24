@@ -19,4 +19,4 @@ Pour annuler une facture, choisissez **Émettre une note de crédit…**. La not
 Les numéros de factures et de notes de crédit se suivent, sans trou. Quand la bibliothèque est connectée à un serveur d’atelier, les numéros viennent du serveur : deux Mac n’utilisent jamais le même. Voir [[sync|Synchro et serveur d’atelier]].
 
 > [!note]
-> Le pays, les taxes, les numéros d’inscription et le taux horaire sont dans **Réglages > Entreprise**. Le pays détermine la devise. Avec **Prix taxes comprises**, le prix que vous tapez est celui que le client paie.
+> Le pays, les taxes, les numéros d’inscription et le taux horaire sont dans **Réglages > Entreprise**. Le pays détermine la devise. Avec **Prix taxes comprises**, le prix que vous tapez est celui que le client paie. Au Québec, **Facturer la TVQ sur les biens usagés** peut être désactivé à partir du jour où la loi le permet : les pièces et les appareils vendus comme Usagé sont alors facturés sans cette taxe.

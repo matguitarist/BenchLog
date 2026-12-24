@@ -46,7 +46,7 @@ struct CounterSaleSheet: View {
                         }
                         .fixedSize()
                         .help("Sell a part from stock; it leaves stock as Sold")
-                        Button("Add Item") { items.append(CounterSaleItem(description: "", unitCents: 0)) }
+                        Button("Add Item") { items.append(CounterSaleItem(description: "", unitCents: 0, condition: .new)) }
                             .help("Sell something not in the inventory")
                         Spacer()
                     }
@@ -66,7 +66,7 @@ struct CounterSaleSheet: View {
                 }
             }
         }
-        .frame(width: 560)
+        .frame(width: 640)
         .confirmationDialog("Discard this sale?", isPresented: $confirmDiscard) {
             Button("Discard", role: .destructive) { dismiss() }
         } message: {
@@ -88,7 +88,7 @@ struct CounterSaleSheet: View {
         if let index = items.firstIndex(where: { $0.partId == part.id }) {
             items[index].quantity += 1
         } else {
-            items.append(CounterSaleItem(partId: part.id, description: part.name, unitCents: part.priceCents ?? 0))
+            items.append(CounterSaleItem(partId: part.id, description: part.name, unitCents: part.priceCents ?? 0, condition: part.condition))
         }
     }
 
@@ -113,12 +113,19 @@ private struct CounterSaleRow: View {
                     Text(item.description).lineLimit(1).help(item.description)
                     Text("\(stock) in stock").font(.caption).foregroundStyle(item.quantity > stock ? .orange : .secondary)
                 }
+                Spacer(minLength: Space.sm)
             } else {
                 TextField("Item", text: $item.description, prompt: Text("Description"))
                     .labelsHidden()
                     .textFieldStyle(.roundedBorder)
             }
-            Spacer(minLength: Space.sm)
+            Picker("Condition", selection: $item.condition) {
+                if item.condition == nil { Text("Not set").tag(PartCondition?.none) }
+                ForEach(PartCondition.allCases) { Text($0.title).tag(PartCondition?.some($0)) }
+            }
+            .labelsHidden()
+            .fixedSize()
+            .help("Printed on the invoice; it can change the taxes, as set in Settings > Business")
             Text(verbatim: "× \(item.quantity)").monospacedDigit()
             Stepper("Quantity", value: $item.quantity, in: 1...999).labelsHidden()
             TextField("Price", value: Binding(get: { Money.decimal(item.unitCents) }, set: { item.unitCents = Money.cents($0) ?? 0 }),

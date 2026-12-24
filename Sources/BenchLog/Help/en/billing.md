@@ -19,4 +19,4 @@ To cancel an invoice, choose **Issue Credit Note…** on it. The credit note (**
 Invoice and credit note numbers follow each other with no gap. When the library is connected to a shop server, the numbers come from the server, so two Macs never use the same one. See [[sync|Sync and the Shop Server]].
 
 > [!note]
-> The country, taxes, registration numbers, and the hourly rate are in **Settings > Business**. The country sets the currency. With **Prices include tax** on, the price you type is what the customer pays.
+> The country, taxes, registration numbers, and the hourly rate are in **Settings > Business**. The country sets the currency. With **Prices include tax** on, the price you type is what the customer pays. In Québec, **Charge QST on used goods** can be turned off from the day the law allows it: parts and devices sold as Used are then billed without that tax.
