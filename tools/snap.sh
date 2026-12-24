@@ -13,4 +13,4 @@ rm -rf ~/Library/Saved\ Application\ State/com.mathieuares.benchlog.savedState
 # Seed data only fills an empty store, so start from nothing.
 rm -rf $store $store-wal $store-shm ${store:r}.log ${store:r}-files ${store:r}-server
 rm -rf $shots
-APP_STORE=$store APP_SEED=${APP_SEED:-1} APP_SNAPSHOT=$shots $app ${APP_LANGUAGE:+-AppleLanguages "(${APP_LANGUAGE})"}
+APP_STORE=$store APP_SEED=${APP_SEED:-1} APP_SNAPSHOT=$shots $app -AppleLanguages "(${APP_LANGUAGE:-en})"
