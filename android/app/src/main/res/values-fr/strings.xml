@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BenchLog</string>
+
+    <!-- Navigation -->
+    <string name="nav_repairs">Réparations</string>
+    <string name="nav_customers">Clients</string>
+    <string name="nav_parts">Pièces</string>
+    <string name="nav_search">Recherche</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="action_back">Retour</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_close">Fermer</string>
+
+    <!-- Repairs list -->
+    <string name="repairs_open">Ouvertes</string>
+    <string name="repairs_closed">Fermées</string>
+    <string name="repairs_all">Toutes</string>
+    <string name="repairs_empty">Aucune réparation</string>
+    <string name="repairs_empty_hint">Connectez-vous à votre serveur BenchLog dans Réglages, ou ouvrez une nouvelle réparation.</string>
+    <string name="action_new_repair">Nouvelle réparation</string>
+    <string name="action_sync_now">Synchroniser</string>
+    <string name="status_syncing">Synchronisation…</string>
+    <string name="status_synced_just_now">Synchronisé à l’instant</string>
+    <string name="status_pending_changes">%1$d en attente</string>
+    <string name="badge_warranty">Garantie</string>
+    <string name="badge_internal">Interne</string>
+    <string name="badge_overdue">En retard</string>
+    <plurals name="bench_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+
+    <!-- Repair statuses -->
+    <string name="status_intake">Réception</string>
+    <string name="status_diagnosing">Diagnostic</string>
+    <string name="status_awaiting_approval">Attente d’approbation</string>
+    <string name="status_waiting_on_parts">Attente de pièces</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_ready">Prête</string>
+    <string name="status_picked_up">Récupérée</string>
+    <string name="status_done">Terminée</string>
+    <string name="status_cancelled">Annulée</string>
+
+    <!-- Device categories -->
+    <string name="category_computer">Ordinateur</string>
+    <string name="category_phone">Téléphone</string>
+    <string name="category_tablet">Tablette</string>
+    <string name="category_console">Console</string>
+    <string name="category_handheld">Console portable</string>
+    <string name="category_other">Autre</string>
+
+    <!-- Repair detail -->
+    <string name="section_status">Statut</string>
+    <string name="section_complaint">Problème signalé</string>
+    <string name="section_diagnosis">Diagnostic</string>
+    <string name="section_device">Appareil</string>
+    <string name="section_customer">Client</string>
+    <string name="section_photos">Photos</string>
+    <string name="section_parts">Pièces</string>
+    <string name="section_timeline">Historique</string>
+    <string name="field_serial">N° de série / IMEI</string>
+    <string name="field_colour">Couleur</string>
+    <string name="field_condition">État</string>
+    <string name="field_passcode">Code d’accès</string>
+    <string name="passcode_pattern_label">Schéma\u00A0: %1$s</string>
+    <string name="action_show_passcode">Afficher le code</string>
+    <string name="action_hide_passcode">Masquer le code</string>
+    <string name="action_change_status">Changer le statut</string>
+    <string name="action_take_photo">Prendre une photo</string>
+    <string name="action_choose_photo">Choisir une photo</string>
+    <string name="action_add_note">Ajouter une note</string>
+    <string name="action_edit_diagnosis">Modifier le diagnostic</string>
+    <string name="hint_note">Écrivez une note d’établi…</string>
+    <string name="hint_diagnosis">Qu’avez-vous trouvé\u202F?</string>
+    <string name="photos_empty">Aucune photo jointe.</string>
+    <string name="timeline_empty">Aucune note pour l’instant.</string>
+    <string name="photo_kind_intake">Réception</string>
+    <string name="photo_kind_progress">En cours</string>
+    <string name="photo_kind_final">Finale</string>
+    <string name="photo_kind_document">Document</string>
+    <string name="photo_added">Photo ajoutée</string>
+    <string name="note_added">Note ajoutée</string>
+    <string name="status_updated">Statut mis à jour</string>
+    <string name="status_note_prefix">Statut changé pour %1$s</string>
+    <string name="estimate_note_approved">Estimation approuvée</string>
+    <string name="estimate_note_refused">Estimation refusée</string>
+    <string name="warranty_of_ticket">Garantie de #%1$04d</string>
+
+    <!-- Part use statuses -->
+    <string name="part_status_needed">Requise</string>
+    <string name="part_status_ordered">Commandée</string>
+    <string name="part_status_received">Reçue</string>
+    <string name="part_status_installed">Installée</string>
+
+    <!-- New Repair -->
+    <string name="new_repair_title">Nouvelle réparation</string>
+    <string name="field_customer_name">Nom du client</string>
+    <string name="field_phone">Téléphone</string>
+    <string name="field_email">Courriel</string>
+    <string name="field_category">Catégorie</string>
+    <string name="field_brand">Marque</string>
+    <string name="field_model">Modèle</string>
+    <string name="field_revision">Révision</string>
+    <string name="field_complaint">Description du problème</string>
+    <string name="pick_existing_customer">Client existant</string>
+    <string name="create_new_customer">Nouveau client</string>
+    <string name="pick_existing_device">Appareil existant</string>
+    <string name="add_new_device">Ajouter un appareil</string>
+    <string name="error_customer_required">Entrez un nom de client.</string>
+    <string name="error_device_required">Entrez la marque et le modèle.</string>
+    <string name="error_complaint_required">Décrivez le problème.</string>
+    <string name="error_no_ticket_numbers">Plus aucun numéro de dossier hors ligne. Synchronisez d’abord avec le serveur.</string>
+
+    <!-- Customers -->
+    <string name="customers_empty">Aucun client</string>
+    <string name="action_call">Appeler</string>
+    <string name="action_sms">Message</string>
+    <string name="action_email">Courriel</string>
+    <plurals name="device_count">
+        <item quantity="one">%1$d appareil</item>
+        <item quantity="other">%1$d appareils</item>
+    </plurals>
+    <plurals name="repair_count">
+        <item quantity="one">%1$d réparation</item>
+        <item quantity="other">%1$d réparations</item>
+    </plurals>
+
+    <!-- Parts -->
+    <string name="parts_empty">Aucune pièce en stock</string>
+    <string name="parts_low_stock">Stock bas</string>
+    <string name="parts_in_stock">%1$d en stock</string>
+    <string name="parts_location">Emplacement\u00A0: %1$s</string>
+    <string name="parts_sku">SKU\u00A0: %1$s</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Rechercher dans BenchLog</string>
+    <string name="search_empty_prompt">Recherchez un client, téléphone, appareil, numéro de série, dossier, note ou pièce.</string>
+    <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
+
+    <!-- Settings & Sync -->
+    <string name="settings_sync">Serveur et synchro</string>
+    <string name="settings_server_url">Adresse du serveur</string>
+    <string name="settings_server_url_hint">http://192.168.1.20:8420</string>
+    <string name="settings_token">Jeton</string>
+    <string name="settings_library_key">Clé de bibliothèque</string>
+    <string name="settings_library_key_hint">ABCD-EFGH-…</string>
+    <string name="action_connect">Connecter</string>
+    <string name="action_scan_qr">Scanner un code QR</string>
+    <string name="sync_error_qr">Ce code QR n’est pas un code de configuration BenchLog.</string>
+    <string name="action_disconnect">Déconnecter</string>
+    <string name="sync_connected">Connecté</string>
+    <string name="sync_not_connected">Non connecté</string>
+    <string name="sync_last_synced">Dernière synchro\u00A0: %1$s</string>
+    <string name="sync_never">Jamais</string>
+    <string name="sync_reserved_tickets">Numéros de dossier réservés\u00A0: %1$d</string>
+    <string name="sync_result_summary">%1$d envoyés, %2$d reçus</string>
+    <string name="sync_confirm_replace_title">Remplacer la bibliothèque de ce téléphone\u202F?</string>
+    <string name="sync_confirm_replace_body">Le serveur contient déjà une bibliothèque (%1$d lignes). La rejoindre remplace la copie locale de ce téléphone.</string>
+    <string name="sync_confirm_replace_action">Remplacer la bibliothèque</string>
+    <string name="sync_error_url">Entrez une adresse de serveur valide.</string>
+    <string name="sync_error_token">Entrez le jeton du serveur.</string>
+    <string name="sync_error_key">Entrez un code de récupération valide.</string>
+    <string name="sync_error_unauthorized">Le serveur a refusé le jeton.</string>
+    <string name="sync_error_wrong_key">La clé de bibliothèque ne correspond pas à celle du serveur.</string>
+    <string name="sync_error_secrets_unreadable">Ce téléphone n’arrive plus à ouvrir le jeton et la clé de bibliothèque enregistrés. Reconnectez-vous au serveur avec les deux.</string>
+    <string name="sync_error_secrets_unsaved">Ce téléphone n’a pas pu enregistrer le jeton et la clé de bibliothèque. La connexion n’a pas été faite. Réessayez.</string>
+    <string name="sync_error_unreachable">Impossible de joindre le serveur\u00A0: %1$s</string>
+
+    <!-- Appearance -->
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_accent">Couleur d’accent</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_system">Comme le téléphone</string>
+    <string name="accent_teal">Sarcelle</string>
+    <string name="accent_blue">Bleu</string>
+    <string name="accent_indigo">Indigo</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_pink">Rose</string>
+    <string name="accent_red">Rouge</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_yellow">Jaune</string>
+    <string name="accent_mint">Menthe</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>

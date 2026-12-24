@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.matguitarist.benchlog"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         // The release's name; debug and test copies set their own below.
         manifestPlaceholders["appLabel"] = "@string/app_name"
     }
@@ -68,6 +68,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
     implementation("androidx.work:work-runtime-ktx:2.11.0")
-    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    implementation("io.github.matguitarist.androidlib:qr:0.2.1")
+    implementation("io.github.matguitarist.androidlib:store:0.2.1")
     testImplementation("junit:junit:4.13.2")
 }
