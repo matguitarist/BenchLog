@@ -494,8 +494,8 @@ class BenchDatabase(
                     vendor = cur.getString(4),
                     quantity = cur.getInt(5),
                     status = PartUseStatus.fromRaw(cur.getString(6)),
-                    costCents = cur.getIntOrNull(7),
-                    priceCents = cur.getIntOrNull(8)
+                    costCents = cur.getLongOrNull(7),
+                    priceCents = cur.getLongOrNull(8)
                 )
             }
         }
@@ -607,8 +607,8 @@ class BenchDatabase(
                     name = cur.getString(1),
                     sku = cur.getString(2),
                     vendor = cur.getString(3),
-                    costCents = cur.getIntOrNull(4),
-                    priceCents = cur.getIntOrNull(5),
+                    costCents = cur.getLongOrNull(4),
+                    priceCents = cur.getLongOrNull(5),
                     quantity = cur.getInt(6),
                     lowStockThreshold = cur.getInt(7),
                     kind = cur.getString(8),
@@ -901,10 +901,15 @@ class BenchDatabase(
 
     /** The language a new customer's documents start in: French in Québec, English elsewhere. */
     fun defaultDocumentsLanguage(): String =
-        if ((businessValue("region") ?: "QC") == "QC") "fr" else "en"
+        when (businessCountry()) {
+            "CA" -> if ((businessValue("region") ?: "QC") == "QC") "fr" else "en"
+            "FR", "BE", "LU", "CH" -> "fr"
+            else -> "en"
+        }
 
-    /** The country whose currency prices are in, "CA" or "US". */
-    fun businessCountry(): String = businessValue("country")?.uppercase()?.takeIf { it == "US" } ?: "CA"
+    /** The country whose currency prices are in, such as "CA" or "FR". */
+    fun businessCountry(): String =
+        businessValue("country")?.uppercase()?.takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } } ?: "CA"
 
     /** Adds a customer, with a first note on their timeline when there is one. Returns the new id. */
     fun createCustomer(
@@ -953,8 +958,8 @@ class BenchDatabase(
         barcode: String,
         vendor: String,
         location: String,
-        costCents: Int?,
-        priceCents: Int?,
+        costCents: Long?,
+        priceCents: Long?,
         quantity: Int,
         lowStockThreshold: Int,
         notes: String,
@@ -1429,9 +1434,9 @@ class BenchDatabase(
             promisedAt = cur.getStringOrNull(7),
             completedAt = cur.getStringOrNull(8),
             pickedUpAt = cur.getStringOrNull(9),
-            discountCents = cur.getInt(10),
+            discountCents = cur.getLong(10),
             approvalRule = cur.getString(11),
-            approvalLimitCents = cur.getIntOrNull(12),
+            approvalLimitCents = cur.getLongOrNull(12),
             warrantyOfId = cur.getStringOrNull(13),
             createdAt = cur.getString(14),
             updatedAt = cur.getString(15),
@@ -1492,6 +1497,7 @@ class BenchDatabase(
 
     private fun Cursor.getStringOrNull(col: Int): String? = if (isNull(col)) null else getString(col)
     private fun Cursor.getIntOrNull(col: Int): Int? = if (isNull(col)) null else getInt(col)
+    private fun Cursor.getLongOrNull(col: Int): Long? = if (isNull(col)) null else getLong(col)
 
     companion object {
         const val SCHEMA_VERSION = 1

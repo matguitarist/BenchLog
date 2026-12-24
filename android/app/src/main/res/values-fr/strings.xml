@@ -169,6 +169,7 @@
     <string name="hint_barcode">CUP ou EAN</string>
     <string name="error_name_required">Entrez un nom.</string>
     <string name="error_amount">Entrez un montant, comme 12,50.</string>
+    <string name="error_whole_amount">Entrez un montant entier, comme 1500.</string>
     <string name="error_barcode">Ce n’est pas un code-barres. Vérifiez les chiffres, ou laissez le champ vide.</string>
 
     <!-- Search -->

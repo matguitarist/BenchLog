@@ -153,9 +153,9 @@ data class Repair(
     val promisedAt: String? = null,
     val completedAt: String? = null,
     val pickedUpAt: String? = null,
-    val discountCents: Int = 0,
+    val discountCents: Long = 0,
     val approvalRule: String = "go",
-    val approvalLimitCents: Int? = null,
+    val approvalLimitCents: Long? = null,
     val warrantyOfId: String? = null,
     val createdAt: String,
     val updatedAt: String,
@@ -229,8 +229,8 @@ data class Part(
     val name: String,
     val sku: String = "",
     val vendor: String = "",
-    val costCents: Int? = null,
-    val priceCents: Int? = null,
+    val costCents: Long? = null,
+    val priceCents: Long? = null,
     val quantity: Int = 0,
     val lowStockThreshold: Int = 0,
     val kind: String = "part",
@@ -254,8 +254,8 @@ data class PartUse(
     val vendor: String = "",
     val quantity: Int = 1,
     val status: PartUseStatus,
-    val costCents: Int? = null,
-    val priceCents: Int? = null
+    val costCents: Long? = null,
+    val priceCents: Long? = null
 )
 
 data class CustomerSummary(

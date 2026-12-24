@@ -119,6 +119,7 @@ class MainActivity : ComponentActivity() {
                         )
                         creatingPart -> NewPartScreen(
                             store = store,
+                            country = state.businessCountry,
                             onBack = { creatingPart = false },
                             onCreated = { newId ->
                                 creatingPart = false

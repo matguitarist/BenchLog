@@ -14,6 +14,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.matguitarist.benchlog.R
 import io.github.matguitarist.benchlog.data.BenchStore
+import io.github.matguitarist.benchlog.model.Money
 import io.github.matguitarist.benchlog.model.PartCondition
 import io.github.matguitarist.benchlog.model.PartInput
 import io.github.matguitarist.benchlog.model.PartKind
@@ -21,6 +22,7 @@ import io.github.matguitarist.benchlog.model.PartKind
 @Composable
 fun NewPartScreen(
     store: BenchStore,
+    country: String,
     onBack: () -> Unit,
     onCreated: (String) -> Unit
 ) {
@@ -45,10 +47,11 @@ fun NewPartScreen(
     val barcodeFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { nameFocus.requestFocus() }
 
-    val costIsValid = cost.isBlank() || PartInput.cents(cost) != null
-    val priceIsValid = price.isBlank() || PartInput.cents(price) != null
+    val wholeUnits = Money.usesWholeUnits(country)
+    val costIsValid = cost.isBlank() || PartInput.cents(cost, wholeUnits) != null
+    val priceIsValid = price.isBlank() || PartInput.cents(price, wholeUnits) != null
     val barcodeIsValid = barcode.isBlank() || PartInput.barcode(barcode) != null
-    val amountError = stringResource(R.string.error_amount)
+    val amountError = stringResource(if (wholeUnits) R.string.error_whole_amount else R.string.error_amount)
 
     FormScreen(
         title = stringResource(R.string.action_new_part),
@@ -78,8 +81,8 @@ fun NewPartScreen(
                     barcode = barcode,
                     vendor = vendor,
                     location = location,
-                    costCents = PartInput.cents(cost),
-                    priceCents = PartInput.cents(price),
+                    costCents = PartInput.cents(cost, wholeUnits),
+                    priceCents = PartInput.cents(price, wholeUnits),
                     quantity = quantity.toIntOrNull() ?: 0,
                     lowStockThreshold = threshold.toIntOrNull() ?: 0,
                     notes = notes,

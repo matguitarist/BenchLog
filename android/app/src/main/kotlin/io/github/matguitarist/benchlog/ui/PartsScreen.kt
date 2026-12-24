@@ -18,9 +18,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.matguitarist.benchlog.R
 import io.github.matguitarist.benchlog.data.UiState
+import io.github.matguitarist.benchlog.model.Money
 import io.github.matguitarist.benchlog.model.Part
-import java.text.NumberFormat
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -159,7 +158,7 @@ private fun PartCard(part: Part, country: String) {
                 part.priceCents?.let { cents ->
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = formatCents(cents, country),
+                        text = Money.format(cents, country),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -167,10 +166,4 @@ private fun PartCard(part: Part, country: String) {
             }
         }
     }
-}
-
-/** In the business's currency: the app's own language ("fr") names no country, and would print "¤". */
-internal fun formatCents(cents: Int, country: String): String {
-    val locale = Locale.Builder().setLanguage(Locale.getDefault().language).setRegion(country).build()
-    return NumberFormat.getCurrencyInstance(locale).format(cents / 100.0)
 }
