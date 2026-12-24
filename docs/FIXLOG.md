@@ -1,5 +1,12 @@
 # Fix log
 
+## 2026-12-23 The Android app kept its token and Library Key readable
+
+Symptom: `benchlog_prefs.xml` on the phone held the server's token and the Library Key's recovery code as plain text.
+Cause: `BenchStore` saved them with the accent and the server's address, in SharedPreferences, which encrypts nothing.
+Fix: `SyncSecrets` keeps them with AndroidLib's `SecretStore` (Android Keystore), and moves the ones already saved. The readable copy goes only once the encrypted one opens. A key the phone can't open is said on the Settings page, and connecting with an empty field no longer makes a new one over it.
+Rule: a secret goes in the Keychain or the Keystore from its first version, never in preferences. Code that reads one tells "none" from "can't be opened": the second must never lead to making a new key.
+
 ## 2026-11-09 One English word, two French words
 Symptom: the Intake photo badge read « Reçue » (the repair status), the Ready filter « Prête » instead of « Prêtes », and the Open menu item would have read « Ouvertes ».
 Cause: `String(localized: "Open")` uses the English text as the key, so every "Open" shares one French translation, whatever it means.
