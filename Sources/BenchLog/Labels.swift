@@ -161,17 +161,26 @@ extension PartUseStatus {
 /// Money is integer cents in the library, shown in the business's currency (CAD or USD)
 /// in the app's language.
 enum Money {
-    /// Set from the business's country each time the library reloads.
-    nonisolated(unsafe) static var currencyCode = "CAD"
+    /// The business, for its currency and whether its prices include tax. Set each time the
+    /// library reloads.
+    nonisolated(unsafe) static var profile = BusinessProfile()
+    static var currencyCode: String { profile.country.currencyCode }
 
     static func text(_ cents: Int?) -> String {
         guard let cents else { return "—" }
-        return (Decimal(cents) / 100).formatted(.currency(code: currencyCode))
+        return (Decimal(cents) / 100).formatted(format)
     }
 
     static func decimal(_ cents: Int?) -> Decimal? { cents.map { Decimal($0) / 100 } }
 
+    /// The amount typed, to the smallest one billed: 1500.4 yen is 1500 yen.
     static func cents(_ value: Decimal?) -> Int? {
+        let unit = profile.country.smallestUnit
+        return hundredths(value.map { $0 / Decimal(unit) }).map { $0 * unit }
+    }
+
+    /// 1.5 → 150, for hours.
+    static func hundredths(_ value: Decimal?) -> Int? {
         guard let value else { return nil }
         var scaled = value * 100
         var rounded = Decimal()
@@ -179,7 +188,7 @@ enum Money {
         return NSDecimalNumber(decimal: rounded).intValue
     }
 
-    static var format: Decimal.FormatStyle.Currency { .init(code: currencyCode) }
+    static var format: Decimal.FormatStyle.Currency { profile.country.currencyFormat() }
 }
 
 extension TaxKind {
@@ -303,7 +312,7 @@ extension PaymentMethod {
         case .cash: String(localized: "Cash")
         case .debit: String(localized: "Debit")
         case .credit: String(localized: "Credit")
-        case .eTransfer: String(localized: "e-Transfer")
+        case .eTransfer: Money.profile.country == .canada ? String(localized: "e-Transfer") : String(localized: "Bank transfer")
         }
     }
 }

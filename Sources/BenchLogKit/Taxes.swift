@@ -3,17 +3,127 @@ import Foundation
 /// Where the business is: it decides the taxes, their names, and the currency.
 public enum Country: String, Codable, CaseIterable, Sendable, Identifiable {
     case canada = "CA", unitedStates = "US"
+    // Europe
+    case austria = "AT", belgium = "BE", bulgaria = "BG", croatia = "HR", cyprus = "CY", czechia = "CZ", denmark = "DK",
+         estonia = "EE", finland = "FI", france = "FR", germany = "DE", greece = "GR", hungary = "HU", iceland = "IS",
+         ireland = "IE", italy = "IT", latvia = "LV", lithuania = "LT", luxembourg = "LU", malta = "MT", netherlands = "NL",
+         norway = "NO", poland = "PL", portugal = "PT", romania = "RO", slovakia = "SK", slovenia = "SI", spain = "ES",
+         sweden = "SE", switzerland = "CH", turkey = "TR", unitedKingdom = "GB"
+    // Asia and the Pacific
+    case australia = "AU", china = "CN", hongKong = "HK", india = "IN", indonesia = "ID", japan = "JP", malaysia = "MY",
+         newZealand = "NZ", philippines = "PH", singapore = "SG", southKorea = "KR", taiwan = "TW", thailand = "TH", vietnam = "VN"
     public var id: String { rawValue }
 
-    public var currencyCode: String { self == .canada ? "CAD" : "USD" }
+    public var currencyCode: String {
+        switch self {
+        case .canada: "CAD"
+        case .unitedStates: "USD"
+        case .austria, .belgium, .bulgaria, .croatia, .cyprus, .estonia, .finland, .france, .germany, .greece, .ireland, .italy,
+             .latvia, .lithuania, .luxembourg, .malta, .netherlands, .portugal, .slovakia, .slovenia, .spain: "EUR"
+        case .czechia: "CZK"
+        case .denmark: "DKK"
+        case .hungary: "HUF"
+        case .iceland: "ISK"
+        case .norway: "NOK"
+        case .poland: "PLN"
+        case .romania: "RON"
+        case .sweden: "SEK"
+        case .switzerland: "CHF"
+        case .turkey: "TRY"
+        case .unitedKingdom: "GBP"
+        case .australia: "AUD"
+        case .china: "CNY"
+        case .hongKong: "HKD"
+        case .india: "INR"
+        case .indonesia: "IDR"
+        case .japan: "JPY"
+        case .malaysia: "MYR"
+        case .newZealand: "NZD"
+        case .philippines: "PHP"
+        case .singapore: "SGD"
+        case .southKorea: "KRW"
+        case .taiwan: "TWD"
+        case .thailand: "THB"
+        case .vietnam: "VND"
+        }
+    }
 
-    /// Provinces and territories, or states and DC, by code.
-    public var regions: [TaxRegion] { self == .canada ? TaxRegion.provinces : TaxRegion.states }
+    /// True where bills are in whole units: yen, won, forints… Amounts are still stored in
+    /// hundredths, so 1500 yen is 150 000, and every amount is a multiple of `smallestUnit`.
+    public var usesWholeUnits: Bool { ["HUF", "IDR", "ISK", "JPY", "KRW", "TWD", "VND"].contains(currencyCode) }
+
+    /// The smallest amount billed, in hundredths.
+    public var smallestUnit: Int { usesWholeUnits ? 100 : 1 }
+
+    /// Provinces and territories, or states and DC, by code. Elsewhere, one region with no
+    /// code: the whole country.
+    public var regions: [TaxRegion] {
+        switch self {
+        case .canada: TaxRegion.provinces
+        case .unitedStates: TaxRegion.states
+        default: [TaxRegion(country: self, code: "", name: rawValue, taxes: standardTaxes)]
+        }
+    }
+
+    /// The country's standard rate, where it has one for all of it. Checked in December 2026.
+    private var standardTaxes: [TaxRate] {
+        func vat(_ rate: Int) -> [TaxRate] { [TaxRate(.vat, rate: rate)] }
+        func gst(_ rate: Int) -> [TaxRate] { [TaxRate(.gst, rate: rate)] }
+        return switch self {
+        case .canada, .unitedStates, .hongKong: []
+        case .switzerland: vat(81_000)
+        case .luxembourg: vat(170_000)
+        case .malta: vat(180_000)
+        case .cyprus, .germany: vat(190_000)
+        case .austria, .bulgaria, .france, .turkey, .unitedKingdom: vat(200_000)
+        case .belgium, .czechia, .latvia, .lithuania, .netherlands, .romania, .spain: vat(210_000)
+        case .italy, .slovenia: vat(220_000)
+        case .ireland, .poland, .portugal, .slovakia: vat(230_000)
+        case .estonia, .greece, .iceland: vat(240_000)
+        case .croatia, .denmark, .norway, .sweden: vat(250_000)
+        case .finland: vat(255_000)
+        case .hungary: vat(270_000)
+        case .australia: gst(100_000)
+        case .newZealand: gst(150_000)
+        case .singapore: gst(90_000)
+        case .japan: [TaxRate(.consumption, rate: 100_000)]
+        // Half goes to the state, half to the centre.
+        case .india: [TaxRate(.cgst, rate: 90_000), TaxRate(.sgst, rate: 90_000)]
+        // The law says 12 %, on eleven twelfths of the price.
+        case .indonesia: vat(110_000)
+        case .china: vat(130_000)
+        case .philippines: vat(120_000)
+        case .southKorea, .vietnam: vat(100_000)
+        case .taiwan: vat(50_000)
+        case .thailand: vat(70_000)
+        // Parts and labour are taxed differently: the shop enters its own rate.
+        case .malaysia: [TaxRate(.sst, rate: 0)]
+        }
+    }
+
+    /// Prices are shown to customers with the tax in them nearly everywhere but North America.
+    public var pricesUsuallyIncludeTax: Bool { self != .canada && self != .unitedStates && self != .hongKong }
+
+    /// Letter paper in North America and the Philippines, A4 elsewhere.
+    public var paper: CGSize {
+        [.canada, .unitedStates, .philippines].contains(self) ? PageLayout.letter : PageLayout.a4
+    }
+
+    /// Countries where new customers' documents start in French (Canada goes by province).
+    var speaksFrench: Bool { [.france, .belgium, .luxembourg, .switzerland].contains(self) }
+
+    /// "€1,234.56" in the given locale: the currency's own sign, and whole units where it has no cents.
+    public func currencyFormat(_ locale: Locale = .autoupdatingCurrent) -> Decimal.FormatStyle.Currency {
+        // The short sign of every dollar is "$", a franc has none, and a leu's is "L" in French.
+        let isAmbiguous = currencyCode.hasSuffix("D") && currencyCode != "VND" || ["CHF", "RON"].contains(currencyCode)
+        let style = Decimal.FormatStyle.Currency(code: currencyCode, locale: locale).presentation(isAmbiguous ? .standard : .narrow)
+        return usesWholeUnits ? style.precision(.fractionLength(0)) : style
+    }
 }
 
 /// A kind of sales tax. Each prints under its own name in the document's language.
 public enum TaxKind: String, Codable, CaseIterable, Sendable {
-    case gst, hst, qst, pst, rst, sales
+    case gst, hst, qst, pst, rst, sales, vat, consumption, cgst, sgst, sst
 
     public func name(_ language: DocumentsLanguage) -> String {
         switch (self, language) {
@@ -29,12 +139,26 @@ public enum TaxKind: String, Codable, CaseIterable, Sendable {
         case (.rst, .english): "RST"
         case (.sales, .french): "Taxe de vente"
         case (.sales, .english): "Sales tax"
+        case (.vat, .french): "TVA"
+        case (.vat, .english): "VAT"
+        case (.consumption, .french): "Taxe de consommation"
+        case (.consumption, .english): "Consumption tax"
+        case (.cgst, _): "CGST"
+        case (.sgst, _): "SGST"
+        case (.sst, _): "SST"
         }
     }
 
+    /// India's two halves share one number, asked for once.
+    public var hasOwnNumber: Bool { self != .sgst }
+
     /// The label before the business's registration number.
-    public func numberLabel(_ language: DocumentsLanguage) -> String {
+    public func numberLabel(_ language: DocumentsLanguage, in country: Country = .canada) -> String {
         switch (self, language) {
+        case (.gst, _) where country == .australia: "ABN"
+        case (.cgst, _), (.sgst, _): "GSTIN"
+        case (.consumption, .french): "N° d’enregistrement"
+        case (.consumption, .english): "Registration No."
         case (.sales, .french): "N° de permis de vente"
         case (.sales, .english): "Seller's Permit No."
         case (_, .french): "N° de \(name(.french))"
@@ -127,15 +251,21 @@ extension BusinessProfile {
     public mutating func setRegion(_ country: Country, _ code: String) {
         // A local rate belongs to one place; whether labour is taxed, to one country.
         if country != self.country || code != region { localRate = 0 }
-        if country != self.country { taxesLabour = true }
+        if country != self.country {
+            taxesLabour = true
+            chargesTaxes = true
+            pricesIncludeTax = country.pricesUsuallyIncludeTax
+        }
         self.country = country
         region = code
         useStandardTaxes()
     }
 
-    /// The rate each tax is charged at: a US sales tax adds the local rate.
+    /// The rate each tax is charged at: a US sales tax adds the local rate. None for a
+    /// business that is not registered for tax.
     public var chargedTaxes: [TaxRate] {
-        var charged = taxes
+        guard chargesTaxes else { return [] }
+        var charged = taxes.filter { $0.rate > 0 }
         if country == .unitedStates, localRate > 0 {
             if let i = charged.firstIndex(where: { $0.kind == .sales }) {
                 charged[i].rate += localRate
@@ -148,6 +278,14 @@ extension BusinessProfile {
 
     /// The language a new customer's documents start in.
     public var defaultDocumentsLanguage: DocumentsLanguage {
-        country == .canada && region == "QC" ? .french : .english
+        country == .canada && region == "QC" || country.speaksFrench ? .french : .english
+    }
+
+    /// What is left of a price once the taxes in it are taken out; the price itself where
+    /// taxes are added on top.
+    public func beforeTax(_ cents: Int) -> Int {
+        guard pricesIncludeTax else { return cents }
+        let rate = chargedTaxes.reduce(0) { $0 + $1.rate }
+        return Billing.roundHalfUp(cents * 1_000_000, 1_000_000 + rate, unit: country.smallestUnit)
     }
 }

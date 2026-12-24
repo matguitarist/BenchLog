@@ -7,7 +7,8 @@ public enum ApprovalRule: String, Codable, CaseIterable, Sendable, Identifiable 
     case go
     /// An estimate must be approved before any work.
     case ask
-    /// Go ahead while the work costs at most `approvalLimitCents` before taxes.
+    /// Go ahead while the work costs at most `approvalLimitCents`: before taxes, or with
+    /// them where prices include them (`Totals.quotedCents`).
     case upTo
 
     public var id: String { rawValue }
@@ -48,7 +49,7 @@ extension Library {
         guard let repair = try repair(repairID) else { return .notNeeded }
         if repair.approvalRule == .go { return .notNeeded }
         let estimates = try invoices(for: repairID).filter { $0.kind == .estimate }
-        let subtotal = try bill(for: repairID).totals.subtotalCents
+        let subtotal = try bill(for: repairID).totals.quotedCents
         // The newest decision counts: a refusal after an approval stops the work again.
         let decided = estimates.filter { $0.decision != nil }.max { ($0.decidedAt ?? .distantPast) < ($1.decidedAt ?? .distantPast) }
         let approvedEstimate = decided?.decision == .approved ? decided : nil
@@ -63,7 +64,7 @@ extension Library {
             let limit = repair.approvalLimitCents ?? 0
             if subtotal <= limit { return .withinLimit(limit) }
             // An approved estimate covers the work up to its own subtotal.
-            if let approvedEstimate, (approvedEstimate.document?.totals.subtotalCents ?? 0) >= subtotal { return .approved }
+            if let approvedEstimate, (approvedEstimate.document?.totals.quotedCents ?? 0) >= subtotal { return .approved }
             return decided?.decision == .refused ? .refused : .overLimit(subtotal: subtotal, limit: limit)
         }
     }

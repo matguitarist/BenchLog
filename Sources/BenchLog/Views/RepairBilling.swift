@@ -49,13 +49,14 @@ struct RepairBilling: View {
     }
 }
 
-/// Subtotal, each of the region's taxes, and Total, in the Mac's format.
+/// Subtotal, each of the region's taxes, and Total, in the Mac's format. Where prices include
+/// tax, the first line is what is left without it.
 struct TotalsBlock: View {
     let totals: Totals
 
     var body: some View {
         VStack(spacing: Space.xs) {
-            row("Subtotal", totals.subtotalCents)
+            row(withTax ? "Total before tax" : "Subtotal", totals.subtotalCents)
             if totals.taxableCents != totals.subtotalCents, !totals.taxes.isEmpty {
                 row("Taxable (parts)", totals.taxableCents)
             }
@@ -63,9 +64,11 @@ struct TotalsBlock: View {
                 row("\(tax.kind.title) (\(Self.percent(tax.rate)))", tax.cents)
             }
             Divider()
-            row("Total", totals.totalCents).font(.headline)
+            row(withTax ? "Total including tax" : "Total", totals.totalCents).font(.headline)
         }
     }
+
+    private var withTax: Bool { totals.pricesIncludeTax && !totals.taxes.isEmpty }
 
     private func row(_ title: LocalizedStringKey, _ cents: Int) -> some View {
         HStack {
@@ -121,7 +124,7 @@ struct LabourRow: View {
                 .focused($focused)
                 .help(kind == .hourly ? "The hourly rate" : "The flat price")
             Spacer()
-            Text(Money.text(current.amountCents))
+            Text(Money.text(current.amountCents(unit: Money.profile.country.smallestUnit)))
                 .monospacedDigit()
             Button("Remove", systemImage: "minus.circle") { model.removeLabour(line.id) }
                 .labelStyle(.iconOnly)
@@ -143,7 +146,7 @@ struct LabourRow: View {
         var changed = line
         changed.description = description.trimmingCharacters(in: .whitespaces)
         changed.kind = kind
-        changed.hundredthHours = Money.cents(hours) ?? line.hundredthHours
+        changed.hundredthHours = Money.hundredths(hours) ?? line.hundredthHours
         changed.unitCents = Money.cents(price) ?? 0
         return changed
     }

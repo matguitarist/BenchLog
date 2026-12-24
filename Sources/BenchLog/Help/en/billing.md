@@ -1,6 +1,6 @@
 # Estimates and Invoices
 
-BenchLog prints estimates, invoices, and credit notes in French or English, with the taxes of your province or state.
+BenchLog prints estimates, invoices, and credit notes in French or English, with the taxes of your country, province, or state.
 
 ## Estimates
 
@@ -19,4 +19,4 @@ To cancel an invoice, choose **Issue Credit Note…** on it. The credit note (**
 Invoice and credit note numbers follow each other with no gap. When the library is connected to a shop server, the numbers come from the server, so two Macs never use the same one. See [[sync|Sync and the Shop Server]].
 
 > [!note]
-> Taxes, registration numbers, and the hourly rate are in **Settings > Business**.
+> The country, taxes, registration numbers, and the hourly rate are in **Settings > Business**. The country sets the currency. With **Prices include tax** on, the price you type is what the customer pays.

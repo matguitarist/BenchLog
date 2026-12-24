@@ -157,7 +157,7 @@ extension Library {
         content.totals = Totals(labourCents: -t.labourCents, partsCents: -t.partsCents, discountCents: -t.discountCents,
                                 subtotalCents: -t.subtotalCents, taxableCents: -t.taxableCents,
                                 taxes: t.taxes.map { TaxLine(kind: $0.kind, rate: $0.rate, cents: -$0.cents) },
-                                totalCents: -t.totalCents)
+                                totalCents: -t.totalCents, pricesIncludeTax: t.pricesIncludeTax)
         content.credits = invoice.numberText
         content.reason = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         let json = String(decoding: try JSONEncoder().encode(content), as: UTF8.self)
@@ -203,7 +203,7 @@ extension Library {
             business: profile,
             customer: .init(name: buyer.name, phone: buyer.phone, email: buyer.email, address: buyer.address),
             deviceTitle: device.title, serial: device.serial, ticketNumber: 0, complaint: "", diagnosis: "",
-            lines: lines, totals: Billing.totals(lines, discountCents: 0, taxes: profile.chargedTaxes, taxesLabour: profile.taxesLabour))
+            lines: lines, totals: Billing.totals(lines, discountCents: 0, for: profile))
         let json = String(decoding: try JSONEncoder().encode(content), as: UTF8.self)
         return try db.write { db in
             let invoice = Invoice(id: UUID(), repairId: nil, kind: .invoice, number: try Self.nextNumber("nextInvoiceNumber", db, given: given),

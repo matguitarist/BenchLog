@@ -127,7 +127,7 @@ private struct CounterSaleRow: View {
                 .textFieldStyle(.roundedBorder)
                 .multilineTextAlignment(.trailing)
                 .frame(width: 88)
-                .help("The price for one, before taxes")
+                .help(Money.profile.pricesIncludeTax ? "The price for one, tax included" : "The price for one, before taxes")
             Text(Money.text(item.amountCents)).monospacedDigit().frame(width: 80, alignment: .trailing)
             Button("Remove", systemImage: "minus.circle", action: remove)
                 .labelStyle(.iconOnly)

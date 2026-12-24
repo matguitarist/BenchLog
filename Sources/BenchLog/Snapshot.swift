@@ -277,8 +277,8 @@ enum Snapshot {
     private static func snapshotDocuments(model: AppModel, run: SnapshotRun) async {
         let dir = run.request.folder.path
         guard let library = model.library, let rows = try? library.repairRows() else { return }
-        func save(_ html: String, _ name: String) async {
-            guard let data = try? await DocumentPrinter.pdf(html: html), let document = PDFDocument(data: data), document.pageCount > 0 else {
+        func save(_ html: String, _ name: String, paper: CGSize = PageLayout.letter) async {
+            guard let data = try? await DocumentPrinter.pdf(html: html, paper: paper), let document = PDFDocument(data: data), document.pageCount > 0 else {
                 print("SNAPSHOT failed \(name)")
                 run.record(.failed)
                 return
@@ -317,6 +317,26 @@ enum Snapshot {
                 us.language = .english
                 us.content = String(decoding: (try? JSONEncoder().encode(content)) ?? Data(), as: UTF8.self)
                 await save(model.html(for: us), "doc-invoice-us")
+                // And by shops where prices include tax, on A4: in euros, and in yen, which have no cents.
+                for (country, language) in [(Country.france, DocumentsLanguage.french), (.japan, .english)] {
+                    guard var abroad = invoice.document else { continue }
+                    abroad.business.setRegion(country, "")
+                    abroad.business.taxes[0].number = country == .france ? "FR12345678901" : "T1234567890123"
+                    if country.usesWholeUnits {
+                        abroad.lines = abroad.lines.map { line in
+                            var line = line
+                            line.unitCents *= 100
+                            line.amountCents *= 100
+                            return line
+                        }
+                        abroad.totals.discountCents *= 100
+                    }
+                    abroad.totals = Billing.totals(abroad.lines, discountCents: abroad.totals.discountCents, for: abroad.business)
+                    var copy = invoice
+                    copy.language = language
+                    copy.content = String(decoding: (try? JSONEncoder().encode(abroad)) ?? Data(), as: UTF8.self)
+                    await save(model.html(for: copy), "doc-invoice-\(country.rawValue.lowercased())", paper: country.paper)
+                }
             }
         }
         if let paid = documents.first(where: { $0.kind == .invoice && $0.paidAt != nil }) { await save(model.html(for: paid), "doc-invoice-paid") }

@@ -1,6 +1,6 @@
 # Estimations et factures
 
-BenchLog imprime estimations, factures et notes de crédit en français ou en anglais, avec les taxes de votre province ou État.
+BenchLog imprime estimations, factures et notes de crédit en français ou en anglais, avec les taxes de votre pays, province ou État.
 
 ## Estimations
 
@@ -19,4 +19,4 @@ Pour annuler une facture, choisissez **Émettre une note de crédit…**. La not
 Les numéros de factures et de notes de crédit se suivent, sans trou. Quand la bibliothèque est connectée à un serveur d’atelier, les numéros viennent du serveur : deux Mac n’utilisent jamais le même. Voir [[sync|Synchro et serveur d’atelier]].
 
 > [!note]
-> Les taxes, les numéros d’inscription et le taux horaire sont dans **Réglages > Entreprise**.
+> Le pays, les taxes, les numéros d’inscription et le taux horaire sont dans **Réglages > Entreprise**. Le pays détermine la devise. Avec **Prix taxes comprises**, le prix que vous tapez est celui que le client paie.

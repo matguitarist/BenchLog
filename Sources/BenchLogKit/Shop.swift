@@ -23,12 +23,14 @@ public struct ShopDeviceRow: Hashable, Sendable, Identifiable {
     /// Purchase + parts at cost on its internal repairs.
     public var costCents: Int
     public var hundredthHours: Int
+    /// What the shop keeps of the sale price: without the taxes in it.
+    public var revenueCents: Int?
     public var id: UUID { device.id }
 
-    /// Sale price − cost, once sold; an asking price is not a profit yet.
+    /// Sale price (less any tax in it) − cost, once sold; an asking price is not a profit yet.
     public var profitCents: Int? {
         guard device.disposition == .sold else { return nil }
-        return device.salePriceCents.map { $0 - costCents }
+        return revenueCents.map { $0 - costCents }
     }
 }
 
@@ -89,6 +91,7 @@ extension Library {
     /// Every device the shop owns, and the ones it sold, newest first.
     public func shopDevices() throws -> [ShopDeviceRow] {
         guard let shop = try existingShop() else { return [] }
+        let profile = try businessProfile()
         let devices = try db.read { db in
             try Device.filter(Column("deletedAt") == nil)
                 .filter(Column("customerId") == shop.id.stored || Column("disposition") == Disposition.sold.rawValue)
@@ -104,7 +107,8 @@ extension Library {
             let buyer = device.customerId == shop.id ? nil : try customer(device.customerId)
             return ShopDeviceRow(device: device, buyer: buyer,
                                  costCents: (device.purchaseCents ?? 0) + costs.reduce(0) { $0 + $1.partsCents },
-                                 hundredthHours: costs.reduce(0) { $0 + $1.hundredthHours })
+                                 hundredthHours: costs.reduce(0) { $0 + $1.hundredthHours },
+                                 revenueCents: device.salePriceCents.map(profile.beforeTax))
         }
     }
 

@@ -277,15 +277,17 @@ struct PartDetail: View {
         Section("Prices") {
             LabeledContent("Cost", value: Money.text(part.costCents))
             LabeledContent("Price", value: Money.text(part.priceCents))
-            if let margin = part.marginCents {
+            if let price = part.priceCents.map(Money.profile.beforeTax), let cost = part.costCents {
+                let margin = price - cost
                 LabeledContent("Margin") {
-                    if let price = part.priceCents, price > 0 {
+                    if price > 0 {
                         Text("\(Money.text(margin)) (\(Double(margin) / Double(price), format: .percent.precision(.fractionLength(0))))")
                     } else {
                         Text(Money.text(margin))
                     }
                 }
                 .monospacedDigit()
+                .help("The price without tax, less the cost")
             }
             if part.quantity > 0, let cost = part.costCents {
                 LabeledContent("Stock value", value: Money.text(cost * part.quantity))

@@ -8,6 +8,7 @@ extension TaxRegion {
 
 extension Country {
     var title: String { Locale.current.localizedString(forRegionCode: rawValue) ?? rawValue }
+    static var byTitle: [Country] { allCases.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending } }
     var regionTitle: String {
         self == .canada ? String(localized: "Province or territory") : String(localized: "State")
     }
@@ -17,64 +18,100 @@ extension Country {
 /// rate and registration number. Picking a place fills in its standard taxes.
 struct TaxSection: View {
     @Binding var profile: BusinessProfile
+    @State private var pricesAreInAnotherCurrency = false
 
     var body: some View {
         Section {
             Picker("Country", selection: Binding(get: { profile.country }, set: { country in
                 guard country != profile.country else { return }
                 profile.setRegion(country, country == .canada ? "QC" : country.regions[0].code)
+                pricesAreInAnotherCurrency = country.currencyCode != Money.currencyCode
             })) {
-                ForEach(Country.allCases) { Text($0.title).tag($0) }
+                ForEach(Country.byTitle) { Text($0.title).tag($0) }
             }
-            Picker(profile.country.regionTitle, selection: Binding(get: { profile.region }, set: { profile.setRegion(profile.country, $0) })) {
-                ForEach(profile.country.regions) { Text($0.title).tag($0.code) }
+            if pricesAreInAnotherCurrency {
+                Label("Prices already entered keep their numbers, now in \(currencyName). Check your hourly rate and parts.", systemImage: "exclamationmark.triangle")
+                    .font(.callout)
+                    .foregroundStyle(.orange)
             }
-            if profile.taxes.isEmpty {
-                LabeledContent("Sales tax") {
-                    Text("None at the state level").foregroundStyle(.secondary)
+            if profile.country.regions.count > 1 {
+                Picker(profile.country.regionTitle, selection: Binding(get: { profile.region }, set: { profile.setRegion(profile.country, $0) })) {
+                    ForEach(profile.country.regions) { Text($0.title).tag($0.code) }
                 }
             }
-            ForEach($profile.taxes, id: \.kind) { $tax in
-                LabeledContent {
-                    HStack(spacing: Space.sm) {
-                        TextField("Registration number", text: $tax.number, prompt: Text("Registration number"))
-                            .labelsHidden()
-                            .help("Your \(tax.kind.title) number; it prints at the bottom of estimates and invoices")
-                        PercentField(title: tax.kind.title, millionths: $tax.rate)
-                    }
-                } label: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(tax.kind.title)
-                        Text("Prints as « \(tax.kind.name(.french)) » and “\(tax.kind.name(.english))”")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+            Toggle(isOn: $profile.chargesTaxes) {
+                Text("Charge tax")
+                Text("Turn off if the business isn't registered for tax; add the mention your country asks for to the terms below")
+                    .font(.caption).foregroundStyle(.secondary)
             }
-            if profile.country == .unitedStates {
-                LabeledContent {
-                    PercentField(title: String(localized: "Local rate"), millionths: $profile.localRate)
-                } label: {
-                    Text("Local rate")
-                    Text("Your county and city rate, added to the state's").font(.caption).foregroundStyle(.secondary)
-                }
-                Toggle(isOn: $profile.taxesLabour) {
-                    Text("Tax labour")
-                    Text("Turn off where repair labour is not taxed: only parts are taxed then").font(.caption).foregroundStyle(.secondary)
-                }
+            if profile.chargesTaxes {
+                taxes
             }
         } header: {
             Text("Taxes")
         } footer: {
             HStack(alignment: .firstTextBaseline) {
-                Text(profile.country == .unitedStates
-                     ? "The state's base rate is filled in. Check your rates with your state."
-                     : "The standard rates for the province are filled in.")
+                Text(footer)
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button("Use Standard Rates") { profile.useStandardTaxes() }
-                    .help("Put back the standard rates for this province or state; numbers stay")
+                    .help("Put back the standard rates; numbers stay")
+            }
+        }
+    }
+
+    private var currencyName: String { Locale.current.localizedString(forCurrencyCode: profile.country.currencyCode) ?? profile.country.currencyCode }
+
+    private var footer: LocalizedStringKey {
+        switch profile.country {
+        case .unitedStates: "The state's base rate is filled in. Check your rates with your state."
+        case .canada: "The standard rates for the province are filled in."
+        default: "The country's standard rate is filled in. Check it with your tax office."
+        }
+    }
+
+    @ViewBuilder private var taxes: some View {
+        if profile.taxes.isEmpty {
+            LabeledContent("Sales tax") {
+                Text(profile.country == .unitedStates ? "None at the state level" : "None").foregroundStyle(.secondary)
+            }
+        }
+        ForEach($profile.taxes, id: \.kind) { $tax in
+            LabeledContent {
+                HStack(spacing: Space.sm) {
+                    if tax.kind.hasOwnNumber {
+                        TextField("Registration number", text: $tax.number, prompt: Text("Registration number"))
+                            .labelsHidden()
+                            .help("Your \(tax.kind.title) number; it prints at the bottom of estimates and invoices")
+                    }
+                    PercentField(title: tax.kind.title, millionths: $tax.rate)
+                }
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(tax.kind.title)
+                    Text("Prints as « \(tax.kind.name(.french)) » and “\(tax.kind.name(.english))”")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        if profile.country == .unitedStates {
+            LabeledContent {
+                PercentField(title: String(localized: "Local rate"), millionths: $profile.localRate)
+            } label: {
+                Text("Local rate")
+                Text("Your county and city rate, added to the state's").font(.caption).foregroundStyle(.secondary)
+            }
+            Toggle(isOn: $profile.taxesLabour) {
+                Text("Tax labour")
+                Text("Turn off where repair labour is not taxed: only parts are taxed then").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        if !profile.taxes.isEmpty {
+            Toggle(isOn: $profile.pricesIncludeTax) {
+                Text("Prices include tax")
+                Text("The price you type for parts and labour is what the customer pays").font(.caption).foregroundStyle(.secondary)
             }
         }
     }

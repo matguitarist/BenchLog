@@ -67,11 +67,15 @@ One name per idea, in the app UI (English). Document terms (French) are in the s
 | Invoice | A numbered, frozen bill (Facture, F-0001); its number never changes | bill, receipt |
 | Intake Slip | The paper the customer signs at check-in (Bon de dépôt) | receipt, ticket, work order |
 | Paid / Unpaid | Whether an invoice is settled, and how: Cash, Debit, Credit, e-Transfer (Payée / Impayée) | settled, open |
-| Approval rule | What the customer allows at check-in: Go ahead, Ask for an estimate first, or Go ahead up to an amount before taxes (Approbation) | authorization, consent, limit |
+| Approval rule | What the customer allows at check-in: Go ahead, Ask for an estimate first, or Go ahead up to an amount, before taxes or tax included as prices are (Approbation) | authorization, consent, limit |
 | To Collect | A Ready repair with no paid invoice yet (À encaisser) | owing, due, outstanding |
 | Business | Settings → Business: the details printed on every document (Entreprise) | company, shop, profile |
-| Region | The province, territory, or state the business is in; it sets the taxes and the currency | location, jurisdiction |
-| Tax | One sales tax charged on a bill: GST, HST, QST, PST, RST, or a US sales tax, each with a rate and a registration number | levy, VAT |
+| Country | Where the business is; it sets the currency, the taxes, the paper, and whether prices include tax (Pays) | market, locale |
+| Region | The province, territory, or state the business is in, in Canada and the US; it sets the taxes | location, jurisdiction |
+| Tax | One tax charged on a bill: GST, HST, QST, PST, RST, a US sales tax, VAT (TVA), Consumption tax, CGST, SGST, or SST, each with a rate and a registration number | levy, duty |
+| Prices include tax | The prices typed are what the customer pays, and the taxes are taken out of the total (Prix taxes comprises) | gross, TTC, inclusive |
+| Charge tax | Off for a business not registered for tax: nothing is charged or printed (Facturer les taxes) | exempt, tax-free |
+| Total before tax / Total including tax | The first and last lines of a total where prices include tax (Total hors taxes / Total taxes comprises) | net, gross |
 | Local rate | US only: the county and city rate added to the state's sales tax | city tax |
 | Tax labour | Whether labour is taxed; off in states that tax only parts | taxable services |
 | Credit Note | A numbered document (NC-0001) that cancels an invoice by reversing its lines and taxes; « Note de crédit » | refund invoice, void, credit memo |
@@ -144,6 +148,8 @@ One name per idea, in the app UI (English). Document terms (French) are in the s
 | GST / QST | TPS / TVQ |
 | HST / PST / RST | TVH / TVP / TVD |
 | Sales tax (US) | Taxe de vente |
+| VAT / Consumption tax | TVA / Taxe de consommation |
+| Total before tax / Total including tax | Total hors taxes / Total taxes comprises |
 | Taxable amount (parts) | Montant taxable (pièces) |
 | Paid | Payé |
 | Credit Note / Refunded | Note de crédit / Remboursé |

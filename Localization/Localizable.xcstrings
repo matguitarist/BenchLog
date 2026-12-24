@@ -1291,6 +1291,16 @@
         }
       }
     },
+    "Bank transfer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virement bancaire"
+          }
+        }
+      }
+    },
     "Barcode": {
       "localizations": {
         "fr": {
@@ -1757,6 +1767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifier…"
+          }
+        }
+      }
+    },
+    "Charge tax": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facturer les taxes"
           }
         }
       }
@@ -6271,6 +6291,26 @@
         }
       }
     },
+    "Prices already entered keep their numbers, now in %@. Check your hourly rate and parts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les prix déjà entrés gardent leurs chiffres, maintenant en %@. Vérifiez votre taux horaire et vos pièces."
+          }
+        }
+      }
+    },
+    "Prices include tax": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prix taxes comprises"
+          }
+        }
+      }
+    },
     "Pricing": {
       "localizations": {
         "fr": {
@@ -6421,12 +6461,12 @@
         }
       }
     },
-    "Put back the standard rates for this province or state; numbers stay": {
+    "Put back the standard rates; numbers stay": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remettre les taux standard de cette province ou de cet État ; les numéros restent"
+            "value": "Remettre les taux standard ; les numéros restent"
           }
         }
       }
@@ -8531,6 +8571,16 @@
         }
       }
     },
+    "The country's standard rate is filled in. Check it with your tax office.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le taux standard du pays est inscrit. Vérifiez-le auprès de votre administration fiscale."
+          }
+        }
+      }
+    },
     "The customer accepts: the repair moves on and a note records it": {
       "localizations": {
         "fr": {
@@ -8701,6 +8751,36 @@
         }
       }
     },
+    "The price for one, tax included": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le prix pour une unité, taxes comprises"
+          }
+        }
+      }
+    },
+    "The price without tax, less the cost": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le prix hors taxes, moins le coût"
+          }
+        }
+      }
+    },
+    "The price you type for parts and labour is what the customer pays": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le prix que vous tapez pour les pièces et la main-d’œuvre est celui que le client paie"
+          }
+        }
+      }
+    },
     "The repair has no labour or priced parts to bill.": {
       "localizations": {
         "fr": {
@@ -8847,6 +8927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les travaux atteignent %1$@ avant taxes, plus que les %2$@ autorisés par le client."
+          }
+        }
+      }
+    },
+    "The work comes to %@ with tax, over the %@ the customer allowed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le travail s’élève à %@ taxes comprises, au-delà des %@ autorisés par le client."
           }
         }
       }
@@ -9121,12 +9211,42 @@
         }
       }
     },
+    "Total before tax": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total hors taxes"
+          }
+        }
+      }
+    },
+    "Total including tax": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total taxes comprises"
+          }
+        }
+      }
+    },
     "Trash": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Corbeille"
+          }
+        }
+      }
+    },
+    "Turn off if the business isn't registered for tax; add the mention your country asks for to the terms below": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez si l’entreprise n’est pas inscrite aux taxes ; ajoutez la mention exigée par votre pays aux conditions ci-dessous"
           }
         }
       }
@@ -9337,6 +9457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jusqu’à, avant taxes"
+          }
+        }
+      }
+    },
+    "Up to, tax included": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à, taxes comprises"
           }
         }
       }

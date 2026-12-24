@@ -189,6 +189,10 @@ enum SeedData {
         profile.email = "atelier@example.com"
         profile.taxes[0].number = "123456789 RT0001"
         profile.taxes[1].number = "1234567890 TQ0001"
+        // APP_SEED_COUNTRY=FR shoots the app as a shop in another country sees it.
+        if let code = ProcessInfo.processInfo.environment["APP_SEED_COUNTRY"], let country = Country(rawValue: code) {
+            profile.setRegion(country, country.regions[0].code)
+        }
         try library.save(profile)
         if let id = repairOf(sMac) {
             try library.save(LabourLine(repairId: id, description: "Nettoyage de la carte USB-C", hundredthHours: 150, unitCents: 6500))

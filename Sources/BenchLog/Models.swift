@@ -156,7 +156,7 @@ final class AppModel {
         lowStockCount = read(0) { try $0.lowStockCount() }
         toCollect = read([]) { try $0.toCollectRepairIDs() }
         let profile = read(BusinessProfile()) { try $0.businessProfile() }
-        Money.currencyCode = profile.country.currencyCode
+        Money.profile = profile
         CustomerDraft.defaultLanguage = profile.defaultDocumentsLanguage
         Spotlight.shared.schedule(self)
     }

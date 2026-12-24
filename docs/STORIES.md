@@ -1082,6 +1082,24 @@ UX:
 - Words: "Start Server", "Stop Server", "Restart Server"; "Stop Using This Mac as the Server…" stays for turning it off for good
 Status: built, manual checks left
 
+## M15 Abroad — a shop in Europe, Asia or the Pacific
+
+### S-088 Work in the country's money and taxes
+As the owner of a shop outside North America, I choose my country and everything is in my currency, with my tax, the way bills look there.
+Depends: S-039
+Acceptance:
+- [test] The countries of the EU, the UK, Switzerland, Norway, Iceland, Turkey, 12 of Asia, Australia and New Zealand each have a currency and a standard rate to start from (none in Hong Kong; Malaysia's is typed in).
+- [test] Where prices include tax, the total is the sum of the lines, and price before tax + taxes = total, always.
+- [test] Yen, won, forints, krónur, rupiah, dong and Taiwan dollars have no cents, on screen and on paper.
+- [test] A business not registered for tax charges none and prints no tax number.
+- [test] A profile and documents from before this read as they did.
+- [snap] Settings > Business, a repair, and an invoice, in France and in Japan (`APP_SEED_COUNTRY=FR`).
+UX:
+- Flow: Settings > Business > Country. No region to choose outside Canada and the US; changing the currency warns that prices keep their numbers
+- Words: "Prices include tax", "Charge tax", "Total before tax", "Total including tax"
+- Not covered: electronic invoicing and certified tills, the margin scheme for second-hand goods, documents in languages other than English and French
+Status: done
+
 ## Later
 - **v2 iPhone/iPad app** on `BenchLogKit`: camera-first intake and photos at the bench.
 - **Android app** on the same sync API and `docs/SCHEMA.md`.

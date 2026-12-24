@@ -442,6 +442,11 @@ extension SelfTest {
                 model.save(moved)
                 check("a US business shows US dollars", Money.currencyCode == "USD")
                 check("a US business's new customers get English documents", CustomerDraft().language == .english)
+                // S-088 In Japan prices are in whole yen and include tax.
+                moved.setRegion(.japan, "")
+                model.save(moved)
+                check("a business in Japan shows yen, with no cents", Money.currencyCode == "JPY" && Money.text(150_000).filter(\.isNumber) == "1500")
+                check("a price typed in yen is a whole number of yen", Money.cents(1500.4) == 150_000 && Money.hundredths(1.25) == 125)
                 model.save(home)
                 check("back in Québec, Canadian dollars and French", Money.currencyCode == "CAD" && CustomerDraft().language == .french)
 

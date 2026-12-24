@@ -131,7 +131,7 @@ extension AppModel {
             .intakeSlip(business: profile, customer: row.customer, device: row.device, repair: row.repair, photoSources: sources)
         let name = row.customer.documentsLanguage == .french ? "Bon de dépôt \(row.repair.ticket.text).pdf" : "Intake slip \(row.repair.ticket.text).pdf"
         do {
-            let data = try await DocumentPrinter.pdf(html: html)
+            let data = try await DocumentPrinter.pdf(html: html, paper: profile.country.paper)
             let file = write("Printed the intake slip for repair \(repairID.stored)") {
                 try $0.addAttachment(data: data, originalName: name, to: .repair, id: repairID, kind: .document)
             }
@@ -166,7 +166,7 @@ extension AppModel {
             name = (french ? "Facture " : "Invoice ") + (invoice.numberText ?? "") + (invoice.paidAt != nil ? (french ? " (payée)" : " (paid)") : "") + ".pdf"
         }
         do {
-            let data = try await DocumentPrinter.pdf(html: html(for: invoice))
+            let data = try await DocumentPrinter.pdf(html: html(for: invoice), paper: (invoice.document?.business.country ?? .canada).paper)
             let file = write("Printed \(name)") { library -> Attachment in
                 if let old = invoice.fileId { try library.trash(Attachment.self, id: old) }
                 // A repair's documents go on the repair; a sale's on the device sold; a counter

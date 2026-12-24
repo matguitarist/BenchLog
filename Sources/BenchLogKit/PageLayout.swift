@@ -1,11 +1,12 @@
 import CoreGraphics
 import Foundation
 
-/// Cuts one tall PDF page (a whole document laid out at Letter width) into Letter pages,
+/// Cuts one tall PDF page (a whole document laid out at the paper's width) into pages,
 /// breaking between blocks so no line of text is split. Plain Core Graphics, for the iOS
 /// app too; the app measures the blocks and makes the tall page.
 public enum PageLayout {
     public static let letter = CGSize(width: 612, height: 792)
+    public static let a4 = CGSize(width: 595, height: 842)   // grid: ok a paper size
     /// Top and bottom margins; the sides are in the page's CSS.
     public static let margin: CGFloat = 36
 
@@ -37,12 +38,11 @@ public enum PageLayout {
         return cuts
     }
 
-    /// Letter pages from one tall page, each with a top and bottom margin. Vector, not pixels.
-    public static func paginate(_ data: Data, blocks: [Block] = []) -> Data? {
+    /// Pages from one tall page, each with a top and bottom margin. Vector, not pixels.
+    public static func paginate(_ data: Data, blocks: [Block] = [], page: CGSize = letter) -> Data? {
         guard let provider = CGDataProvider(data: data as CFData), let source = CGPDFDocument(provider),
               let tall = source.page(at: 1) else { return nil }
         let box = tall.getBoxRect(.mediaBox)
-        let page = letter
         let usable = page.height - 2 * margin
         let output = NSMutableData()
         var media = CGRect(origin: .zero, size: page)

@@ -29,11 +29,13 @@ public struct DocumentHTML {
         var intakeSlip, invoice, estimate, ticket, invoiceNumber, date, customer, device, serial, complaint,
             condition, intakePhotos, diagnosis, description, quantity, unitPrice, amount, labour, parts, subtotal,
             discount, taxable, total, warranty, terms, signature, validUntil, paid, phone,
-            email, hourly, flat, received, approval, approvalLine, creditNote, creditNumber, credits, reason, refunded, items, walkIn: String
+            email, hourly, flat, received, approval, approvalLine, creditNote, creditNumber, credits, reason, refunded, items, walkIn,
+            totalBeforeTax, totalWithTax: String
         var paidOn: (String, String) -> String
         var refundedOn: (String, String) -> String
-        /// The approval rule the customer signs at check-in, with the amount for `upTo`.
-        var approvalRule: (ApprovalRule, String) -> String?
+        /// The approval rule the customer signs at check-in, with the amount for `upTo` and
+        /// whether it holds the taxes.
+        var approvalRule: (ApprovalRule, String, Bool) -> String?
         var payment: (PaymentMethod) -> String
     }
 
@@ -44,29 +46,30 @@ public struct DocumentHTML {
                   invoiceNumber: "N° de facture", date: "Date", customer: "Client", device: "Appareil", serial: "N° de série",
                   complaint: "Description du problème", condition: "État à la réception", intakePhotos: "Photos à la réception",
                   diagnosis: "Diagnostic", description: "Description", quantity: "Qté", unitPrice: "Prix unitaire",
-                  amount: "Montant", labour: "Main-d’œuvre", parts: "Pièces", subtotal: "Sous-total", discount: "Rabais",
+                  amount: "Montant", labour: "Main-d’œuvre", parts: "Pièces", subtotal: "Sous-total", discount: country == .canada ? "Rabais" : "Remise",
                   taxable: "Montant taxable (pièces)", total: "Total",
                   warranty: "Garantie", terms: "Conditions", signature: "Signature du client",
-                  validUntil: "Valide jusqu’au", paid: "PAYÉ", phone: "Tél.", email: "Courriel", hourly: "h",
+                  validUntil: "Valide jusqu’au", paid: "PAYÉ", phone: "Tél.", email: country == .canada ? "Courriel" : "E-mail", hourly: "h",
                   flat: "forfait", received: "Reçu le", approval: "Approbation du client",
                   approvalLine: "J’accepte cette estimation et autorise la réparation.",
                   creditNote: "Note de crédit", creditNumber: "N° de note de crédit", credits: "Crédite la facture",
                   reason: "Motif", refunded: "REMBOURSÉ", items: "Articles", walkIn: "Client de passage",
+                  totalBeforeTax: "Total hors taxes", totalWithTax: "Total taxes comprises",
                   paidOn: { date, method in "Payé le \(date) par \(method)" },
                   refundedOn: { date, method in "Remboursé le \(date) par \(method)" },
-                  approvalRule: { rule, amount in
+                  approvalRule: { rule, amount, withTax in
                       switch rule {
                       case .go: nil
                       case .ask: "Estimation requise avant toute réparation. Aucuns travaux sans votre approbation."
-                      case .upTo: "Réparation autorisée jusqu’à \(amount), taxes en sus. Au-delà, une estimation vous sera soumise."
+                      case .upTo: "Réparation autorisée jusqu’à \(amount), \(withTax ? "taxes comprises" : "taxes en sus"). Au-delà, une estimation vous sera soumise."
                       }
                   },
                   payment: { method in
                       switch method {
-                      case .cash: "argent comptant"
+                      case .cash: country == .canada ? "argent comptant" : "espèces"
                       case .debit: "carte de débit"
                       case .credit: "carte de crédit"
-                      case .eTransfer: "virement Interac"
+                      case .eTransfer: country == .canada ? "virement Interac" : "virement bancaire"
                       }
                   })
         case .english:
@@ -82,13 +85,14 @@ public struct DocumentHTML {
                   approvalLine: "I accept this estimate and authorize the repair.",
                   creditNote: "Credit Note", creditNumber: "Credit Note No.", credits: "Credits invoice",
                   reason: "Reason", refunded: "REFUNDED", items: "Items", walkIn: "Walk-in customer",
+                  totalBeforeTax: "Total before tax", totalWithTax: "Total including tax",
                   paidOn: { date, method in "Paid on \(date) by \(method)" },
                   refundedOn: { date, method in "Refunded on \(date) by \(method)" },
-                  approvalRule: { rule, amount in
+                  approvalRule: { rule, amount, withTax in
                       switch rule {
                       case .go: nil
                       case .ask: "Estimate required before any repair. No work without your approval."
-                      case .upTo: "Repair authorized up to \(amount), plus taxes. Above that, we send you an estimate first."
+                      case .upTo: "Repair authorized up to \(amount), \(withTax ? "tax included" : "plus taxes"). Above that, we send you an estimate first."
                       }
                   },
                   payment: { method in
@@ -96,7 +100,7 @@ public struct DocumentHTML {
                       case .cash: "cash"
                       case .debit: "debit card"
                       case .credit: "credit card"
-                      case .eTransfer: "Interac e-Transfer"
+                      case .eTransfer: country == .canada ? "Interac e-Transfer" : "bank transfer"
                       }
                   })
         }
@@ -104,13 +108,17 @@ public struct DocumentHTML {
 
     // MARK: Formats
 
+    /// The document's language with the country's habits: its separators, its order of dates.
     var locale: Locale {
-        Locale(identifier: language == .french ? "fr_CA" : country == .unitedStates ? "en_US" : "en_CA")
+        switch language {
+        case .french: Locale(identifier: [.canada, .unitedStates].contains(country) ? "fr_CA" : country.speaksFrench ? "fr_\(country.rawValue)" : "fr_FR")
+        case .english: Locale(identifier: "en_\(country.rawValue)")
+        }
     }
 
-    /// « 1 234,56 $ » in French, "$1,234.56" in English; US dollars for a US business.
+    /// « 1 234,56 $ » in French, "$1,234.56" in English, in the country's currency.
     public func money(_ cents: Int) -> String {
-        (Decimal(cents) / 100).formatted(.currency(code: country.currencyCode).locale(locale))
+        (Decimal(cents) / 100).formatted(country.currencyFormat(locale))
     }
 
     /// « 9 novembre 2026 », "November 9, 2026".
@@ -170,7 +178,7 @@ public struct DocumentHTML {
             body += photoSources.map { "<img src=\"\(e($0))\" alt=\"\">" }.joined()
             body += "</div>"
         }
-        if let rule = w.approvalRule(repair.approvalRule, money(repair.approvalLimitCents ?? 0)) {
+        if let rule = w.approvalRule(repair.approvalRule, money(repair.approvalLimitCents ?? 0), business.pricesIncludeTax) {
             body += "<p class=\"approval\"><strong>\(e(typo(rule)))</strong></p>"
         }
         body += footer(business: business, warranty: false)
@@ -281,14 +289,16 @@ public struct DocumentHTML {
             rows.append((w.labour + " + " + w.parts.lowercased(), money(totals.labourCents + totals.partsCents), ""))
             rows.append((w.discount, totals.discountCents > 0 ? "−\u{2009}" + money(totals.discountCents) : money(-totals.discountCents), ""))
         }
-        rows.append((w.subtotal, money(totals.subtotalCents), "subtotal"))
+        // With no tax to take out, a price "including tax" is just the price.
+        let withTax = totals.pricesIncludeTax && !totals.taxes.isEmpty
+        rows.append((withTax ? w.totalBeforeTax : w.subtotal, money(totals.subtotalCents), "subtotal"))
         if totals.taxableCents != totals.subtotalCents, !totals.taxes.isEmpty {
             rows.append((w.taxable, money(totals.taxableCents), ""))
         }
         for tax in totals.taxes {
             rows.append(("\(tax.kind.name(language)) (\(percent(tax.rate)))", money(tax.cents), ""))
         }
-        rows.append((w.total, money(totals.totalCents), "total"))
+        rows.append((withTax ? w.totalWithTax : w.total, money(totals.totalCents), "total"))
         return "<table class=\"totals\">" + rows.map { "<tr class=\"\($0.2)\"><th>\(e($0.0))</th><td>\(e($0.1))</td></tr>" }.joined() + "</table>"
     }
 
@@ -296,8 +306,8 @@ public struct DocumentHTML {
         let w = words
         var html = "<footer>"
         var numbers: [String] = []
-        for tax in business.taxes where !tax.number.isEmpty {
-            numbers.append("\(label(tax.kind.numberLabel(language))) \(e(tax.number))")
+        for tax in business.taxes where business.chargesTaxes && tax.kind.hasOwnNumber && !tax.number.isEmpty {
+            numbers.append("\(label(tax.kind.numberLabel(language, in: business.country))) \(e(tax.number))")
         }
         if !numbers.isEmpty { html += "<div class=\"numbers\">\(numbers.joined(separator: " &nbsp;·&nbsp; "))</div>" }
         if warranty, !business.warranty(language).isEmpty {
@@ -320,7 +330,7 @@ public struct DocumentHTML {
         """
         <!doctype html><html lang="\(language.rawValue)"><head><meta charset="utf-8"><title>\(e(title))</title>
         <style>
-        @page { size: letter; margin: 0.5in; }
+        @page { size: \(country.paper == PageLayout.letter ? "letter" : "A4"); margin: 0.5in; }
         * { box-sizing: border-box; }
         html { background: #fff; }
         body { font: 10.5pt -apple-system, "Helvetica Neue", sans-serif; color: #1d1d1f; margin: 0; padding: 0 36px; } /* grid: ok print points; side margins, the printer adds top and bottom */

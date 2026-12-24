@@ -29,8 +29,7 @@ extension Library {
     /// The lines and totals a counter sale would have, at the region's taxes.
     public func counterSaleTotals(_ items: [CounterSaleItem]) throws -> Totals {
         let profile = try businessProfile()
-        return Billing.totals(items.filter { $0.quantity > 0 }.map(\.billLine), discountCents: 0,
-                              taxes: profile.chargedTaxes, taxesLabour: profile.taxesLabour)
+        return Billing.totals(items.filter { $0.quantity > 0 }.map(\.billLine), discountCents: 0, for: profile)
     }
 
     /// Invoices a sale over the counter, with no repair: the next invoice number, the lines,
@@ -53,7 +52,7 @@ extension Library {
             customer: buyer.isShop ? .init(name: "", phone: "", email: "", address: "")
                                    : .init(name: buyer.name, phone: buyer.phone, email: buyer.email, address: buyer.address),
             deviceTitle: "", serial: "", ticketNumber: 0, complaint: "", diagnosis: "",
-            lines: lines, totals: Billing.totals(lines, discountCents: 0, taxes: profile.chargedTaxes, taxesLabour: profile.taxesLabour))
+            lines: lines, totals: Billing.totals(lines, discountCents: 0, for: profile))
         let json = String(decoding: try JSONEncoder().encode(content), as: UTF8.self)
         let language = buyer.isShop ? profile.defaultDocumentsLanguage : buyer.documentsLanguage
         return try db.write { db in

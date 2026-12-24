@@ -11,7 +11,8 @@ extension ApprovalRule {
     }
 }
 
-/// The approval rule and, for "up to", the amount before taxes. Used in New Repair and on
+/// The approval rule and, for "up to", the amount: before taxes, or with them where prices
+/// include tax. Used in New Repair and on
 /// the repair.
 struct ApprovalPicker: View {
     @Binding var rule: ApprovalRule
@@ -23,13 +24,17 @@ struct ApprovalPicker: View {
         }
         .help("What the customer said about approving the work; it prints on the intake slip")
         if rule == .upTo {
-            LabeledContent("Up to, before taxes") {
-                TextField("Up to, before taxes", value: $limit, format: Money.format, prompt: Text(Money.text(15_000)))
+            LabeledContent(limitTitle) {
+                TextField(limitTitle, value: $limit, format: Money.format, prompt: Text(Money.text(15_000)))
                     .labelsHidden()
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: 120)
             }
         }
+    }
+
+    private var limitTitle: LocalizedStringKey {
+        Money.profile.pricesIncludeTax ? "Up to, tax included" : "Up to, before taxes"
     }
 }
 
@@ -114,6 +119,8 @@ struct PendingStart: Identifiable {
 
     var message: String {
         switch state {
+        case .overLimit(let total, let limit) where Money.profile.pricesIncludeTax:
+            String(localized: "The work comes to \(Money.text(total)) with tax, over the \(Money.text(limit)) the customer allowed.")
         case .overLimit(let subtotal, let limit):
             String(localized: "The work comes to \(Money.text(subtotal)) before taxes, over the \(Money.text(limit)) the customer allowed.")
         case .refused:

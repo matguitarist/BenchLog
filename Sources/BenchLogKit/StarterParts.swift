@@ -112,15 +112,17 @@ public enum StarterSet: String, CaseIterable, Sendable, Identifiable {
 }
 
 extension Library {
-    /// Adds the sets' parts to the inventory at zero stock with their suggested price. A part
+    /// Adds the sets' parts to the inventory at zero stock with their suggested price, left
+    /// out where the currency isn't a North American dollar. A part
     /// whose name is already in the inventory is left as it is. Returns how many were added.
     @discardableResult
     public func addStarterParts(_ sets: [StarterSet] = StarterSet.allCases, now: Date = .now) throws -> Int {
         var known = try Set(parts().map { $0.name.lowercased() })
+        let suggestsPrices = try [.canada, .unitedStates].contains(businessProfile().country)
         var added = 0
         for set in sets {
             for starter in set.parts where known.insert(starter.name.lowercased()).inserted {
-                try save(Part(name: starter.name, priceCents: starter.priceCents, kind: starter.kind,
+                try save(Part(name: starter.name, priceCents: suggestsPrices ? starter.priceCents : nil, kind: starter.kind,
                               condition: starter.condition, now: now),
                          fits: [set.fit] + starter.alsoFits.map(\.fit), now: now)
                 added += 1

@@ -2,8 +2,8 @@ import AppKit
 import BenchLogKit
 import WebKit
 
-/// Prints a document's HTML to a Letter PDF, paginated, without showing anything: an
-/// offscreen web view captures the page as one tall PDF page, cut into Letter pages.
+/// Prints a document's HTML to a PDF on the country's paper, paginated, without showing anything: an
+/// offscreen web view captures the page as one tall PDF page, cut into pages.
 /// (NSPrintOperation never finishes for an offscreen window, so it is not used.)
 @MainActor
 final class DocumentPrinter: NSObject, WKNavigationDelegate {
@@ -24,8 +24,11 @@ final class DocumentPrinter: NSObject, WKNavigationDelegate {
     /// The printer keeps itself alive until its job ends.
     private static var running: Set<DocumentPrinter> = []
 
-    private override init() {
-        let page = NSRect(x: 0, y: 0, width: 612, height: 792)
+    private let paper: CGSize
+
+    private init(paper: CGSize) {
+        self.paper = paper
+        let page = NSRect(origin: .zero, size: paper)
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
         web = WKWebView(frame: page, configuration: configuration)
@@ -37,8 +40,8 @@ final class DocumentPrinter: NSObject, WKNavigationDelegate {
     }
 
     /// The PDF's bytes.
-    static func pdf(html: String) async throws -> Data {
-        let printer = DocumentPrinter()
+    static func pdf(html: String, paper: CGSize) async throws -> Data {
+        let printer = DocumentPrinter(paper: paper)
         running.insert(printer)
         defer { running.remove(printer) }
         return try await printer.render(html)
@@ -49,21 +52,21 @@ final class DocumentPrinter: NSObject, WKNavigationDelegate {
             loaded = continuation
             web.loadHTMLString(html, baseURL: nil)
         }
-        // Lay the page out at its full height, capture it as one tall PDF page, then cut it into Letter pages
+        // Lay the page out at its full height, capture it as one tall PDF page, then cut it into pages
         // between elements, never through a line of text.
-        let height = (try? await web.evaluateJavaScript("Math.ceil(document.body.getBoundingClientRect().bottom + window.scrollY)") as? Double) ?? 792
-        web.frame = NSRect(x: 0, y: 0, width: PageLayout.letter.width, height: max(height, 1))
+        let height = (try? await web.evaluateJavaScript("Math.ceil(document.body.getBoundingClientRect().bottom + window.scrollY)") as? Double) ?? paper.height
+        web.frame = NSRect(x: 0, y: 0, width: paper.width, height: max(height, 1))
         let blocks = (try? await web.evaluateJavaScript(Self.blocksScript) as? [[Double]]) ?? []
         let configuration = WKPDFConfiguration()
         configuration.rect = web.bounds
         let tall = try await web.pdf(configuration: configuration)
         let spans = blocks.compactMap { $0.count == 2 ? PageLayout.Block(top: $0[0], bottom: $0[1]) : nil }
-        guard let paged = PageLayout.paginate(tall, blocks: spans) else { throw Failure.notPrinted }
+        guard let paged = PageLayout.paginate(tall, blocks: spans, page: paper) else { throw Failure.notPrinted }
         return paged
     }
 
     /// The top and bottom of every element that must not be cut: lines of text, table rows,
-    /// the stamp, the signature. CSS pixels are points here, since the view is 612 wide.
+    /// the stamp, the signature. CSS pixels are points here, since the view is as wide as the paper.
     private static let blocksScript = """
         Array.from(document.querySelectorAll('p, tr, li, h1, h2, h3, pre, img, .stamp, .signature, footer > div, .parties > div > div, .business > div'))
             .map(e => { const r = e.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY]; })
