@@ -1,5 +1,12 @@
 # Fix log
 
+## 2026-12-24 Dashboard titles stayed in English in the French app
+
+Symptom: "Needs Attention", "By Status" and "Parts" on the Dashboard, though the catalog had their French.
+Cause: `header(_ title: String)` drew `Text(title)`, and `Text` never looks up a `String` variable. The French snapshots would have shown it, but `tools/snap.sh` passed `-AppleLanguages (fr)` as one argument, so they were in English.
+Fix: `header` takes a `Text`; the script passes two arguments. The connected Sync shots reopen Settings, which they had been missing.
+Rule: a helper that draws a title takes `Text` or `LocalizedStringKey`, never `String`. Look at a French shot before believing the language flag works.
+
 ## 2026-12-23 The Android app kept its token and Library Key readable
 
 Symptom: `benchlog_prefs.xml` on the phone held the server's token and the Library Key's recovery code as plain text.

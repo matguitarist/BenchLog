@@ -281,7 +281,7 @@ private struct SyncQRCodeSheet: View {
         filter.correctionLevel = "M"
         guard let output = filter.outputImage else { return nil }
         let scale: CGFloat = 10
-        let quiet: CGFloat = 16
+        let quiet = scale * 4   // the margin scanners expect, so it reads in dark mode too
         let scaled = output.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
         let context = CIContext()
         guard let cg = context.createCGImage(scaled, from: scaled.extent) else { return nil }

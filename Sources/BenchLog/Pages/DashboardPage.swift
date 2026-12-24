@@ -107,7 +107,7 @@ struct DashboardPage: View {
 
     private func attention(_ dashboard: Dashboard) -> some View {
         Card {
-            header("Needs Attention")
+            header(Text("Needs Attention"))
             if dashboard.attention.isEmpty {
                 Label("Nothing needs attention", systemImage: "checkmark.circle")
                     .foregroundStyle(.secondary)
@@ -148,7 +148,7 @@ struct DashboardPage: View {
 
     private func statuses(_ dashboard: Dashboard) -> some View {
         Card {
-            header("By Status") {
+            header(Text("By Status")) {
                 Button("Show Repairs") { model.show(.repairs, repairs: .open) }
                     .help("Show the open repairs")
             }
@@ -166,7 +166,7 @@ struct DashboardPage: View {
 
     private func parts(_ dashboard: Dashboard) -> some View {
         Card {
-            header("Parts")
+            header(Text("Parts"))
             partsRow(.low, symbol: "exclamationmark.triangle", dashboard.lowStock)
             partsRow(.toOrder, symbol: "cart", dashboard.toOrder)
             partsRow(.incoming, symbol: "shippingbox", dashboard.incoming)
@@ -192,7 +192,7 @@ struct DashboardPage: View {
 
     private func month(_ report: SalesReport) -> some View {
         Card {
-            header(report.period.title) {
+            header(Text(report.period.title)) {
                 Button("Show Reports") { model.show(.reports) }
                     .help("Open this month in Reports")
             }
@@ -207,13 +207,13 @@ struct DashboardPage: View {
 
     // MARK: Pieces
 
-    private func header(_ title: String) -> some View {
-        Text(title).font(.headline)
+    private func header(_ title: Text) -> some View {
+        title.font(.headline)
     }
 
-    private func header(_ title: String, @ViewBuilder link: () -> some View) -> some View {
+    private func header(_ title: Text, @ViewBuilder link: () -> some View) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.headline)
+            title.font(.headline)
             Spacer()
             link().buttonStyle(.link)
         }

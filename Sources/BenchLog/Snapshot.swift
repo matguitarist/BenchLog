@@ -120,6 +120,9 @@ enum Snapshot {
                 // Sync once connected: the server, its status, and the sidebar footer.
                 SyncController.shared.showConnectedForSnapshot(model)
                 model.settingsTab = .sync
+                // shootSettings closed the window; without it these shots would show the main one.
+                openSettings()
+                await run.pause(.seconds(1))
                 await run.forEachAppearance { look in
                     await run.pause()
                     await run.capture("settings-sync-connected", look, window: WindowShot.otherWindow())
