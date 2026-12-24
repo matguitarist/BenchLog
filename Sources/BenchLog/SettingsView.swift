@@ -33,7 +33,9 @@ struct SettingsView: View {
         Form {
             switch tab {
             case .general: GeneralSettings()
-            case .appearance: AppearanceSettings()
+            case .appearance:
+                AppearanceSettings(sample: .benchLog)
+                BoardColorSettings()
             case .board: BoardSettings()
             case .updates: UpdateSettings()
             case .catalog: EmptyView()

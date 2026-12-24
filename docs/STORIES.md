@@ -909,7 +909,7 @@ Acceptance:
 - [snap] settings-appearance: Board colors under the accent; board and board-part with APP_BOARD_COLORS=green or black: the mask, gold pads, white names, the lit part in the accent.
 UX:
 - Settings > Appearance > Board colors (swatches, the mask with a pad), and Board > Board Colors. The lit net and the selection always use the accent.
-Built: `UI/BoardColors.swift` (tokens), `ThemeStore.boardColorsID` (`appearance.boardColors`, `APP_BOARD_COLORS`). The canvas now clips to its bounds (macOS 14 views draw past their edges otherwise).
+Built: `UI/BoardColors.swift` (tokens), `BoardColorStore.boardColorsID` (`appearance.boardColors`, `APP_BOARD_COLORS`). The canvas now clips to its bounds (macOS 14 views draw past their edges otherwise).
 Status: done
 
 ### S-074 Test points on the board

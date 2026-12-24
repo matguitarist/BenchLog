@@ -601,7 +601,7 @@ private struct BoardViewerView: View {
     var body: some View {
         HSplitView {
             VStack(spacing: 0) {
-                BoardCanvas(viewer: viewer, colors: ThemeStore.shared.boardColors)
+                BoardCanvas(viewer: viewer, colors: BoardColorStore.shared.boardColors)
                 Divider()
                 HStack(spacing: Space.sm) {
                     Text(viewer.summary + viewer.readingNote)
@@ -937,7 +937,7 @@ struct BoardCommands: Commands {
                     .keyboardShortcut("e", modifiers: [.command, .option])
                     .disabled(viewer?.canEnlargePage != true)
                 Divider()
-                Picker("Board Colors", selection: Bindable(ThemeStore.shared).boardColorsID) {
+                Picker("Board Colors", selection: Bindable(BoardColorStore.shared).boardColorsID) {
                     ForEach(BoardColors.all) { Text($0.name).tag($0.id) }
                 }
                 Divider()

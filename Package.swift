@@ -5,7 +5,7 @@ let package = Package(
     name: "BenchLog",
     platforms: [.macOS(.v26)],
     dependencies: [
-        // Sparkle updates, the language picker and window behavior, shared by my Mac apps. Brings Sparkle.
+        // The theme, grid, menus, Sparkle updates, language picker and window behavior, shared by my Mac apps. Brings Sparkle.
         .package(url: "https://github.com/matguitarist/AppShellKit", from: "0.5.0"),
         // The Log page's viewer, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.8.0"),
@@ -34,7 +34,8 @@ let package = Package(
         .executableTarget(name: "BenchLogServer", dependencies: ["BenchLogServerKit"]),
         .executableTarget(
             name: "BenchLog",
-            dependencies: ["BenchLogKit", "BoardViewKit", "BenchLogServerKit", .product(name: "AppShellUpdates", package: "AppShellKit"),
+            dependencies: ["BenchLogKit", "BoardViewKit", "BenchLogServerKit", .product(name: "AppShellDesign", package: "AppShellKit"),
+                           .product(name: "AppShellUpdates", package: "AppShellKit"),
                            .product(name: "LogKitUI", package: "LogKit"),
                            .product(name: "PictureKitUI", package: "PictureKit"),
                            .product(name: "FileKit", package: "FileKit"),

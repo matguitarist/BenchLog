@@ -10155,6 +10155,26 @@
           }
         }
       }
+    },
+    "#0041 Clean the 72-pin connector": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#0041 Nettoyer le connecteur à 72 broches"
+          }
+        }
+      }
+    },
+    "#0042 Replace the fan": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#0042 Remplacer le ventilateur"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

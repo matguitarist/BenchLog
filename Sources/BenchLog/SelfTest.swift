@@ -742,7 +742,7 @@ extension SelfTest {
         viewer.toggleFullBoard()
         check("leaving Full Board after a pick opens the schematic", viewer.showsSchematic)
         // S-073: board colors, from Settings or the Board menu, reach the canvas.
-        let store = ThemeStore.shared, savedColors = store.boardColorsID
+        let store = BoardColorStore.shared, savedColors = store.boardColorsID
         store.boardColorsID = "green"
         let canvas = BoardCanvasView()
         canvas.colors = store.boardColors
