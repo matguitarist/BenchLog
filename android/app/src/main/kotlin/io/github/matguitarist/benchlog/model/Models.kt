@@ -86,6 +86,23 @@ enum class PartUseStatus(val rawValue: String) {
     }
 }
 
+/** What a part is, for the inventory (PartKind in Part.swift). */
+enum class PartKind(val rawValue: String) {
+    PART("part"),
+    ACCESSORY("accessory"),
+    CABLE("cable"),
+    CONTROLLER("controller"),
+    GAME("game"),
+    SUPPLY("supply")
+}
+
+/** The state a part is sold in (PartCondition in Part.swift). */
+enum class PartCondition(val rawValue: String) {
+    NEW("new"),
+    USED("used"),
+    REFURBISHED("refurbished")
+}
+
 data class Customer(
     val id: String,
     val name: String,

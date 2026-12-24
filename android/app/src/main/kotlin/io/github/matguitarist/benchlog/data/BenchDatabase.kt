@@ -892,6 +892,117 @@ class BenchDatabase(
         }
     }
 
+    private fun businessValue(key: String): String? {
+        val business = metaValue(readableDatabase, "business") ?: return null
+        return runCatching {
+            Json.parseToJsonElement(business).jsonObject[key]?.jsonPrimitive?.contentOrNull
+        }.getOrNull()
+    }
+
+    /** The language a new customer's documents start in: French in Québec, English elsewhere. */
+    fun defaultDocumentsLanguage(): String =
+        if ((businessValue("region") ?: "QC") == "QC") "fr" else "en"
+
+    /** The country whose currency prices are in, "CA" or "US". */
+    fun businessCountry(): String = businessValue("country")?.uppercase()?.takeIf { it == "US" } ?: "CA"
+
+    /** Adds a customer, with a first note on their timeline when there is one. Returns the new id. */
+    fun createCustomer(
+        name: String,
+        phone: String,
+        email: String,
+        address: String,
+        documentsLanguage: String,
+        firstNote: String,
+        now: Instant = Instant.now()
+    ): String {
+        val id = UUID.randomUUID().toString().lowercase()
+        val ts = BenchDate.now(now)
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.insertOrThrow("customer", null, ContentValues().apply {
+                put("id", id)
+                put("name", name.trim())
+                put("phone", phone.trim())
+                put("phoneDigits", Customer.digits(phone))
+                put("email", email.trim())
+                put("address", address.trim())
+                put("documentsLanguage", documentsLanguage)
+                put("isShop", 0)
+                put("createdAt", ts)
+                put("updatedAt", ts)
+            })
+            if (firstNote.isNotBlank()) addNote(NoteOwner.CUSTOMER, id, firstNote, now)
+            db.setTransactionSuccessful()
+            return id
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    /**
+     * Adds a part to the inventory. What is on the shelf opens its stock history, as
+     * Library.save does on the Mac: a part's quantity is always the sum of its moves.
+     */
+    fun createPart(
+        name: String,
+        kind: PartKind,
+        condition: PartCondition?,
+        sku: String,
+        barcode: String,
+        vendor: String,
+        location: String,
+        costCents: Int?,
+        priceCents: Int?,
+        quantity: Int,
+        lowStockThreshold: Int,
+        notes: String,
+        now: Instant = Instant.now()
+    ): String {
+        val id = UUID.randomUUID().toString().lowercase()
+        val ts = BenchDate.now(now)
+        val onShelf = quantity.coerceAtLeast(0)
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.insertOrThrow("part", null, ContentValues().apply {
+                put("id", id)
+                put("name", name.trim())
+                put("sku", sku.trim())
+                put("vendor", vendor.trim())
+                put("url", "")
+                put("costCents", costCents)
+                put("priceCents", priceCents)
+                put("quantity", onShelf)
+                put("lowStockThreshold", lowStockThreshold.coerceAtLeast(0))
+                put("kind", kind.rawValue)
+                put("condition", condition?.rawValue)
+                put("location", location.trim())
+                put("notes", notes.trim())
+                put("barcode", PartInput.barcode(barcode).orEmpty())
+                put("createdAt", ts)
+                put("updatedAt", ts)
+            })
+            if (onShelf > 0) {
+                db.insertOrThrow("stockMove", null, ContentValues().apply {
+                    put("id", UUID.randomUUID().toString().lowercase())
+                    put("partId", id)
+                    put("delta", onShelf)
+                    put("quantityAfter", onShelf)
+                    put("reason", "opening")
+                    put("note", "")
+                    put("createdAt", ts)
+                    put("updatedAt", ts)
+                })
+            }
+            db.setTransactionSuccessful()
+            return id
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     // MARK: - Ticket Numbering (Numbering.swift)
 
     private fun takeNextTicketNumber(db: SQLiteDatabase): Int? {

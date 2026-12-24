@@ -127,6 +127,16 @@
         <item quantity="one">%1$d réparation</item>
         <item quantity="other">%1$d réparations</item>
     </plurals>
+    <string name="field_address">Adresse</string>
+    <string name="field_notes">Notes</string>
+    <string name="hint_first_note">S’ajoute à l’historique du client</string>
+    <string name="field_documents_language">Langue des documents</string>
+    <string name="documents_french">Français</string>
+    <string name="documents_english">English</string>
+    <string name="discard_customer_title">Abandonner ce client\u202F?</string>
+    <string name="discard_part_title">Abandonner cette pièce\u202F?</string>
+    <string name="discard_body">Ce que vous avez tapé n’est pas enregistré.</string>
+    <string name="action_discard">Abandonner</string>
 
     <!-- Parts -->
     <string name="parts_empty">Aucune pièce en stock</string>
@@ -134,6 +144,32 @@
     <string name="parts_in_stock">%1$d en stock</string>
     <string name="parts_location">Emplacement\u00A0: %1$s</string>
     <string name="parts_sku">SKU\u00A0: %1$s</string>
+    <string name="action_new_part">Nouvelle pièce</string>
+    <string name="field_name">Nom</string>
+    <string name="field_kind">Type</string>
+    <string name="part_kind_part">Pièce</string>
+    <string name="part_kind_accessory">Accessoire</string>
+    <string name="part_kind_cable">Câble</string>
+    <string name="part_kind_controller">Manette</string>
+    <string name="part_kind_game">Jeu</string>
+    <string name="part_kind_supply">Fourniture</string>
+    <string name="condition_not_set">Non précisé</string>
+    <string name="condition_new">Neuf</string>
+    <string name="condition_used">Usagé</string>
+    <string name="condition_refurbished">Remis à neuf</string>
+    <string name="field_in_stock">En stock</string>
+    <string name="field_low_stock_threshold">Seuil de stock bas</string>
+    <string name="field_cost">Coût</string>
+    <string name="field_price">Prix</string>
+    <string name="field_location">Emplacement</string>
+    <string name="hint_location">Étagère, bac ou tiroir</string>
+    <string name="field_vendor">Fournisseur</string>
+    <string name="field_sku">SKU</string>
+    <string name="field_barcode">Code-barres</string>
+    <string name="hint_barcode">CUP ou EAN</string>
+    <string name="error_name_required">Entrez un nom.</string>
+    <string name="error_amount">Entrez un montant, comme 12,50.</string>
+    <string name="error_barcode">Ce n’est pas un code-barres. Vérifiez les chiffres, ou laissez le champ vide.</string>
 
     <!-- Search -->
     <string name="search_placeholder">Rechercher dans BenchLog</string>

@@ -77,6 +77,10 @@ class MainActivity : ComponentActivity() {
             }
             var openRepairId by remember { mutableStateOf<String?>(null) }
             var creatingRepair by remember { mutableStateOf(initialPage == "new") }
+            var creatingCustomer by rememberSaveable { mutableStateOf(initialPage == "newcustomer") }
+            var creatingPart by rememberSaveable { mutableStateOf(initialPage == "newpart") }
+            var addedCustomerId by rememberSaveable { mutableStateOf<String?>(null) }
+            var addedPartId by rememberSaveable { mutableStateOf<String?>(null) }
             var searching by remember { mutableStateOf(initialPage == "search") }
 
             // When snap-android.sh asks for "detail", open the first seeded repair
@@ -105,6 +109,22 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                         }
+                        creatingCustomer -> NewCustomerScreen(
+                            store = store,
+                            onBack = { creatingCustomer = false },
+                            onCreated = { newId ->
+                                creatingCustomer = false
+                                addedCustomerId = newId
+                            }
+                        )
+                        creatingPart -> NewPartScreen(
+                            store = store,
+                            onBack = { creatingPart = false },
+                            onCreated = { newId ->
+                                creatingPart = false
+                                addedPartId = newId
+                            }
+                        )
                         openRepairId != null -> {
                             BackHandler { openRepairId = null }
                             RepairDetailScreen(
@@ -203,11 +223,17 @@ class MainActivity : ComponentActivity() {
                                             state = state,
                                             store = store,
                                             onSearchClick = { searching = true },
-                                            onRepairClick = { openRepairId = it }
+                                            onRepairClick = { openRepairId = it },
+                                            onNewCustomer = { creatingCustomer = true },
+                                            openCustomerId = addedCustomerId,
+                                            onCustomerOpened = { addedCustomerId = null }
                                         )
                                         Tab.PARTS -> PartsScreen(
                                             state = state,
-                                            onSearchClick = { searching = true }
+                                            onSearchClick = { searching = true },
+                                            onNewPart = { creatingPart = true },
+                                            showPartId = addedPartId,
+                                            onPartShown = { addedPartId = null }
                                         )
                                         Tab.SETTINGS -> SettingsScreen(
                                             state = state,

@@ -26,6 +26,7 @@ data class UiState(
     val repairFilter: String = "open",
     val customers: List<CustomerSummary> = emptyList(),
     val parts: List<Part> = emptyList(),
+    val businessCountry: String = "CA",
     val accentId: String = "teal",
     val serverUrl: String = "",
     val token: String = "",
@@ -101,6 +102,7 @@ class BenchStore(
                     repairs = db.repairs(filter),
                     customers = db.customers(),
                     parts = db.parts(),
+                    country = db.businessCountry(),
                     connected = db.syncServer() != null,
                     pending = db.pendingSyncCount(),
                     reserved = db.reservedTickets(),
@@ -112,6 +114,7 @@ class BenchStore(
                     repairs = snap.repairs,
                     customers = snap.customers,
                     parts = snap.parts,
+                    businessCountry = snap.country,
                     isConnected = snap.connected,
                     pendingSyncCount = snap.pending,
                     reservedTickets = snap.reserved,
@@ -225,6 +228,67 @@ class BenchStore(
             refresh()
             onResult(id)
             if (id != null) triggerBackgroundSyncIfConnected()
+        }
+    }
+
+    suspend fun defaultDocumentsLanguage(): String = withContext(Dispatchers.IO) {
+        db.defaultDocumentsLanguage()
+    }
+
+    fun createCustomer(
+        name: String,
+        phone: String,
+        email: String,
+        address: String,
+        documentsLanguage: String,
+        firstNote: String,
+        onCreated: (String) -> Unit
+    ) {
+        scope.launch {
+            val id = withContext(Dispatchers.IO) {
+                db.createCustomer(name, phone, email, address, documentsLanguage, firstNote)
+            }
+            refresh()
+            onCreated(id)
+            triggerBackgroundSyncIfConnected()
+        }
+    }
+
+    fun createPart(
+        name: String,
+        kind: PartKind,
+        condition: PartCondition?,
+        sku: String,
+        barcode: String,
+        vendor: String,
+        location: String,
+        costCents: Int?,
+        priceCents: Int?,
+        quantity: Int,
+        lowStockThreshold: Int,
+        notes: String,
+        onCreated: (String) -> Unit
+    ) {
+        scope.launch {
+            val id = withContext(Dispatchers.IO) {
+                db.createPart(
+                    name = name,
+                    kind = kind,
+                    condition = condition,
+                    sku = sku,
+                    barcode = barcode,
+                    vendor = vendor,
+                    location = location,
+                    costCents = costCents,
+                    priceCents = priceCents,
+                    quantity = quantity,
+                    lowStockThreshold = lowStockThreshold,
+                    notes = notes
+                )
+            }
+            refresh()
+            onCreated(id)
+            triggerBackgroundSyncIfConnected()
         }
     }
 
@@ -345,6 +409,7 @@ class BenchStore(
         val repairs: List<RepairRow>,
         val customers: List<CustomerSummary>,
         val parts: List<Part>,
+        val country: String,
         val connected: Boolean,
         val pending: Int,
         val reserved: Int,

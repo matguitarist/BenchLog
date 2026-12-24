@@ -3,11 +3,13 @@ package io.github.matguitarist.benchlog.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -25,8 +27,21 @@ import java.util.Locale
 fun PartsScreen(
     state: UiState,
     onSearchClick: () -> Unit,
+    onNewPart: () -> Unit,
+    showPartId: String?,
+    onPartShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val listState = rememberLazyListState()
+
+    // A part just added scrolls into view once the list has it
+    LaunchedEffect(showPartId, state.parts) {
+        val index = state.parts.indexOfFirst { it.id == showPartId }
+        if (index < 0) return@LaunchedEffect
+        listState.scrollToItem(index)
+        onPartShown()
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
@@ -45,6 +60,9 @@ fun PartsScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
+        },
+        floatingActionButton = {
+            AddButton(stringResource(R.string.action_new_part), tag = "new_part_fab", onClick = onNewPart)
         }
     ) { innerPadding ->
         if (state.parts.isEmpty()) {
@@ -62,17 +80,18 @@ fun PartsScreen(
             }
         } else {
             LazyColumn(
+                state = listState,
                 contentPadding = PaddingValues(
                     start = 16.dp,
                     end = 16.dp,
                     top = innerPadding.calculateTopPadding() + 8.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 24.dp
+                    bottom = innerPadding.calculateBottomPadding() + 88.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(state.parts, key = { it.id }) { part ->
-                    PartCard(part)
+                    PartCard(part, state.businessCountry)
                 }
             }
         }
@@ -80,7 +99,7 @@ fun PartsScreen(
 }
 
 @Composable
-private fun PartCard(part: Part) {
+private fun PartCard(part: Part, country: String) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(16.dp),
@@ -140,7 +159,7 @@ private fun PartCard(part: Part) {
                 part.priceCents?.let { cents ->
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = formatCents(cents),
+                        text = formatCents(cents, country),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -150,5 +169,8 @@ private fun PartCard(part: Part) {
     }
 }
 
-private fun formatCents(cents: Int): String =
-    NumberFormat.getCurrencyInstance(Locale.getDefault()).format(cents / 100.0)
+/** In the business's currency: the app's own language ("fr") names no country, and would print "¤". */
+private fun formatCents(cents: Int, country: String): String {
+    val locale = Locale.Builder().setLanguage(Locale.getDefault().language).setRegion(country).build()
+    return NumberFormat.getCurrencyInstance(locale).format(cents / 100.0)
+}

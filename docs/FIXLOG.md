@@ -96,3 +96,10 @@ Rule: when a document kind gains a new use (a sale, not a repair), reread every 
 - Cause: the image had no `/data` folder, so Docker created the volume owned by root, and the server runs as `node`.
 - Fix: the Dockerfile creates `/data` owned by `node` before `VOLUME`; a new named volume copies that ownership. The README says how to make a host folder writable.
 - Rule: a Dockerfile that runs as a non-root user creates and chowns its volume folders, and the image is run once (`docker run`, health, restart) before a release that ships it.
+
+## 2026-12-24 Android: part prices read "¤15.00"
+
+- Symptom: on the Parts page, prices showed "¤" in place of "$" once the app's language was set to English or French in Settings.
+- Cause: the price was formatted for `Locale.getDefault()`; the app's own language ("en", "fr") names no country, so it has no currency.
+- Fix: the currency comes from the business's country, in the app's language.
+- Rule: money is formatted with the business's country, never with the language's locale alone; test with the language set in the app, not only the phone's.

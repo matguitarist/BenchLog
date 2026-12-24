@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,6 +25,8 @@ import androidx.compose.ui.window.DialogProperties
 import io.github.matguitarist.benchlog.R
 import io.github.matguitarist.benchlog.model.AttachmentKind
 import io.github.matguitarist.benchlog.model.DeviceCategory
+import io.github.matguitarist.benchlog.model.PartCondition
+import io.github.matguitarist.benchlog.model.PartKind
 import io.github.matguitarist.benchlog.model.PartUseStatus
 import io.github.matguitarist.benchlog.model.RepairStatus
 import java.io.File
@@ -59,6 +63,34 @@ fun partUseStatusLabelRes(status: PartUseStatus): Int = when (status) {
     PartUseStatus.ORDERED -> R.string.part_status_ordered
     PartUseStatus.RECEIVED -> R.string.part_status_received
     PartUseStatus.INSTALLED -> R.string.part_status_installed
+}
+
+fun partKindLabelRes(kind: PartKind): Int = when (kind) {
+    PartKind.PART -> R.string.part_kind_part
+    PartKind.ACCESSORY -> R.string.part_kind_accessory
+    PartKind.CABLE -> R.string.part_kind_cable
+    PartKind.CONTROLLER -> R.string.part_kind_controller
+    PartKind.GAME -> R.string.part_kind_game
+    PartKind.SUPPLY -> R.string.part_kind_supply
+}
+
+fun partConditionLabelRes(condition: PartCondition): Int = when (condition) {
+    PartCondition.NEW -> R.string.condition_new
+    PartCondition.USED -> R.string.condition_used
+    PartCondition.REFURBISHED -> R.string.condition_refurbished
+}
+
+/** The button that adds to a list. */
+@Composable
+fun AddButton(description: String, tag: String, onClick: () -> Unit) {
+    FloatingActionButton(
+        onClick = onClick,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
+        modifier = Modifier.testTag(tag)
+    ) {
+        Icon(imageVector = Icons.Filled.Add, contentDescription = description)
+    }
 }
 
 @Composable

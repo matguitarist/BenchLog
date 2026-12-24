@@ -35,6 +35,9 @@ fun CustomersScreen(
     store: BenchStore,
     onSearchClick: () -> Unit,
     onRepairClick: (String) -> Unit,
+    onNewCustomer: () -> Unit,
+    openCustomerId: String?,
+    onCustomerOpened: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -44,6 +47,13 @@ fun CustomersScreen(
     LaunchedEffect(selectedCustomer?.customer?.id) {
         val cid = selectedCustomer?.customer?.id
         customerRepairs = if (cid != null) store.loadCustomerRepairs(cid) else emptyList()
+    }
+
+    // A customer just added opens once the list has them
+    LaunchedEffect(openCustomerId, state.customers) {
+        val added = state.customers.firstOrNull { it.customer.id == openCustomerId } ?: return@LaunchedEffect
+        selectedCustomer = added
+        onCustomerOpened()
     }
 
     Scaffold(
@@ -64,6 +74,9 @@ fun CustomersScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
+        },
+        floatingActionButton = {
+            AddButton(stringResource(R.string.create_new_customer), tag = "new_customer_fab", onClick = onNewCustomer)
         }
     ) { innerPadding ->
         if (state.customers.isEmpty()) {
@@ -85,7 +98,7 @@ fun CustomersScreen(
                     start = 16.dp,
                     end = 16.dp,
                     top = innerPadding.calculateTopPadding() + 8.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 24.dp
+                    bottom = innerPadding.calculateBottomPadding() + 88.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize()
